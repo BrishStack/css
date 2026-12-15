@@ -53,6 +53,14 @@ describe('parseClass', () => {
     expect(parse("content-['a;b']")?.value).toEqual(arb("'a;b'"));
   });
 
+  it('spaces maths in min, max, clamp and nesting', () => {
+    expect(parse('w-[min(100%-2rem,40rem)]')?.value).toEqual(arb('min(100% - 2rem, 40rem)'));
+    expect(parse('w-[max(1px*2,calc(1px+2px))]')?.value).toEqual(arb('max(1px * 2, calc(1px + 2px))'));
+    expect(parse('w-[clamp(1rem,2vw+1rem,3rem)]')?.value).toEqual(arb('clamp(1rem, 2vw + 1rem, 3rem)'));
+    expect(parse('w-[min(var(--a-b)-1px,ease-in-out)]')?.value).toEqual(arb('min(var(--a-b) - 1px, ease-in-out)'));
+    expect(parse('w-[calc(var(--a,1px)/2)]')?.value).toEqual(arb('calc(var(--a,1px) / 2)'));
+  });
+
   it('parses data types', () => {
     expect(parse('bg-[length:200px]')?.value).toEqual(arb('200px', 'length'));
     expect(parse('bg-[nope:200px]')?.value).toEqual(arb('nope:200px'));
@@ -112,6 +120,12 @@ describe('parseClass', () => {
     '-[color:red]',
     'bg-/50',
     'w-[a/*b]',
+    "bg-[url(x'()}body{display:none}')]",
+    "bg-[URL(x'()}body{display:none}')]",
+    "bg-[u\\72l(x'()}body{display:none}')]",
+    "bg-[u\\72 l(x'()}body{display:none}')]",
+    "bg-red-500/[url(x'()}body{x:y}')]",
+    "[mask-image:url(x'()}body{display:none}')]",
     'hover:[a:b]c',
   ])('returns null for %j', (c) => {
     expect(parse(c)).toBeNull();
@@ -138,8 +152,19 @@ describe('validArbitrary', () => {
     '',
     'a/*b',
   ])('rejects %j', (v) => expect(validArbitrary(v)).toBe(false));
-  it.each(["'a;b'", 'calc(100%-1rem)', 'url(a.png)', '"a}b"', "'a\\'b'", '#fff', '50%', 'a,b', 'url(a/b.png)'])(
-    'accepts %j',
-    (v) => expect(validArbitrary(v)).toBe(true),
-  );
+  it.each([
+    "'a;b'",
+    'calc(100%-1rem)',
+    'url(a.png)',
+    '"a}b"',
+    "'a\\'b'",
+    '#fff',
+    '50%',
+    'a,b',
+    'url(a/b.png)',
+    "url('a b.png')",
+    'url("x")',
+    'url( a.png )',
+    'a(b)',
+  ])('accepts %j', (v) => expect(validArbitrary(v)).toBe(true));
 });

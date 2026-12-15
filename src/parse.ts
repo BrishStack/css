@@ -18,7 +18,6 @@ const DATA_TYPES = new Set(
     ' ',
   ),
 );
-const OPEN: Record<string, string> = { '(': ')', '[': ']' };
 const CLOSE = new Set([')', ']']);
 
 /** True if the value is safe to place inside a declaration: balanced, no escape from it. */
@@ -39,7 +38,24 @@ export function validArbitrary(value: string): boolean {
     } else if (c === '"' || c === "'") quote = c;
     else if (c === ';' || c === '{' || c === '}') return false;
     else if (c === '/' && value[i + 1] === '*') return false;
-    else if (OPEN[c]) stack.push(OPEN[c] as string);
+    else if (c === '(') {
+      // the CSS tokenizer reads an unquoted url( body differently from a string: follow it
+      const ident = /(?:[\w-]|\\(?:[0-9a-fA-F]{1,6}[ \t]?|[^\n]))+$/.exec(value.slice(0, i))?.[0] ?? '';
+      if (ident.includes('\\')) return false; // escaped function name, e.g. u\72l(
+      stack.push(')');
+      if (ident.toLowerCase() === 'url') {
+        let j = i + 1;
+        while (value[j] === ' ' || value[j] === '\t') j++;
+        if (value[j] !== '"' && value[j] !== "'") {
+          const end = value.indexOf(')', j);
+          if (end < 0) return false;
+          const body = value.slice(j, end).replace(/[ \t]+$/, '');
+          if (/[\s'"(\\\x00-\x1f\x7f]/.test(body)) return false;
+          stack.pop();
+          i = end;
+        }
+      }
+    } else if (c === '[') stack.push(']');
     else if (CLOSE.has(c) && stack.pop() !== c) return false;
   }
   return !quote && stack.length === 0;
@@ -66,17 +82,22 @@ function wrapped(s: string, open: string, close: string): boolean {
   return topLevel(inner, '\0') !== null;
 }
 
+// Keep var()/env(), numbers with units and dashed idents (ease-in-out) whole; space the operators and commas.
 const spaceMath = (s: string) =>
-  s.replace(/(var|env)\([^)]*\)|(?<=[\w%)])([+-])(?=[\w.(])/g, (m, fn, op) => (fn ? m : ` ${op} `));
+  s.replace(
+    /(?:var|env)\([^)]*\)|[\d.]+[a-zA-Z%]*|-{0,2}[a-zA-Z_][\w-]*|(?<=[\w%)])([+-])(?=[\w.(])|\s*([*/])\s*|,\s*/g,
+    (m, op, op2) => (op || op2 ? ` ${op || op2} ` : m.startsWith(',') ? ', ' : m),
+  );
 
 function decode(s: string): string {
   let out = '';
   let i = 0;
   for (;;) {
-    const j = s.indexOf('calc(', i);
-    if (j < 0) break;
+    const m = /(?<![\w-])(?:calc|min|max|clamp)\(/.exec(s.slice(i));
+    if (!m) break;
+    const j = i + m.index;
     let depth = 0;
-    let k = j + 4;
+    let k = j + m[0].length - 1;
     for (; k < s.length; k++) {
       if (s[k] === '(') depth++;
       else if (s[k] === ')' && --depth === 0) break;
