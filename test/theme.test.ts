@@ -1,0 +1,93 @@
+import { readFileSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+import { defaultTheme } from '../src/theme/defaults.js';
+import { Theme } from '../src/theme/theme.js';
+
+const hues =
+  'red orange amber yellow lime green emerald teal cyan sky blue indigo violet purple fuchsia pink rose slate gray zinc neutral stone'.split(
+    ' ',
+  );
+const steps = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950];
+
+describe('defaultTheme', () => {
+  it('has the numeric scales', () => {
+    const g = (n: string) => defaultTheme.get(n);
+    expect(g('--spacing')).toBe('0.25rem');
+    expect(g('--breakpoint-md')).toBe('48rem');
+    expect(g('--text-sm')).toBe('0.875rem');
+    expect(g('--text-sm--line-height')).toBe('calc(1.25 / 0.875)');
+    expect(g('--radius-lg')).toBe('0.5rem');
+    expect(g('--shadow-md')).toBe('0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1)');
+    expect(g('--font-weight-bold')).toBe('700');
+  });
+
+  it('has black, white and 22 hues of 11 steps, colours first', () => {
+    expect(defaultTheme.get('--color-black')).toBe('#000');
+    expect(defaultTheme.get('--color-white')).toBe('#fff');
+    const keys = [...defaultTheme.keys()];
+    expect(keys.slice(0, 2)).toEqual(['--color-black', '--color-white']);
+    expect(keys.slice(2, 2 + hues.length * 11)).toEqual(hues.flatMap((h) => steps.map((s) => `--color-${h}-${s}`)));
+  });
+
+  it('uses well-formed oklch values with lightness falling by step', () => {
+    for (const h of hues) {
+      let prev = Infinity;
+      for (const s of steps) {
+        const v = defaultTheme.get(`--color-${h}-${s}`) as string;
+        expect(v).toMatch(/^oklch\(\d+(\.\d+)?% \d(\.\d+)? \d+(\.\d+)?\)$/);
+        const l = Number.parseFloat(v.slice(6));
+        expect(l).toBeLessThan(prev);
+        prev = l;
+      }
+    }
+  });
+
+  it("equals none of Tailwind's colours", () => {
+    const css = readFileSync('node_modules/tailwindcss/theme.css', 'utf8');
+    let n = 0;
+    for (const m of css.matchAll(/(--color-[\w-]+):\s*([^;]+);/g)) {
+      if (m[1] === '--color-black' || m[1] === '--color-white') continue; // fixed by the brief
+      n++;
+      expect(defaultTheme.get(m[1] as string)).not.toBe((m[2] as string).trim());
+    }
+    expect(n).toBeGreaterThan(200);
+  });
+});
+
+describe('Theme', () => {
+  it('resolves to var() and records use', () => {
+    const t = new Theme(defaultTheme);
+    expect(t.used()).toEqual([]);
+    expect(t.resolve(['--radius'], 'lg')).toBe('var(--radius-lg)');
+    expect(t.used()).toEqual([['--radius-lg', '0.5rem']]);
+    expect(t.resolve(['--radius'], 'nope')).toBeUndefined();
+  });
+
+  it('resolveValue returns the raw value without marking use', () => {
+    const t = new Theme(defaultTheme);
+    expect(t.resolveValue(['--missing', '--radius'], 'lg')).toBe('0.5rem');
+    expect(t.used()).toEqual([]);
+  });
+
+  it('markUsed and used keep insertion order, then overrides', () => {
+    const t = new Theme(defaultTheme).extend([
+      ['--color-brand', '#f00'],
+      ['--spacing', '0.5rem'],
+    ]);
+    t.markUsed('--color-brand');
+    t.markUsed('--spacing');
+    t.markUsed('--color-white');
+    expect(t.used()).toEqual([
+      ['--color-white', '#fff'],
+      ['--spacing', '0.5rem'],
+      ['--color-brand', '#f00'],
+    ]);
+    expect(t.get('--spacing')).toBe('0.5rem');
+  });
+
+  it('extend leaves the original untouched', () => {
+    const base = new Theme(defaultTheme);
+    base.extend([['--spacing', '1rem']]);
+    expect(base.get('--spacing')).toBe('0.25rem');
+  });
+});
