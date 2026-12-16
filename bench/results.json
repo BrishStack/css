@@ -1,0 +1,140 @@
+{
+  "machine": {
+    "cpu": "Apple M1",
+    "node": "v26.14.0",
+    "platform": "darwin arm64"
+  },
+  "date": "2026-12-16T02:24:21.355Z",
+  "runs": {
+    "warmup": 3,
+    "measured": 15
+  },
+  "inputs": {
+    "small": {
+      "candidates": 877,
+      "timeMs": {
+        "ours": {
+          "median": 2.117291999999992,
+          "min": 1.782749999999993,
+          "max": 2.851458000000001
+        },
+        "tailwindCompilePlusBuild": {
+          "median": 7.575917000000004,
+          "min": 5.518167000000005,
+          "max": 11.780916999999988
+        },
+        "tailwindBuildOnly": {
+          "median": 0.02820800000000645,
+          "min": 0.027791999999976724,
+          "max": 0.02933300000000827
+        },
+        "buildRatioMedian": 0.27947666269310906,
+        "oursPerCandidateMedian": 0.002414244013683001,
+        "tailwindPerCandidateMedian": 0.008638445838084383
+      },
+      "size": {
+        "oursEsbuildMin": {
+          "bytes": 56022,
+          "gzip": 9310
+        },
+        "tailwindEsbuildMin": {
+          "bytes": 59337,
+          "gzip": 11519
+        },
+        "oursOwnMinify": {
+          "bytes": 56245,
+          "gzip": 9310
+        },
+        "tailwindRaw": {
+          "bytes": 75558,
+          "gzip": 12014
+        }
+      },
+      "sizeGate": "pass"
+    },
+    "large": {
+      "candidates": 4385,
+      "timeMs": {
+        "ours": {
+          "median": 12.366667000000007,
+          "min": 11.636209000000008,
+          "max": 15.536749999999984
+        },
+        "tailwindCompilePlusBuild": {
+          "median": 31.11741600000005,
+          "min": 29.06429100000014,
+          "max": 41.683874999999944
+        },
+        "tailwindBuildOnly": {
+          "median": 0.08762499999988904,
+          "min": 0.08720799999991868,
+          "max": 0.09058299999992414
+        },
+        "buildRatioMedian": 0.39741947081981316,
+        "oursPerCandidateMedian": 0.002820220524515395,
+        "tailwindPerCandidateMedian": 0.007096332041049042
+      },
+      "size": {
+        "oursEsbuildMin": {
+          "bytes": 256467,
+          "gzip": 35178
+        },
+        "tailwindEsbuildMin": {
+          "bytes": 259220,
+          "gzip": 37402
+        },
+        "oursOwnMinify": {
+          "bytes": 258158,
+          "gzip": 35208
+        },
+        "tailwindRaw": {
+          "bytes": 355556,
+          "gzip": 39068
+        }
+      },
+      "sizeGate": "pass"
+    },
+    "unknown-heavy": {
+      "candidates": 9385,
+      "timeMs": {
+        "ours": {
+          "median": 14.259417000000212,
+          "min": 12.735375000000204,
+          "max": 16.354749999999967
+        },
+        "tailwindCompilePlusBuild": {
+          "median": 34.9773339999997,
+          "min": 32.73462500000005,
+          "max": 49.24066600000015
+        },
+        "tailwindBuildOnly": {
+          "median": 0.21620800000027884,
+          "min": 0.21550000000024738,
+          "max": 0.22550000000001091
+        },
+        "buildRatioMedian": 0.407675925214893,
+        "oursPerCandidateMedian": 0.001519383803942484,
+        "tailwindPerCandidateMedian": 0.003726940223761289
+      },
+      "size": {
+        "oursEsbuildMin": {
+          "bytes": 256467,
+          "gzip": 35178
+        },
+        "tailwindEsbuildMin": {
+          "bytes": 259220,
+          "gzip": 37402
+        },
+        "oursOwnMinify": {
+          "bytes": 258158,
+          "gzip": 35208
+        },
+        "tailwindRaw": {
+          "bytes": 355556,
+          "gzip": 39068
+        }
+      },
+      "sizeGate": "not gated"
+    }
+  }
+}
