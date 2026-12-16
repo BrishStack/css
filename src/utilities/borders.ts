@@ -2,7 +2,7 @@ import type { Declaration, Registry } from '../registry.js';
 import { color, isColor, isInteger, keys, length, SAMPLE } from './values.js';
 
 // Bootstrap 5 already defines the bs-prefixed border-style variable, so ours takes another name.
-const STYLE = '--bs-border-line-style';
+export const STYLE = '--bs-border-line-style';
 const LINE_WIDTHS = new Set(['thin', 'medium', 'thick']);
 
 const SIDES: Record<string, string> = {
@@ -15,6 +15,8 @@ const SIDES: Record<string, string> = {
   l: 'border-left',
   s: 'border-inline-start',
   e: 'border-inline-end',
+  bs: 'border-block-start',
+  be: 'border-block-end',
 };
 
 const CORNERS: Record<string, string[]> = {

@@ -46,12 +46,10 @@ export function colors(r: Registry): void {
   r.staticUtility('stroke-none', [['stroke', 'none']]);
 
   // A colour, or another value Tailwind gives elsewhere: only `stroke` widths are here yet.
+  // outline, ring and ring-offset are in edges.ts.
   const either: Record<string, string> = {
     stroke: 'stroke',
     decoration: 'text-decoration-color',
-    outline: 'outline-color',
-    ring: '--bs-ring-color',
-    'ring-offset': '--bs-ring-offset-color',
   };
   for (const [root, prop] of Object.entries(either))
     r.functionalUtility(
@@ -60,7 +58,7 @@ export function colors(r: Registry): void {
         const v = c.value;
         if (!v) return null;
         if (v.kind === 'arbitrary' ? !isColor(v) : isInteger(v.value)) {
-          if (root !== 'stroke' || c.modifier) return null; // shortcut: decoration, outline and ring widths are M2 Tasks 3 and 6
+          if (root !== 'stroke' || c.modifier) return null; // shortcut: decoration thickness is M2 Task 6
           return [['stroke-width', v.value]];
         }
         const out = color(c, theme);

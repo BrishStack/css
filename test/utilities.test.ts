@@ -3,7 +3,7 @@ import { dirname, join, resolve } from 'node:path';
 import { compile as twCompile } from 'tailwindcss';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { parseClass } from '../src/parse.js';
-import { type Declaration, SORT } from '../src/registry.js';
+import { type Declaration, isAtRule, SORT } from '../src/registry.js';
 import { defaultTheme } from '../src/theme/defaults.js';
 import { Theme } from '../src/theme/theme.js';
 import { createRegistry } from '../src/utilities/index.js';
@@ -12,8 +12,8 @@ const registry = createRegistry();
 const parse = (cls: string) => parseClass(cls, (r) => registry.isRoot(r));
 const ours = (cls: string, theme = new Theme(defaultTheme)) => {
   const c = parse(cls);
-  // the sort marker is never written, as Tailwind's --tw-sort
-  return (c && registry.compile(c, theme)?.filter(([p]) => p !== SORT)) ?? null;
+  // the sort marker is never written, as Tailwind's --tw-sort; a nested at-rule's declarations follow it, as here
+  return (c && registry.compile(c, theme)?.filter(([p]) => p !== SORT && !isAtRule(p))) ?? null;
 };
 
 // Tailwind's names, renamed to ours. Bootstrap 5 defines --bs-border-style, so ours differs.
@@ -110,9 +110,17 @@ const edges =
   via-none/50 shadow-md/50 shadow-red-500/50 shadow-[0_0_2px]/50 shadow-[red] shadow-xl/[0.2] shadow-inner/50
   shadow-md/foo shadow-inherit/50 shadow-[0_1px_rgb(0_0_0/0.5),0_2px_currentcolor]/25 stroke-[2] stroke-[red] stroke-1.5
   stroke-2/50 accent-[red] placeholder-red-500/50 ring-red-500/50 ring-offset-[red] outline-[red] decoration-[red]
-  decoration-red-500/[0.5] fill-[red]/50 caret-current/50 shadow/50 shadow/foo border/50 text/50 -shadow/50 rounded/50`.split(
-    /\s+/,
-  );
+  decoration-red-500/[0.5] fill-[red]/50 caret-current/50 shadow/50 shadow/foo border/50 text/50 -shadow/50 rounded/50
+  space-x-0 -space-x-0 space-y-[0px] space-x-[0] space-x-[0rem] space-x-[0%] -space-x-px -space-x-[3px] space-x-1/2
+  -space-x-reverse space-x-reverse/50 space-x-[calc(1px+2px)] space-x-[color:red] divide-x-[3px]/50 divide-x-[color:red]
+  divide-x-[thin] divide-y-[length:var(--x)] divide-[3px] divide-[red] divide-red-500/50 divide-current -divide-x
+  divide-x-px divide-x-reverse/50 divide-dashed/50 divide-hidden ring-[3px] ring-[thin] ring-[length:var(--x)]
+  ring-[number:3] ring-2/50 ring-inset/50 -ring-2 ring-1.5 inset-ring-[3px] inset-ring-red-500/50 inset-ring/50
+  ring-offset-[3px] ring-offset-[3px]/50 ring-offset-2/50 ring-offset ring-offset-[color:var(--x)] outline-[3px]
+  outline-[thin] outline-[length:var(--x)] outline-[50%] outline-[number:2] outline-2/50 outline/50 outline-1.5
+  outline-offset-[3px] -outline-offset-[3px] -outline-offset-0 outline-offset-px outline-offset-[color:red]
+  -outline-hidden outline-hidden! space-x-4! border-bs-[thin] border-be-[3px] border-s-red-500/50 border-be-[red]
+  -border-bs-2 border-bs-2/50`.split(/\s+/);
 
 describe('parity with Tailwind 4.3.5', () => {
   const classes = [...new Set([...registry.list(), ...edges])];

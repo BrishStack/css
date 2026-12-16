@@ -2,6 +2,7 @@ import { Registry } from '../registry.js';
 import { backgrounds } from './backgrounds.js';
 import { borders } from './borders.js';
 import { colors } from './color.js';
+import { edges } from './edges.js';
 import { effects } from './effects.js';
 import { flexbox } from './flexbox.js';
 import { layout } from './layout.js';
@@ -12,6 +13,7 @@ import { typography } from './typography.js';
 /** A registry with every utility. */
 export function createRegistry(): Registry {
   const r = new Registry();
-  for (const family of [layout, flexbox, spacing, sizing, typography, colors, backgrounds, borders, effects]) family(r);
+  for (const family of [layout, flexbox, spacing, sizing, typography, colors, backgrounds, borders, edges, effects])
+    family(r);
   return r;
 }

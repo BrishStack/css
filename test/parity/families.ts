@@ -126,4 +126,8 @@ export const ENABLED: readonly string[] = [
   'bg-linear',
   'bg-radial',
   'bg-conic',
+  // M2 Task 3: borders and edges.
+  'inset-ring',
+  'divide',
+  'space',
 ];

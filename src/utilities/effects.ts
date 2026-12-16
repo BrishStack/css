@@ -1,7 +1,7 @@
 import type { Registry } from '../registry.js';
 import { color, isMultiple, keys, split } from './values.js';
 
-const SHADOW_GROUP = [
+export const SHADOW_GROUP = [
   '--bs-shadow',
   '--bs-shadow-color',
   '--bs-shadow-alpha',
@@ -17,7 +17,7 @@ const SHADOW_GROUP = [
   '--bs-ring-offset-color',
   '--bs-ring-offset-shadow',
 ];
-const BOX_SHADOW =
+export const BOX_SHADOW =
   'var(--bs-inset-shadow), var(--bs-inset-ring-shadow), var(--bs-ring-offset-shadow), var(--bs-ring-shadow), var(--bs-shadow)';
 
 /** Tailwind's colour at an alpha: `color-mix` for currentcolor, relative oklab for the rest. */

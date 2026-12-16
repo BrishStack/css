@@ -22,14 +22,8 @@ export const noBefore = /^-?(?:placeholder|space|divide)-/;
  */
 export const uncompiled: [pattern: RegExp, reason: string][] = [
   [/-(?:mauve|mist|olive|taupe)-\d+$/, "our palette is our own: it has none of Tailwind 4.3's added scales"],
-  [
-    /^-?outline(?:-(?:\d+|offset-\d+|hidden|none|solid|dashed|dotted|double))?$/,
-    'M2 Task 3: outline width, style and offset',
-  ],
-  [/^ring(?:-\d+|-inset|-offset-\d+)?$/, 'M2 Task 3: ring width, inset and offset width'],
   [/^decoration-(?:\d+|auto|from-font|solid|double|dotted|dashed|wavy)$/, 'M2 Task 6: decoration style and thickness'],
   [/^bg-blend-/, 'M2 Task 8: blend modes'],
-  [/^border-(?:bs|be)(?:-|$)/, 'M2 Task 3: logical block borders'],
   [/^-?inset-(?:s|e|bs|be)-/, 'M2 Task 4: logical insets'],
   [/^(?:(?:min|max)-)?(?:block|inline)-(?!(?:table|block|flex|grid)$)/, 'M2 Task 4: logical sizes'],
   [/^(?:inline-table|box-decoration-.+|not-sr-only)$/, 'M2 Task 4: layout extras'],

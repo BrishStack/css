@@ -32,4 +32,5 @@ it('orders the whole corpus as Tailwind 4.3.5 does', async () => {
     return (at.get(prev) as number) > (at.get(c) as number) ? [`${prev} before ${c}`] : [];
   });
   expect(inversions).toEqual([]);
-});
+  // the corpus times ten variants: over 5 s under coverage
+}, 60_000);

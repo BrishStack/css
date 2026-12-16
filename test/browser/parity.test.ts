@@ -411,9 +411,14 @@ describe('parity with Tailwind', () => {
   });
 
   it('sees each system apply a class', () => {
-    const e = effects(['p-4', 'shadow-md', 'before:block'], 768);
+    const e = effects(['p-4', 'shadow-md', 'before:block', 'space-x-4'], 768);
     for (const system of Object.keys(systems) as System[]) {
-      const [p, shadow, before] = e[system] as Effect[];
+      const [p, shadow, before, space] = e[system] as Effect[];
+      expect(space, system).toMatchObject({ 'first child margin-right': '16px', 'middle child margin-right': '16px' });
+      expect(
+        Object.keys(space ?? {}).filter((k) => k.startsWith('last child')),
+        system,
+      ).toEqual([]);
       expect(p?.['padding-top'], system).toBe('16px');
       expect(shadow?.['box-shadow'], system).toMatch(/px/);
       expect(before?.['::before content'], system).toBe('""');

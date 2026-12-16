@@ -139,7 +139,20 @@ describe('compile', () => {
 
   it('never nests a style rule', () => {
     for (const minify of [false, true]) {
-      const { css } = run(['p-4', 'md:hover:p-1', 'hover:p-1', 'shadow-md', 'before:p-1', 'dark:p-2'], IMPORT, minify);
+      const { css } = run(
+        [
+          'p-4',
+          'md:hover:p-1',
+          'hover:p-1',
+          'shadow-md',
+          'before:p-1',
+          'dark:p-2',
+          'outline-hidden',
+          'hover:space-x-4',
+        ],
+        IMPORT,
+        minify,
+      );
       expect(nestedStyleRule(css)).toBeNull();
     }
     expect(nestedStyleRule('.a { .b { color: red } }')).not.toBeNull();
@@ -397,5 +410,35 @@ describe('hardening', () => {
     expect(css).toContain('--font-sans: "<\\/STYLE>";');
     expect(css).toContain('.a { content: "<\\/style>"; }');
     expect(css).toContain('color: \\<\\/style;');
+  });
+
+  it("styles the children with Tailwind's selector, flat, the variants on the element itself", () => {
+    const { css, classes, warnings } = run([
+      'space-x-4',
+      'hover:space-x-4',
+      'first:space-x-4',
+      'md:divide-y',
+      'before:space-x-4',
+    ]);
+    expect(css).toContain(':where(.space-x-4 > :not(:last-child)) {\n    --bs-space-x-reverse: 0;');
+    expect(css).toContain('@media (hover: hover) {\n    :where(.hover\\:space-x-4:hover > :not(:last-child)) {');
+    expect(css).toContain(':where(.first\\:space-x-4:first-child > :not(:last-child)) {');
+    expect(css).toContain('@media (width >= 48rem) {\n    :where(.md\\:divide-y > :not(:last-child)) {');
+    // a pseudo-element has no children: Tailwind's nested rule under ::before matches nothing
+    expect(classes).not.toContain('before:space-x-4');
+    expect(warnings).toEqual(['Unknown class "before:space-x-4"']);
+  });
+
+  it("writes outline-hidden's forced-colors fallback in a copy of its rule, right after it", () => {
+    const { css } = run(['outline-hidden!', 'md:outline-hidden', 'md:outline-offset-4']);
+    const at = '@media (forced-colors: active) {';
+    expect(css).toContain(
+      `.outline-hidden\\! {\n    --bs-outline-style: none !important;\n    outline-style: none !important;\n  }\n  ${at}\n    .outline-hidden\\! {\n      outline: 2px solid transparent !important;`,
+    );
+    // under the same at-rules as its rule, before the next rule there
+    const md = css.slice(css.indexOf('@media (width >= 48rem)'));
+    expect(md.indexOf('.md\\:outline-hidden {')).toBeLessThan(md.indexOf(at));
+    expect(md.indexOf(at)).toBeLessThan(md.indexOf('.md\\:outline-offset-4 {'));
+    expect(md.match(/@media \(width >= 48rem\)/g)).toHaveLength(1);
   });
 });

@@ -120,6 +120,18 @@ const SHAPES: ((p: string) => string)[] = [
   (p) => `shadow-[${p}]/[${p}]`,
   (p) => `placeholder-[${p}]`,
   (p) => `bg-[${['length', 'url', 'image', 'color'][p.length % 4]}:${p}]`,
+  // borders and edges: rings, outlines, the children's selector, logical sides
+  (p) => `ring-[${p}]`,
+  (p) => `inset-ring-[${p}]/[${p}]`,
+  (p) => `ring-offset-[length:${p}]`,
+  (p) => `outline-[${p}]`,
+  (p) => `-outline-offset-[${p}]`,
+  (p) => `divide-[${p}]`,
+  (p) => `hover:divide-x-[${p}]`,
+  (p) => `space-x-[${p}]`,
+  (p) => `-space-y-[${p}]!`,
+  (p) => `border-s-[${p}]`,
+  (p) => `border-bs-[${p}]`,
 ];
 
 it('never lets a hostile class escape its declaration (20,000 seeded cases)', () => {
