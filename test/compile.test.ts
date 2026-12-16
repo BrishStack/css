@@ -319,29 +319,31 @@ describe('used theme variables', () => {
 
 describe('hostile candidates', () => {
   const nested = (n: number) => `w-[${'a'.repeat(n)}${'('.repeat(n)}${')'.repeat(n)}]`;
-  const median = (xs: number[]) => [...xs].sort((a, b) => a - b)[1] as number;
   const time = (raw: string) => {
     const t = performance.now();
     run([raw, 'p-1']);
     return performance.now() - t;
   };
-  // Time n and 10n units: linear growth gives a ratio near 10, quadratic near 100. Absolute time is
-  // no guide on a loaded machine, so only the ratio is asserted, plus a generous ceiling against a hang.
+  // The fastest of 5 runs after a warm-up: interference only ever adds time.
+  const fastest = (raw: string) => {
+    time(raw);
+    return Math.min(...[1, 2, 3, 4, 5].map(() => time(raw)));
+  };
+  // Time n and 10n units, minus the fixed cost of compiling alone: linear growth gives a ratio near
+  // 10, quadratic near 100. The small side must take a few ms, or noise swamps the ratio. Absolute
+  // time is no guide on a loaded machine, so only the ratio is asserted, plus a ceiling against a hang.
   it.each([
-    ['nested brackets', 1000, (n: number) => nested(n)],
-    ['calc()', 330, (n: number) => `w-[${'calc(1px)'.repeat(n)}]`],
-    ['dashes', 1500, (n: number) => `${'a-'.repeat(n)}4`],
-    ['url(', 750, (n: number) => `bg-[${'url('.repeat(n)}]`],
-    ['variants', 600, (n: number) => `${'dark:'.repeat(n)}p-4`],
+    ['nested brackets', 15000, (n: number) => nested(n)],
+    ['calc()', 3300, (n: number) => `w-[${'calc(1px)'.repeat(n)}]`],
+    ['dashes', 300000, (n: number) => `${'a-'.repeat(n)}4`],
+    ['url(', 300000, (n: number) => `bg-[${'url('.repeat(n)}]`],
+    ['variants', 100000, (n: number) => `${'dark:'.repeat(n)}p-4`],
   ])('grows linearly with %s', (_, n, build) => {
-    const small = build(n);
-    const large = build(n * 10);
-    time(small);
-    time(large);
-    const s = median([time(small), time(small), time(small)]);
-    const l = median([time(large), time(large), time(large)]);
+    const base = fastest('p-1');
+    const s = Math.max(fastest(build(n)) - base, 0.05);
+    const l = fastest(build(n * 10)) - base;
     expect(l).toBeLessThan(2000);
-    expect(l / Math.max(s, 0.05)).toBeLessThan(30);
+    expect(l / s).toBeLessThan(30);
   });
 
   it('rejects 3000 stacked variants with a warning, and still emits the other classes', () => {
