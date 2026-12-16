@@ -188,6 +188,12 @@ export function parseClass(raw: string, isRoot: (root: string) => boolean): Cand
 
   // longest root: the whole base, then each '-' from the right
   let root = isRoot(base) ? base : null;
+  // a bare root with a modifier: bg-radial/oklch, shadow/50
+  const bare = root === null ? (topLevel(base, '/') as number[]).at(-1) : undefined;
+  if (bare !== undefined && isRoot(base.slice(0, bare))) {
+    const modifier = parseValue(base.slice(bare + 1));
+    return modifier && !negative ? { ...cand, root: base.slice(0, bare), modifier } : null;
+  }
   let rest = '';
   if (root === null) {
     // Roots are short: looking past MAX_ROOT would make a long dashed class quadratic.

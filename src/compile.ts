@@ -3,7 +3,7 @@ import { declarations, readConfig, scan } from './config.js';
 import { type Block, emit } from './emit.js';
 import { escapeClass } from './escape.js';
 import { parseClass } from './parse.js';
-import { AT_PROPERTIES, type Declaration } from './registry.js';
+import { AT_PROPERTIES, type Declaration, SORT } from './registry.js';
 import { compareRules, type SortKey, sortKey } from './sort.js';
 import { defaultTheme } from './theme/defaults.js';
 import { Theme } from './theme/theme.js';
@@ -51,8 +51,10 @@ export function compile(css: string, options: CompileOptions = {}): CompileResul
   for (const raw of new Set(options.candidates ?? [])) {
     if (!raw) continue;
     const c = parseClass(raw, isRoot);
+    const pseudo = c ? registry.pseudo(c) : '';
     let rule: Rule | null = c && {
-      selector: `.${escapeClass(raw)}`,
+      selector: `.${escapeClass(raw)}${pseudo}`,
+      ...(pseudo && { suffix: pseudo }),
       atRules: [],
       declarations: [],
       layer: 'utilities',
@@ -66,11 +68,18 @@ export function compile(css: string, options: CompileOptions = {}): CompileResul
       continue;
     }
     rule.declarations = [...rule.declarations, ...decls];
+    let sortedBy = false;
+    const properties = rule.declarations.map(([p, v]) => {
+      if (sortedBy) return '';
+      sortedBy = p === SORT;
+      return sortedBy ? v : p;
+    });
+    rule.declarations = rule.declarations.filter(([p]) => p !== SORT);
     for (const text of registry.atProperties(c, theme)) atProperties.add(text);
     for (const name of rule.atProperties ?? []) atProperties.add(AT_PROPERTIES[name] as string);
     let mask = 0n;
     for (const v of c.variants) mask |= 1n << BigInt(variants.order(v));
-    entries.push({ raw, variants: mask, properties: rule.declarations.map(([p]) => p), rule });
+    entries.push({ raw, variants: mask, properties, rule });
   }
   const sorted = entries.map(sortKey).sort(compareRules);
 

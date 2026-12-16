@@ -12,7 +12,16 @@ export interface UtilityOptions {
   values?: string[];
   /** Names of the @property registrations (in AT_PROPERTIES) the utility needs when its output uses one of them. */
   atProperties?: string[];
+  /** A pseudo-element the rule targets, such as `::placeholder`: variants add their selectors before it. */
+  pseudo?: string;
 }
+
+/**
+ * A declaration with this property is never written: like Tailwind's `--tw-sort`, it names the
+ * property the rule sorts by, and the declarations after it count but do not sort. With an empty
+ * value, last, it only counts.
+ */
+export const SORT = '--bs-sort';
 
 interface Functional extends UtilityOptions {
   compile: CompileFn;
@@ -44,6 +53,15 @@ export const AT_PROPERTIES: Record<string, string> = {
   '--bs-ring-offset-width': none('--bs-ring-offset-width', '<length>', '0px'),
   '--bs-ring-offset-color': none('--bs-ring-offset-color', '*', '#fff'),
   '--bs-ring-offset-shadow': none('--bs-ring-offset-shadow', '*', '0 0 #0000'),
+  '--bs-gradient-position': none('--bs-gradient-position'),
+  '--bs-gradient-from': none('--bs-gradient-from', '<color>', '#0000'),
+  '--bs-gradient-via': none('--bs-gradient-via', '<color>', '#0000'),
+  '--bs-gradient-to': none('--bs-gradient-to', '<color>', '#0000'),
+  '--bs-gradient-stops': none('--bs-gradient-stops'),
+  '--bs-gradient-via-stops': none('--bs-gradient-via-stops'),
+  '--bs-gradient-from-position': none('--bs-gradient-from-position', '<length-percentage>', '0%'),
+  '--bs-gradient-via-position': none('--bs-gradient-via-position', '<length-percentage>', '50%'),
+  '--bs-gradient-to-position': none('--bs-gradient-to-position', '<length-percentage>', '100%'),
 };
 
 export class Registry {
@@ -65,7 +83,7 @@ export class Registry {
 
   compile(c: Candidate, theme: Theme): Declaration[] | null {
     const decls = this.#compile(c, theme);
-    return decls && c.important ? decls.map(([p, v]) => [p, `${v} !important`]) : decls;
+    return decls && c.important ? decls.map(([p, v]) => [p, p === SORT ? v : `${v} !important`]) : decls;
   }
 
   #compile(c: Candidate, theme: Theme): Declaration[] | null {
@@ -81,6 +99,11 @@ export class Registry {
   /** Theme defaults to the default theme; pass the user's so their own keys (bg-brand) resolve. */
   properties(c: Candidate, theme: Theme = this.#theme): string[] {
     return (this.#compile(c, theme) ?? []).map(([p]) => p);
+  }
+
+  /** The pseudo-element a class's rule targets, or ''. */
+  pseudo(c: Candidate): string {
+    return (!c.property && this.#functional.get(c.root)?.pseudo) || '';
   }
 
   /** The @property blocks a class needs: its utility's group, when its output mentions any of it. */
