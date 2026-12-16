@@ -19,6 +19,24 @@ const DATA_TYPES = new Set(
   ),
 );
 const CLOSE = new Set([')', ']']);
+const MAX_VARIANTS = 16;
+const MAX_ROOT = 64;
+
+/**
+ * The name before the `(` at `open`, read backwards; null if it may hold an escape. A space or tab counts
+ * when a hex digit precedes it, as it can end a hex escape (`u\72 l(`): the name is then what follows it.
+ */
+function functionName(value: string, open: number): string | null {
+  let j = open;
+  for (; j > 0; j--) {
+    const c = value[j - 1] as string;
+    if (/[\w\\-]/.test(c)) continue;
+    if ((c === ' ' || c === '\t') && j > 1 && /[0-9a-fA-F]/.test(value[j - 2] as string)) continue;
+    break;
+  }
+  const run = value.slice(j, open);
+  return run.includes('\\') ? null : (run.split(/[ \t]/).pop() as string);
+}
 
 /** True if the value is safe to place inside a declaration: balanced, no escape from it. */
 export function validArbitrary(value: string): boolean {
@@ -40,8 +58,8 @@ export function validArbitrary(value: string): boolean {
     else if (c === '/' && value[i + 1] === '*') return false;
     else if (c === '(') {
       // the CSS tokenizer reads an unquoted url( body differently from a string: follow it
-      const ident = /(?:[\w-]|\\(?:[0-9a-fA-F]{1,6}[ \t]?|[^\n]))+$/.exec(value.slice(0, i))?.[0] ?? '';
-      if (ident.includes('\\')) return false; // escaped function name, e.g. u\72l(
+      const ident = functionName(value, i);
+      if (ident === null) return false; // escaped function name, e.g. u\72l(
       stack.push(')');
       if (ident.toLowerCase() === 'url') {
         let j = i + 1;
@@ -91,10 +109,12 @@ const spaceMath = (s: string) =>
 function decode(s: string): string {
   let out = '';
   let i = 0;
+  const math = /(?<![\w-])(?:calc|min|max|clamp)\(/g;
   for (;;) {
-    const m = /(?<![\w-])(?:calc|min|max|clamp)\(/.exec(s.slice(i));
+    math.lastIndex = i;
+    const m = math.exec(s);
     if (!m) break;
-    const j = i + m.index;
+    const j = m.index;
     let depth = 0;
     let k = j + m[0].length - 1;
     for (; k < s.length; k++) {
@@ -140,7 +160,9 @@ export function parseClass(raw: string, isRoot: (root: string) => boolean): Cand
   }
   let base = parts.pop() as string;
   const variants = parts;
-  if (variants.some((v) => !v)) return null;
+  // A repeated variant adds nothing; the cap bounds the nesting compile and emit build.
+  if (variants.length > MAX_VARIANTS || new Set(variants).size !== variants.length || variants.some((v) => !v))
+    return null;
 
   let important = false;
   if (base.endsWith('!')) {
@@ -167,7 +189,8 @@ export function parseClass(raw: string, isRoot: (root: string) => boolean): Cand
   let root = isRoot(base) ? base : null;
   let rest = '';
   if (root === null) {
-    for (let i = base.lastIndexOf('-'); i > 0; i = base.lastIndexOf('-', i - 1)) {
+    // Roots are short: looking past MAX_ROOT would make a long dashed class quadratic.
+    for (let i = base.lastIndexOf('-', MAX_ROOT); i > 0; i = base.lastIndexOf('-', i - 1)) {
       if (isRoot(base.slice(0, i))) {
         root = base.slice(0, i);
         rest = base.slice(i + 1);

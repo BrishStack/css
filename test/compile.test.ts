@@ -316,3 +316,39 @@ describe('used theme variables', () => {
     expect(new Set(ours)).toEqual(new Set(await twThemeVars(classes, theme)));
   });
 });
+
+describe('hostile candidates', () => {
+  const nested = (n: number) => `w-[${'a'.repeat(n)}${'('.repeat(n)}${')'.repeat(n)}]`;
+  it.each([
+    ['9 KB of nested brackets', nested(3000)],
+    ['30 KB of nested brackets', nested(10000)],
+    ['30 KB of calc()', `w-[${'calc(1px)'.repeat(3300)}]`],
+    ['30 KB of dashes', `${'a-'.repeat(15000)}4`],
+    ['30 KB of url(', `bg-[${'url('.repeat(7500)}]`],
+    ['30 KB of variants', `${'dark:'.repeat(6000)}p-4`],
+  ])('compiles or rejects %s in under 100 ms', (_, raw) => {
+    const start = performance.now();
+    run([raw, 'p-1']);
+    expect(performance.now() - start).toBeLessThan(100);
+  });
+
+  it('rejects 3000 stacked variants with a warning, and still emits the other classes', () => {
+    const raw = `${'dark:'.repeat(3000)}p-4`;
+    const r = run([raw, 'p-1', 'm-2']);
+    expect(r.warnings).toEqual([`Unknown class "${raw}"`]);
+    expect(r.classes).toEqual(['m-2', 'p-1']);
+  });
+
+  it.each([
+    'hover:hover:p-4',
+    'md:hover:md:p-4',
+    `${'sm: md: lg: xl: 2xl: max-sm: max-md: max-lg: max-xl: max-2xl: dark: hover: focus: active: first: last: odd:'.replaceAll(' ', '')}p-4`,
+  ])('rejects %s: a repeated variant, or more than 16', (raw) => {
+    expect(run([raw]).warnings).toEqual([`Unknown class "${raw}"`]);
+  });
+
+  it('accepts 16 different variants', () => {
+    const raw = `${'sm: md: lg: xl: 2xl: max-sm: max-md: max-lg: max-xl: max-2xl: dark: focus: active: first: last: hover:'.replaceAll(' ', '')}p-4`;
+    expect(run([raw]).classes).toEqual([raw]);
+  });
+});
