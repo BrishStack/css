@@ -30,6 +30,7 @@ export default defineConfig({
         test: {
           name: 'browser',
           include: ['test/browser/**/*.test.ts'],
+          globalSetup: ['test/parity/setup.ts'],
           browser: {
             enabled: true,
             headless: true,
