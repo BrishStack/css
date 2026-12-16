@@ -102,6 +102,18 @@ describe('compile', () => {
     expect(css.indexOf('.card')).toBeGreaterThan(css.indexOf('.p-4'));
   });
 
+  it('keeps @charset and @import without the entry import', () => {
+    const r = compile('@charset "utf-8";\n@import url(a.css);\n.a{color:red}', { candidates: ['p-4'] });
+    expect(r.css).toBe('@charset "utf-8";\n@import url(a.css);\n.a{color:red}\n');
+    expect(r.warnings).toEqual([]);
+  });
+
+  it('warns on a @theme without the entry import', () => {
+    const r = run(['p-4'], '@theme { --spacing: 1rem; }\n.a{color:red}');
+    expect(r.warnings).toEqual(['@theme needs @import "@brishstack/css"']);
+    expect(r.css).toBe('.a{color:red}\n');
+  });
+
   it('writes the preflight and the @property rules used into bs.base, once each', () => {
     const { css } = run(['shadow-md', 'shadow-lg', 'before:p-1', 'font-bold']);
     const base = css.slice(css.indexOf('@layer bs.base {'), css.indexOf('@layer bs.theme'));

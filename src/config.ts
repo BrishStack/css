@@ -144,16 +144,19 @@ function dropNestedTheme(css: string, warnings: string[]): string {
 /** Reads `@import "@brishstack/css"` and `@theme { … }`; every other statement is kept as written. */
 export function readConfig(css: string): Config {
   const config: Config = { imported: false, theme: [], hoisted: [], rest: [], warnings: [] };
+  let themed = false;
   for (const s of scan(css)) {
     const name = /^@[\w-]+/.exec(s.prelude)?.[0].toLowerCase();
     if (name === '@import' && s.block === null && isEntry(s.prelude.slice(7))) config.imported = true;
-    else if (name === '@theme' && s.block !== null)
+    else if (name === '@theme' && s.block !== null) {
+      themed = true;
       // shortcut: plain `--name: value` entries only; Tailwind's @theme options and @keyframes are milestone 2.
       for (const [k, v] of declarations(s.block)) {
         if (k.startsWith('--') && !v.includes('{')) config.theme.push([k, v]);
       }
-    else if ((name === '@import' || name === '@charset') && s.block === null) config.hoisted.push(s.text);
+    } else if ((name === '@import' || name === '@charset') && s.block === null) config.hoisted.push(s.text);
     else config.rest.push(s.block === null ? s.text : dropNestedTheme(s.text, config.warnings));
   }
+  if (themed && !config.imported) config.warnings.push('@theme needs @import "@brishstack/css"');
   return config;
 }

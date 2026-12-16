@@ -40,7 +40,11 @@ interface Entry extends SortKey {
 export function compile(css: string, options: CompileOptions = {}): CompileResult {
   const config = readConfig(css);
   if (!config.imported)
-    return { css: config.rest.map((s) => `${s}\n`).join(''), classes: [], warnings: config.warnings };
+    return {
+      css: [...config.hoisted, ...config.rest].map((s) => `${s}\n`).join(''),
+      classes: [],
+      warnings: config.warnings,
+    };
   const theme = new Theme(defaultTheme).extend(config.theme);
   for (const name of BASE_THEME) theme.markUsed(name);
 
