@@ -68,13 +68,15 @@ export function compile(css: string, options: CompileOptions = {}): CompileResul
       continue;
     }
     rule.declarations = [...rule.declarations, ...decls];
+    // only a utility's output carries the marker: an arbitrary [--bs-sort:x] is a plain custom property
+    const marker = (p: string) => p === SORT && !c.property;
     let sortedBy = false;
     const properties = rule.declarations.map(([p, v]) => {
       if (sortedBy) return '';
-      sortedBy = p === SORT;
+      sortedBy = marker(p);
       return sortedBy ? v : p;
     });
-    rule.declarations = rule.declarations.filter(([p]) => p !== SORT);
+    rule.declarations = rule.declarations.filter(([p]) => !marker(p));
     for (const text of registry.atProperties(c, theme)) atProperties.add(text);
     for (const name of rule.atProperties ?? []) atProperties.add(AT_PROPERTIES[name] as string);
     let mask = 0n;

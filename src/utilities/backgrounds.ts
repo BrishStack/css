@@ -1,7 +1,7 @@
 import type { Candidate, Value } from '../parse.js';
 import { type Declaration, type Registry, SORT } from '../registry.js';
 import { SPECIAL } from './color.js';
-import { color, isColor, isInteger, keys } from './values.js';
+import { color, isColor, isInteger, keys, split } from './values.js';
 
 const GRADIENT = [
   '--bs-gradient-position',
@@ -60,22 +60,6 @@ const ANGLE = new RegExp(`^${NUM}(?:deg|rad|grad|turn)$`);
 const MATH = /(?:calc|min|max|clamp|mod|rem|sin|cos|tan|asin|acos|atan|atan2|pow|sqrt|hypot|log|exp|round)\(/;
 const isLength = (s: string) => LENGTH.test(s) || MATH.test(s);
 const isPercent = (s: string) => PERCENT.test(s) || MATH.test(s);
-
-/** Split at top-level `sep`, outside parentheses. */
-const split = (s: string, sep: string): string[] => {
-  const out: string[] = [];
-  let depth = 0;
-  let from = 0;
-  for (let i = 0; i < s.length; i++) {
-    if (s[i] === '(') depth++;
-    else if (s[i] === ')') depth--;
-    else if (s[i] === sep && depth === 0) {
-      out.push(s.slice(from, i));
-      from = i + 1;
-    }
-  }
-  return [...out, s.slice(from)].map((p) => p.trim()).filter(Boolean);
-};
 
 /** Tailwind's `image`, `position` and `bg-size` data types, in its order; a var() or anything else is a colour. */
 function bgType(v: string): 'image' | 'position' | 'size' | null {

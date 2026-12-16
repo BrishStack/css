@@ -163,6 +163,8 @@ describe('Registry', () => {
   it('reports the properties a class sets', () => {
     const c = parse('size-4');
     expect(c && registry.properties(c)).toEqual(['width', 'height']);
+    const placeholder = parse('placeholder-red-500');
+    expect(placeholder && registry.properties(placeholder)).toEqual(['color']);
   });
 
   it('follows theme overrides', () => {

@@ -83,7 +83,7 @@ export class Registry {
 
   compile(c: Candidate, theme: Theme): Declaration[] | null {
     const decls = this.#compile(c, theme);
-    return decls && c.important ? decls.map(([p, v]) => [p, p === SORT ? v : `${v} !important`]) : decls;
+    return decls && c.important ? decls.map(([p, v]) => [p, p === SORT && !c.property ? v : `${v} !important`]) : decls;
   }
 
   #compile(c: Candidate, theme: Theme): Declaration[] | null {
@@ -98,7 +98,7 @@ export class Registry {
 
   /** Theme defaults to the default theme; pass the user's so their own keys (bg-brand) resolve. */
   properties(c: Candidate, theme: Theme = this.#theme): string[] {
-    return (this.#compile(c, theme) ?? []).map(([p]) => p);
+    return (this.#compile(c, theme) ?? []).map(([p]) => p).filter((p) => p !== SORT || !!c.property);
   }
 
   /** The pseudo-element a class's rule targets, or ''. */

@@ -19,6 +19,12 @@ function nestedStyleRule(css: string): string | null {
 }
 
 describe('compile', () => {
+  it('writes an arbitrary --bs-sort property like any custom property', () => {
+    const { css, classes } = run(['[--bs-sort:color]']);
+    expect(classes).toEqual(['[--bs-sort:color]']);
+    expect(css).toContain('--bs-sort: color;');
+  });
+
   it('starts with the layer order', () => {
     expect(run(['p-4']).css.startsWith('@layer bs.base, bs.theme, bs.components, bs.utilities;')).toBe(true);
   });

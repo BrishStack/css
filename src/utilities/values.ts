@@ -94,3 +94,19 @@ export function color(c: Candidate, theme: Theme): string | null {
   else alpha = NUMBER.test(m.value.replace(/^\./, '0.')) ? `${+(Number(m.value) * 100).toFixed(6)}%` : m.value;
   return alpha && `color-mix(in oklab, ${base} ${alpha}, transparent)`;
 }
+
+/** Split at top-level occurrences of `sep` (outside parentheses). */
+export function split(s: string, sep: string): string[] {
+  const out: string[] = [];
+  let depth = 0;
+  let from = 0;
+  for (let i = 0; i < s.length; i++) {
+    if (s[i] === '(') depth++;
+    else if (s[i] === ')') depth--;
+    else if (s[i] === sep && depth === 0) {
+      out.push(s.slice(from, i));
+      from = i + 1;
+    }
+  }
+  return [...out, s.slice(from)].map((p) => p.trim()).filter(Boolean);
+}

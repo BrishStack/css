@@ -1,5 +1,5 @@
 import type { Registry } from '../registry.js';
-import { color, isMultiple, keys } from './values.js';
+import { color, isMultiple, keys, split } from './values.js';
 
 const SHADOW_GROUP = [
   '--bs-shadow',
@@ -19,22 +19,6 @@ const SHADOW_GROUP = [
 ];
 const BOX_SHADOW =
   'var(--bs-inset-shadow), var(--bs-inset-ring-shadow), var(--bs-ring-offset-shadow), var(--bs-ring-shadow), var(--bs-shadow)';
-
-/** Split at top-level occurrences of `sep` (outside parentheses). */
-function split(s: string, sep: string): string[] {
-  const out: string[] = [];
-  let depth = 0;
-  let from = 0;
-  for (let i = 0; i < s.length; i++) {
-    if (s[i] === '(') depth++;
-    else if (s[i] === ')') depth--;
-    else if (s[i] === sep && depth === 0) {
-      out.push(s.slice(from, i));
-      from = i + 1;
-    }
-  }
-  return [...out, s.slice(from)].map((p) => p.trim()).filter(Boolean);
-}
 
 /** Tailwind's colour at an alpha: `color-mix` for currentcolor, relative oklab for the rest. */
 function withAlpha(c: string, alpha: string): string {
