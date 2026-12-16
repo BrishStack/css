@@ -3,7 +3,7 @@ import { declarations, readConfig, scan } from './config.js';
 import { type Block, emit } from './emit.js';
 import { escapeClass } from './escape.js';
 import { parseClass } from './parse.js';
-import { AT_PROPERTIES, type Declaration, SORT } from './registry.js';
+import { AT_PROPERTIES, type Declaration, isAtRule, SORT } from './registry.js';
 import { compareRules, type SortKey, sortKey } from './sort.js';
 import { defaultTheme } from './theme/defaults.js';
 import { Theme } from './theme/theme.js';
@@ -31,6 +31,9 @@ const PREFLIGHT = toBlocks(BASE);
 const NO_PROPERTY =
   '@supports ((-webkit-hyphens: none) and (not (margin-trim: block))) or ((-moz-orient: inline) and (not (color:rgb(from red r g b))))';
 
+// Tailwind's `:where(& > :not(:last-child))`, flat: variants go before the suffix, on the element itself.
+const CHILDREN = ' > :not(:last-child))';
+
 interface Entry extends SortKey {
   rule: Rule;
 }
@@ -51,10 +54,11 @@ export function compile(css: string, options: CompileOptions = {}): CompileResul
   for (const raw of new Set(options.candidates ?? [])) {
     if (!raw) continue;
     const c = parseClass(raw, isRoot);
-    const pseudo = c ? registry.pseudo(c) : '';
+    const children = !!c && registry.children(c);
+    const suffix = children ? CHILDREN : c ? registry.pseudo(c) : '';
     let rule: Rule | null = c && {
-      selector: `.${escapeClass(raw)}${pseudo}`,
-      ...(pseudo && { suffix: pseudo }),
+      selector: `${children ? ':where(' : ''}.${escapeClass(raw)}${suffix}`,
+      ...(suffix && { suffix }),
       atRules: [],
       declarations: [],
       layer: 'utilities',
@@ -67,11 +71,13 @@ export function compile(css: string, options: CompileOptions = {}): CompileResul
       warnings.push(`Unknown class "${raw}"`);
       continue;
     }
-    rule.declarations = [...rule.declarations, ...decls];
+    const at = decls.findIndex(([p]) => isAtRule(p));
+    if (at >= 0) rule.nested = { atRule: decls[at]?.[0] as string, declarations: decls.slice(at + 1) };
+    rule.declarations = [...rule.declarations, ...(at >= 0 ? decls.slice(0, at) : decls)];
     // only a utility's output carries the marker: an arbitrary [--bs-sort:x] is a plain custom property
     const marker = (p: string) => p === SORT && !c.property;
     let sortedBy = false;
-    const properties = rule.declarations.map(([p, v]) => {
+    const properties = [...rule.declarations, ...(rule.nested?.declarations ?? [])].map(([p, v]) => {
       if (sortedBy) return '';
       sortedBy = marker(p);
       return sortedBy ? v : p;
@@ -96,14 +102,20 @@ export function compile(css: string, options: CompileOptions = {}): CompileResul
   let lastKey = '';
   let lastInner: Block[] = [];
   for (const { rule } of sorted) {
-    const style: Block = { head: rule.selector, declarations: rule.declarations };
+    const blocks: Block[] = [{ head: rule.selector, declarations: rule.declarations }];
+    // the nested copy follows its rule, under the same at-rules, as Tailwind writes it
+    if (rule.nested)
+      blocks.push({
+        head: rule.nested.atRule,
+        children: [{ head: rule.selector, declarations: rule.nested.declarations }],
+      });
     const key = rule.atRules.join('\0');
     if (key && key === lastKey) {
-      lastInner.push(style);
+      lastInner.push(...blocks);
       continue;
     }
     lastKey = key;
-    lastInner = [style];
+    lastInner = blocks;
     utilities.push(...rule.atRules.reduceRight((children, head) => [{ head, children }], lastInner));
   }
   // The theme variables the output reads: through the preflight, the accepted rules, and the theme values themselves.

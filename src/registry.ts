@@ -10,10 +10,15 @@ export interface UtilityOptions {
   modifier?: boolean;
   /** Example values for list(): `''` stands for the bare root. */
   values?: string[];
-  /** Names of the @property registrations (in AT_PROPERTIES) the utility needs when its output uses one of them. */
-  atProperties?: string[];
+  /**
+   * Names of the @property registrations (in AT_PROPERTIES) the utility needs when its output uses one of them,
+   * or a function of its output that gives them, where Tailwind registers by branch (a ring width, not its colour).
+   */
+  atProperties?: string[] | ((decls: Declaration[]) => string[]);
   /** A pseudo-element the rule targets, such as `::placeholder`: variants add their selectors before it. */
   pseudo?: string;
+  /** The rule styles the element's children but the last, with Tailwind's `:where(.x > :not(:last-child))`. */
+  children?: boolean;
 }
 
 /**
@@ -22,6 +27,13 @@ export interface UtilityOptions {
  * value, last, it only counts.
  */
 export const SORT = '--bs-sort';
+
+/**
+ * A declaration whose property starts with `@` is an at-rule: the declarations after it go in a copy of
+ * the rule inside it, as Tailwind nests `@media (forced-colors: active)` in `outline-hidden`.
+ * User text cannot make one: an arbitrary property's name starts with a letter or a dash.
+ */
+export const isAtRule = (p: string): boolean => p.startsWith('@');
 
 interface Functional extends UtilityOptions {
   compile: CompileFn;
@@ -83,7 +95,9 @@ export class Registry {
 
   compile(c: Candidate, theme: Theme): Declaration[] | null {
     const decls = this.#compile(c, theme);
-    return decls && c.important ? decls.map(([p, v]) => [p, p === SORT && !c.property ? v : `${v} !important`]) : decls;
+    return decls && c.important
+      ? decls.map(([p, v]) => [p, (p === SORT && !c.property) || isAtRule(p) ? v : `${v} !important`])
+      : decls;
   }
 
   #compile(c: Candidate, theme: Theme): Declaration[] | null {
@@ -98,7 +112,7 @@ export class Registry {
 
   /** Theme defaults to the default theme; pass the user's so their own keys (bg-brand) resolve. */
   properties(c: Candidate, theme: Theme = this.#theme): string[] {
-    return (this.#compile(c, theme) ?? []).map(([p]) => p).filter((p) => p !== SORT || !!c.property);
+    return (this.#compile(c, theme) ?? []).map(([p]) => p).filter((p) => (p !== SORT || !!c.property) && !isAtRule(p));
   }
 
   /** The pseudo-element a class's rule targets, or ''. */
@@ -106,13 +120,24 @@ export class Registry {
     return (!c.property && this.#functional.get(c.root)?.pseudo) || '';
   }
 
+  /** Whether a class's rule styles the element's children. */
+  children(c: Candidate): boolean {
+    return !c.property && !!this.#functional.get(c.root)?.children;
+  }
+
   /** The @property blocks a class needs: its utility's group, when its output mentions any of it. */
   atProperties(c: Candidate, theme: Theme = this.#theme): string[] {
-    const names = (!c.property && this.#functional.get(c.root)?.atProperties) || [];
-    const text = JSON.stringify(this.#compile(c, theme) ?? []);
-    return names.some((n) => text.includes(`${n}"`) || text.includes(`${n})`))
-      ? names.map((n) => AT_PROPERTIES[n] as string)
-      : [];
+    const group = (!c.property && this.#functional.get(c.root)?.atProperties) || [];
+    const decls = this.#compile(c, theme) ?? [];
+    const text = JSON.stringify(decls);
+    const names = !decls.length
+      ? []
+      : typeof group === 'function'
+        ? group(decls)
+        : group.some((n) => text.includes(`${n}"`) || text.includes(`${n})`))
+          ? group
+          : [];
+    return names.map((n) => AT_PROPERTIES[n] as string);
   }
 
   list(): string[] {
