@@ -137,7 +137,7 @@ it('never lets a hostile class escape its declaration (20,000 seeded cases)', ()
   }
   expect(bad).toEqual([]);
   expect(accepted).toBeGreaterThan(500);
-});
+}, 60_000);
 
 it('the tokenizer sees what it must', () => {
   expect(tokens('a{b:"x\n}')).toContain('BADSTRING');

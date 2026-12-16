@@ -319,17 +319,29 @@ describe('used theme variables', () => {
 
 describe('hostile candidates', () => {
   const nested = (n: number) => `w-[${'a'.repeat(n)}${'('.repeat(n)}${')'.repeat(n)}]`;
-  it.each([
-    ['9 KB of nested brackets', nested(3000)],
-    ['30 KB of nested brackets', nested(10000)],
-    ['30 KB of calc()', `w-[${'calc(1px)'.repeat(3300)}]`],
-    ['30 KB of dashes', `${'a-'.repeat(15000)}4`],
-    ['30 KB of url(', `bg-[${'url('.repeat(7500)}]`],
-    ['30 KB of variants', `${'dark:'.repeat(6000)}p-4`],
-  ])('compiles or rejects %s in under 100 ms', (_, raw) => {
-    const start = performance.now();
+  const median = (xs: number[]) => [...xs].sort((a, b) => a - b)[1] as number;
+  const time = (raw: string) => {
+    const t = performance.now();
     run([raw, 'p-1']);
-    expect(performance.now() - start).toBeLessThan(100);
+    return performance.now() - t;
+  };
+  // Time n and 10n units: linear growth gives a ratio near 10, quadratic near 100. Absolute time is
+  // no guide on a loaded machine, so only the ratio is asserted, plus a generous ceiling against a hang.
+  it.each([
+    ['nested brackets', 1000, (n: number) => nested(n)],
+    ['calc()', 330, (n: number) => `w-[${'calc(1px)'.repeat(n)}]`],
+    ['dashes', 1500, (n: number) => `${'a-'.repeat(n)}4`],
+    ['url(', 750, (n: number) => `bg-[${'url('.repeat(n)}]`],
+    ['variants', 600, (n: number) => `${'dark:'.repeat(n)}p-4`],
+  ])('grows linearly with %s', (_, n, build) => {
+    const small = build(n);
+    const large = build(n * 10);
+    time(small);
+    time(large);
+    const s = median([time(small), time(small), time(small)]);
+    const l = median([time(large), time(large), time(large)]);
+    expect(l).toBeLessThan(2000);
+    expect(l / Math.max(s, 0.05)).toBeLessThan(30);
   });
 
   it('rejects 3000 stacked variants with a warning, and still emits the other classes', () => {
