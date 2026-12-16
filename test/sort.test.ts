@@ -13,6 +13,10 @@ describe('compareRules', () => {
   it('puts shorthands before longhands, and properties missing from the list last', () => {
     expect(order(key('px', ['padding-inline']), key('p', ['padding']))).toEqual(['p', 'px']);
     expect(order(key('x', ['--unlisted']), key('p', ['padding']))).toEqual(['p', 'x']);
+    expect(order(key('bg', ['background-color']), key('border-x', ['border-inline-color']))).toEqual([
+      'border-x',
+      'bg',
+    ]);
   });
 
   it('puts a rule with more properties first when the indexes tie', () => {
