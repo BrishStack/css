@@ -37,4 +37,14 @@ What the numbers on large show:
 
 ### Results
 
-RESULTS_TABLE
+Apple M1, Node 26, tailwindcss 4.3.5, median (min-max across 5 passes); the source of truth is results.json.
+
+| input | classes | ours / Tailwind, setup included | ours / Tailwind, cold build only | incremental, ours / warm Tailwind |
+|---|---|---|---|---|
+| small | 877 | 0.33x (0.26-0.35) | 0.44x (0.39-0.51) | 1.52x (1.31-1.80) |
+| large | 4,385 | 0.36x (0.33-0.39) | 0.39x (0.38-0.41) | 1.05x (1.05-1.27) |
+| unknown-heavy | 9,385 | 0.36x (0.35-0.36) | 0.37x (0.35-0.38) | 1.14x (1.07-1.32) |
+
+Incremental, in words: about 1.05x on large (up to 1.27x), 1.5x on small, 1.1x on unknown-heavy. We are slower there today.
+
+Size, gzip level 9 after esbuild minify (gated): small 9,310 B ours against 11,519 B Tailwind; large 35,178 B against 37,402 B.
