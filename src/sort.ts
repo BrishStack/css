@@ -1,5 +1,5 @@
 /**
- * Tailwind v4's property order, cut to the properties milestone 1 writes (its `--tw-*` names
+ * Tailwind v4's property order, cut to the properties we write (its `--tw-*` names
  * renamed): shorthands before their longhands, so `p-4 px-2` lets `px-2` win.
  */
 const PROPERTY_ORDER = [
@@ -87,6 +87,25 @@ const PROPERTY_ORDER = [
   'border-bottom-color',
   'border-left-color',
   'background-color',
+  'background-image',
+  '--bs-gradient-position',
+  '--bs-gradient-stops',
+  '--bs-gradient-via-stops',
+  '--bs-gradient-from',
+  '--bs-gradient-from-position',
+  '--bs-gradient-via',
+  '--bs-gradient-via-position',
+  '--bs-gradient-to',
+  '--bs-gradient-to-position',
+  'background-size',
+  'background-attachment',
+  'background-clip',
+  'background-position',
+  'background-repeat',
+  'background-origin',
+  'fill',
+  'stroke',
+  'stroke-width',
   'padding',
   'padding-inline',
   'padding-block',
@@ -109,6 +128,10 @@ const PROPERTY_ORDER = [
   'font-style',
   'font-stretch',
   'text-decoration-line',
+  'text-decoration-color',
+  'placeholder-color',
+  'caret-color',
+  'accent-color',
   'opacity',
   'box-shadow',
   '--bs-shadow',
@@ -121,6 +144,7 @@ const PROPERTY_ORDER = [
   '--bs-inset-ring-color',
   '--bs-ring-offset-width',
   '--bs-ring-offset-color',
+  'outline-color',
   'content',
 ];
 const INDEX = new Map(PROPERTY_ORDER.map((p, i) => [p, i]));
@@ -129,7 +153,7 @@ export interface SortKey {
   raw: string;
   /** OR of `1n << order(variant)` over the class's variants. */
   variants: bigint;
-  /** Every declared property, custom properties and a variant's `content` included. */
+  /** Every declared property, custom properties and a variant's `content` included; `''` counts but does not sort. */
   properties: string[];
 }
 

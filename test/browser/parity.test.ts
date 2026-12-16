@@ -16,8 +16,19 @@
  *   unless the class's colour is `current`, `inherit`, `transparent`, `black` or `white`;
  * - `box-shadow` and `text-shadow`, compared with their colours removed: same layers, offsets,
  *   blur and spread;
+ * - `background-image`, compared with its colours removed too: a gradient's colour stops are
+ *   palette colours, so the type, direction, interpolation, stop count and stop positions must match;
+ *   the computed `text-decoration` shorthand, which carries `decoration-*`'s colour, likewise;
  * - custom properties, whose names differ by design (`--bs-*` and `--tw-*`);
  * - entries in `test/parity/known.ts`, each with its reason.
+ *
+ * The ALT baseline also reads each system's composition variables (gradient stops, shadow and ring
+ * colours) with non-initial values, so a class that only sets one (`from-*`, `shadow-red-500`,
+ * `ring-offset-white`) shows an effect. `placeholder-*` classes are read on an input's `::placeholder`
+ * where the browser computes it (Firefox, WebKit); Chromium does not, so there the structural checks
+ * cover them alone.
+ * The structural checks read Tailwind's @supports fallbacks for older colour engines as the branch
+ * every target browser takes, which is the one we write.
  *
  * Variants:
  * - `md:` is checked by computation: its effect must match at 768px (inside `width >= 48rem`)
@@ -30,7 +41,7 @@
  *   effect the computed check covers.
  */
 import { describe, expect, inject, it } from 'vitest';
-import { known } from '../parity/known.js';
+import { known, noBefore } from '../parity/known.js';
 
 const { ours, tailwind, classes } = inject('parity');
 const systems = { ours, tailwind } as const;
@@ -81,17 +92,61 @@ const ALT = [
   'border-collapse:collapse',
   'border-spacing:3px',
   'opacity:.5',
-  'box-shadow:3px 3px 3px 3px',
   'color:rgb(1, 2, 3)',
   'background-color:rgb(1, 2, 3)',
+  'background-size:3px',
+  'background-attachment:fixed',
+  'background-clip:content-box',
+  'background-origin:content-box',
+  'background-position:center',
+  'background-repeat:no-repeat',
+  'accent-color:rgb(7, 8, 9)',
+  'caret-color:rgb(7, 8, 9)',
+  'text-decoration-color:rgb(7, 8, 9)',
+  'outline-color:rgb(7, 8, 9)',
+  'fill:rgb(7, 8, 9)',
+  'stroke:rgb(7, 8, 9)',
+  'stroke-width:3',
+  // Composition variables, read below, so a class that sets only one has an effect. `--P-` is each system's prefix.
+  '--P-gradient-position:to right',
+  '--P-gradient-from:rgb(7, 8, 9)',
+  '--P-gradient-via:rgb(7, 8, 9)',
+  '--P-gradient-to:rgb(7, 8, 9)',
+  '--P-gradient-from-position:12%',
+  '--P-gradient-via-position:41%',
+  '--P-gradient-to-position:88%',
+  '--P-gradient-via-stops:var(--P-gradient-position), var(--P-gradient-from) var(--P-gradient-from-position), var(--P-gradient-via) var(--P-gradient-via-position), var(--P-gradient-to) var(--P-gradient-to-position)',
+  '--P-gradient-stops:var(--P-gradient-via-stops)',
+  '--P-shadow-color:rgb(7, 8, 9)',
+  '--P-ring-color:rgb(7, 8, 9)',
+  '--P-ring-offset-color:rgb(7, 8, 9)',
+  'box-shadow:3px 3px 3px 3px var(--P-shadow-color, rgb(4, 5, 6)), 0 0 0 1px var(--P-ring-color, rgb(4, 5, 6)), 0 0 0 2px var(--P-ring-offset-color, rgb(4, 5, 6))',
 ].join(';');
-const altSheet = (layer: string) => `@layer ${layer} { .alt, .alt::before { ${ALT} } }`;
+const prefix: Record<System, string> = { ours: '--bs-', tailwind: '--tw-' };
+const altSheet = (layer: string, system: System) =>
+  `@layer ${layer} { .alt, .alt::before { ${ALT.replaceAll('--P-', prefix[system])} } .alt.stops, .alt.stops::before { background-image: linear-gradient(var(${prefix[system]}gradient-stops)) } }`;
+// Only gradient-stop (and bg-none) probes get a gradient: a gradient on every ALT probe makes Chromium's computed style very slow.
+const stops = /(?:^|:)(?:(?:from|via|to)-|bg-none$)/;
 const layers: Record<System, string> = { ours: 'bs.components', tailwind: 'components' };
 
+const placeholder = /(?:^|:)placeholder-/;
+/** Whether getComputedStyle reads an input's ::placeholder here. */
+const readsPlaceholder = (() => {
+  const style = document.createElement('style');
+  style.textContent = '.pp::placeholder { color: rgb(1, 2, 3) }';
+  const input = document.createElement('input');
+  input.className = 'pp';
+  document.body.append(style, input);
+  const ok = getComputedStyle(input, '::placeholder').color === 'rgb(1, 2, 3)';
+  style.remove();
+  input.remove();
+  return ok;
+})();
 // Colour classes whose value is not a palette colour: their values are compared too.
 const plainColour = /-(?:current|inherit|transparent|black|white)$/;
 const isColour = (p: string) => /(^|-)color$/.test(p) || p === 'fill' || p === 'stroke';
-const isShadow = (p: string) => p === 'box-shadow' || p === 'text-shadow';
+// Shadows and gradients: compared with their colours removed.
+const isShadow = (p: string) => /^(?:box-shadow|text-shadow|background-image|text-decoration)$/.test(p);
 const withoutColours = (v: string) =>
   v
     .replace(/\b(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch|color)\([^)]*\)/g, 'C')
@@ -124,24 +179,28 @@ function effects(list: string[], width: number): Record<System, Effect[]> {
       const sheet = new win.CSSStyleSheet();
       sheet.replaceSync(systems[system]);
       const alt = new win.CSSStyleSheet();
-      alt.replaceSync(altSheet(layers[system]));
+      alt.replaceSync(altSheet(layers[system], system));
       root.adoptedStyleSheets = [sheet, alt];
       // Browsers ignore @property in a shadow tree, so register each system's at document level.
       // The names cannot clash: ours are --bs-*, Tailwind's --tw-*.
       const registrations = new win.CSSStyleSheet();
       registrations.replaceSync(atProperties(sheet.cssRules).join('\n'));
       doc.adoptedStyleSheets = [...doc.adoptedStyleSheets, registrations];
-      const probe = (cls: string) => {
+      const probe = (cls: string, tag = 'div') => {
         const parent = doc.createElement('div');
         // contain: a containing block for fixed probes too, so no probe depends on where it sits
         parent.style.cssText = 'position:relative;contain:layout;width:200px;height:100px';
-        const el = doc.createElement('div');
+        const el = doc.createElement(tag);
         el.className = cls;
         parent.append(el);
         root.append(parent);
         return el;
       };
-      roots[system] = { plain: [probe(''), probe('alt')], probes: list.map((c) => [probe(c), probe(`alt ${c}`)]) };
+      const tag = (c: string) => (readsPlaceholder && placeholder.test(c) ? 'input' : 'div');
+      roots[system] = {
+        plain: [probe(''), probe('alt'), probe('', 'input'), probe('alt', 'input'), probe('alt stops')],
+        probes: list.map((c) => [probe(c, tag(c)), probe(`alt ${stops.test(c) ? 'stops ' : ''}${c}`, tag(c))]),
+      };
     }
     // Render everything first, then read: one layout for all probes.
     for (const system of Object.keys(roots) as System[]) {
@@ -152,17 +211,25 @@ function effects(list: string[], width: number): Record<System, Effect[]> {
         const s = win.getComputedStyle(el, pseudo);
         return props.map((p) => s.getPropertyValue(p));
       };
-      const bases = plain.map((el) => [read(el), read(el, '::before')]);
+      const bases = plain.map((el) => [read(el), read(el, '::before'), read(el, '::placeholder')]);
+      const [, , input, altInput, altStops] = bases;
       out[system] = probes.map((els, i) => {
         const effect: Effect = {};
         const diff = (now: string[], was: string[], prefix: string) => {
           for (let j = 0; j < props.length; j++) if (now[j] !== was[j]) effect[prefix + props[j]] = now[j] as string;
         };
         els.forEach((el, k) => {
-          const [base, baseBefore] = bases[k] as string[][];
+          const cls = list[i] as string;
+          const [base, baseBefore] = (k && stops.test(cls) ? altStops : bases[k]) as string[][];
           const prefix = k ? 'alt ' : '';
+          if (readsPlaceholder && placeholder.test(cls)) {
+            const [inputBase, , inputPlaceholder] = (k ? altInput : input) as string[][];
+            diff(read(el), inputBase as string[], prefix);
+            diff(read(el, '::placeholder'), inputPlaceholder as string[], `${prefix}::placeholder `);
+            return;
+          }
           diff(read(el), base as string[], prefix);
-          if (list[i]?.startsWith('before:')) diff(read(el, '::before'), baseBefore as string[], `${prefix}::before `);
+          if (cls.startsWith('before:')) diff(read(el, '::before'), baseBefore as string[], `${prefix}::before `);
         });
         return effect;
       });
@@ -179,7 +246,7 @@ function compare(cls: string, o: Effect, t: Effect): string[] {
   const lines: string[] = [];
   for (const p of new Set([...Object.keys(o), ...Object.keys(t)])) {
     if (skip.has(p)) continue;
-    const prop = p.replace(/^(?:alt )?(?:::before )?/, '');
+    const prop = p.replace(/^(?:alt )?(?:::(?:before|placeholder) )?/, '');
     if (!(p in o) || !(p in t))
       lines.push(`${cls} ${p}: ours ${o[p] ?? '(unchanged)'}, tailwind ${t[p] ?? '(unchanged)'}`);
     else if (isColour(prop) && !plainColour.test(cls)) continue;
@@ -193,12 +260,29 @@ function mismatches(list: string[], width: number, expectEffect: boolean): strin
   const e = effects(list, width);
   return list.flatMap((cls, i) => {
     const [o, t] = [e.ours[i] as Effect, e.tailwind[i] as Effect];
-    const none = expectEffect && !(cls in known) && !Object.keys(o).length && !Object.keys(t).length;
+    const exempt = cls in known || (!readsPlaceholder && placeholder.test(cls));
+    const none = expectEffect && !exempt && !Object.keys(o).length && !Object.keys(t).length;
     return [...(none ? [`${cls}: no effect in either system against either baseline`] : []), ...compare(cls, o, t)];
   });
 }
 
-type Rule = { conditions: string[]; selector: string; style: CSSStyleDeclaration };
+type Rule = { conditions: string[]; selector: string; styles: CSSStyleDeclaration[] };
+
+// Tailwind's own fallbacks, for browsers without lab() or color-mix(): every browser we target takes the
+// @supports branch, the only one we write. The structural checks drop the condition and keep the last value.
+const MODERN = /in lab, red, red\)/;
+
+/** A style rule's declarations, those nested in its fallback @supports included, in order. */
+const styles = (r: CSSStyleRule | CSSGroupingRule): CSSStyleDeclaration[] => [
+  ...('style' in r ? [r.style as CSSStyleDeclaration] : []),
+  ...[...r.cssRules].flatMap((n) =>
+    n.constructor.name === 'CSSNestedDeclarations'
+      ? [(n as CSSStyleRule).style]
+      : n instanceof CSSConditionRule && MODERN.test(n.conditionText)
+        ? styles(n)
+        : [],
+  ),
+];
 
 /** Each style rule of a sheet, by its leading class selector, with the at-rule conditions around it (layers left out: their names differ). */
 function rulesByClass(sheet: CSSStyleSheet): Map<string, Rule[]> {
@@ -209,10 +293,14 @@ function rulesByClass(sheet: CSSStyleSheet): Map<string, Rule[]> {
         for (const s of r.selectorText.split(',')) {
           const esc = /^\s*(\.(?:\\[\da-f]{1,6} ?|\\.|[\w-])+)/.exec(s)?.[1];
           if (!esc) continue;
-          const rule = { conditions, selector: r.selectorText.replaceAll(esc, '.X'), style: r.style };
-          out.set(esc, [...(out.get(esc) ?? []), rule]);
+          const rule = { conditions, selector: r.selectorText.replaceAll(esc, '.X'), styles: styles(r) };
+          // a fallback split into several rules under the same conditions is one rule
+          const same = out.get(esc)?.find((o) => o.selector === rule.selector && `${o.conditions}` === `${conditions}`);
+          if (same) same.styles.push(...rule.styles);
+          else out.set(esc, [...(out.get(esc) ?? []), rule]);
         }
-      } else if (r instanceof CSSConditionRule) walk(r.cssRules, [...conditions, r.conditionText.replace(/\s+/g, ' ')]);
+      } else if (r instanceof CSSConditionRule && MODERN.test(r.conditionText)) walk(r.cssRules, conditions);
+      else if (r instanceof CSSConditionRule) walk(r.cssRules, [...conditions, r.conditionText.replace(/\s+/g, ' ')]);
       else if ('cssRules' in r) walk((r as CSSGroupingRule).cssRules, conditions);
     }
   };
@@ -221,11 +309,13 @@ function rulesByClass(sheet: CSSStyleSheet): Map<string, Rule[]> {
 }
 
 // As written, not by longhand: a longhand of a shorthand with var() reads as "" until substitution.
-const declarations = (s: CSSStyleDeclaration) =>
-  s.cssText
-    .split(';')
-    .map((d) => d.trim())
-    .filter(Boolean);
+// The last value of a property wins: Tailwind's fallback comes first.
+const declarations = (ss: CSSStyleDeclaration[]) => {
+  const out = new Map<string, string>();
+  for (const s of ss)
+    for (const d of s.cssText.split(';').map((d) => d.trim())) if (d) out.set(d.slice(0, d.indexOf(':')), d);
+  return [...out.values()];
+};
 const sorted = (xs: Iterable<string>) => [...new Set(xs)].sort();
 
 function parsedSheets() {
@@ -243,7 +333,8 @@ describe('parity with Tailwind', () => {
   const variant = /^(\w+):(.+)$/;
 
   it('the corpus has every class and its variant forms', () => {
-    expect(classes.length).toBe(5 * classes.filter((c) => !variant.test(c)).length);
+    const base = classes.filter((c) => !variant.test(c));
+    expect(classes.length).toBe(5 * base.length - base.filter((c) => noBefore.test(c)).length);
   });
 
   it('sees each system apply a class', () => {
@@ -283,7 +374,7 @@ describe('parity with Tailwind', () => {
   it('declares the same properties for each class', () => {
     const rulesFor = parsedSheets();
     const props = (system: System, cls: string) =>
-      sorted(rulesFor(system, cls).flatMap((r) => [...r.style].filter((p) => !p.startsWith('--'))));
+      sorted(rulesFor(system, cls).flatMap((r) => r.styles.flatMap((s) => [...s]).filter((p) => !p.startsWith('--'))));
     const problems = classes.flatMap((cls) => {
       const [o, t] = [props('ours', cls), props('tailwind', cls)];
       return JSON.stringify(o) === JSON.stringify(t) ? [] : [`${cls}: ours ${o.join(' ')}, tailwind ${t.join(' ')}`];
@@ -305,10 +396,10 @@ describe('parity with Tailwind', () => {
         ['ours', o],
         ['tailwind', t],
       ] as const) {
-        const base = sorted(rulesFor(system, m[2] as string).flatMap((r) => declarations(r.style)));
+        const base = sorted(rulesFor(system, m[2] as string).flatMap((r) => declarations(r.styles)));
         // before: adds only `content`, so the pseudo-element exists
         const has = sorted(
-          rules.flatMap((r) => declarations(r.style)).filter((d) => m[1] !== 'before' || !d.startsWith('content:')),
+          rules.flatMap((r) => declarations(r.styles)).filter((d) => m[1] !== 'before' || !d.startsWith('content:')),
         );
         if (JSON.stringify(base) !== JSON.stringify(has))
           problems.push(`${cls} (${system}): ${has.join('; ')} instead of ${base.join('; ')}`);

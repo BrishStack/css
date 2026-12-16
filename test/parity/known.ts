@@ -10,16 +10,23 @@ export const known: Record<string, string[]> = {
 };
 
 /**
+ * Classes whose rule already targets a pseudo-element (`::placeholder`). Tailwind nests that inside its
+ * `::before` rule, where it matches nothing, and we do not compile the pair: their `before:` forms leave the corpus.
+ */
+export const noBefore = /^placeholder-/;
+
+/**
  * Tailwind classes in an enabled family that we do not compile, each pattern with its reason.
  * The vocabulary test skips them and fails when one compiles; the parity and order corpora leave them out.
  */
 export const uncompiled: [pattern: RegExp, reason: string][] = [
   [/-(?:mauve|mist|olive|taupe)-\d+$/, "our palette is our own: it has none of Tailwind 4.3's added scales"],
-  [/^shadow-(?:[a-z]+-\d+|black|white|current|inherit|transparent|initial)$/, 'M2 Task 2: shadow colours'],
   [
-    /^bg-(?:auto|bottom|center|contain|cover|fixed|left|local|no-repeat|none|right|scroll|top|clip-|origin-|repeat)/,
-    'M2 Task 2: background position, size, repeat, attachment, clip, origin and bg-none',
+    /^-?outline(?:-(?:\d+|offset-\d+|hidden|none|solid|dashed|dotted|double))?$/,
+    'M2 Task 3: outline width, style and offset',
   ],
+  [/^ring(?:-\d+|-inset|-offset-\d+)?$/, 'M2 Task 3: ring width, inset and offset width'],
+  [/^decoration-(?:\d+|auto|from-font|solid|double|dotted|dashed|wavy)$/, 'M2 Task 6: decoration style and thickness'],
   [/^bg-blend-/, 'M2 Task 8: blend modes'],
   [/^border-(?:bs|be)(?:-|$)/, 'M2 Task 3: logical block borders'],
   [/^-?inset-(?:s|e|bs|be)-/, 'M2 Task 4: logical insets'],

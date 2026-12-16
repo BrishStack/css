@@ -3,7 +3,7 @@ import { dirname, join, resolve } from 'node:path';
 import { compile as twCompile } from 'tailwindcss';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { parseClass } from '../src/parse.js';
-import type { Declaration } from '../src/registry.js';
+import { type Declaration, SORT } from '../src/registry.js';
 import { defaultTheme } from '../src/theme/defaults.js';
 import { Theme } from '../src/theme/theme.js';
 import { createRegistry } from '../src/utilities/index.js';
@@ -12,7 +12,8 @@ const registry = createRegistry();
 const parse = (cls: string) => parseClass(cls, (r) => registry.isRoot(r));
 const ours = (cls: string, theme = new Theme(defaultTheme)) => {
   const c = parse(cls);
-  return c && registry.compile(c, theme);
+  // the sort marker is never written, as Tailwind's --tw-sort
+  return (c && registry.compile(c, theme)?.filter(([p]) => p !== SORT)) ?? null;
 };
 
 // Tailwind's names, renamed to ours. Bootstrap 5 defines --bs-border-style, so ours differs.
@@ -99,7 +100,17 @@ const edges =
   shadow-[0_1px_rgb(0_0_0/0.5),0_2px_#000] rounded-[3px] rounded-5xl -rounded-lg rounded-t-[4px]
   rounded-(--r) rounded-ss-[4px] font-stretch-51% font-stretch-50.5% font-stretch-49% font-stretch-201% font-stretch-[66%]
   font-stretch-(--x) border-spacing-[3px] border-spacing-1/2 -border-spacing-1 border-spacing-x-[2px] border-spacing-(--x)
-  border-spacing-0.5 font-sans/50 -start-1/2 -start-0 start-0.5 -m-1 leading-1 text-sm/1 -z-0 -start-[3px] -z-[2]`.split(
+  border-spacing-0.5 font-sans/50 -start-1/2 -start-0 start-0.5 -m-1 leading-1 text-sm/1 -z-0 -start-[3px] -z-[2]
+  bg-[10px] bg-[auto_100px] bg-[center_top_1rem] bg-[50%] bg-[cover] bg-[length:10px] bg-[position:10px]
+  bg-[image:var(--x)] bg-[url(/a.png),linear-gradient(red,blue)] bg-[10px]/50 bg-[calc(10px+1rem)] bg-[1px_2px_3px]
+  bg-linear-to-r/oklch bg-linear-45/longer bg-linear-45/[in_hsl] bg-linear-[25deg,red,blue] -bg-linear-[25deg]
+  -bg-linear-[to_right] bg-linear-[to_right] bg-linear-[25deg]/oklch -bg-linear-to-r bg-linear-1.5 bg-linear
+  bg-radial-[at_25%_25%] bg-radial/srgb bg-radial-foo -bg-radial bg-conic/[in_hsl] -bg-conic-90 bg-conic-[from_0deg]
+  bg-conic-foo from-[10px] from-[red] to-[var(--x)] via-[length:var(--x)] via-12.5% from-12.5% from-5%/50 to-red-500/50
+  via-none/50 shadow-md/50 shadow-red-500/50 shadow-[0_0_2px]/50 shadow-[red] shadow-xl/[0.2] shadow-inner/50
+  shadow-md/foo shadow-inherit/50 shadow-[0_1px_rgb(0_0_0/0.5),0_2px_currentcolor]/25 stroke-[2] stroke-[red] stroke-1.5
+  stroke-2/50 accent-[red] placeholder-red-500/50 ring-red-500/50 ring-offset-[red] outline-[red] decoration-[red]
+  decoration-red-500/[0.5] fill-[red]/50 caret-current/50 shadow/50 shadow/foo border/50 text/50 -shadow/50 rounded/50`.split(
     /\s+/,
   );
 

@@ -1,5 +1,5 @@
 import type { Registry } from '../registry.js';
-import { isMultiple, keys } from './values.js';
+import { color, isMultiple, keys } from './values.js';
 
 const SHADOW_GROUP = [
   '--bs-shadow',
@@ -36,16 +36,27 @@ function split(s: string, sep: string): string[] {
   return [...out, s.slice(from)].map((p) => p.trim()).filter(Boolean);
 }
 
-/** Wrap each layer's colour in var(--bs-shadow-color, …), as Tailwind does; currentcolor when a layer has none. */
-function colorable(shadow: string): string {
+/** Tailwind's colour at an alpha: `color-mix` for currentcolor, relative oklab for the rest. */
+function withAlpha(c: string, alpha: string): string {
+  const a = Number.isNaN(Number(alpha)) ? alpha : `${Number(alpha) * 100}%`;
+  if (!c.startsWith('current')) return `oklab(from ${c} l a b / ${a})`;
+  return a === '100%' ? c : `color-mix(in oklab, ${c} ${a}, transparent)`;
+}
+
+/**
+ * Wrap each layer's colour in var(--bs-shadow-color, …), as Tailwind does; currentcolor when a layer has
+ * none. With an alpha, the fallback colour takes it.
+ */
+function colorable(shadow: string, alpha?: string): string {
+  const wrap = (c: string) => `var(--bs-shadow-color, ${alpha ? withAlpha(c, alpha) : c})`;
   return split(shadow, ',')
     .map((layer) => {
       const parts = split(layer, ' ');
       if (parts.length === 1 && /^var\(/.test(layer)) return layer;
       let i = parts.length - 1;
       while (i >= 0 && (parts[i] === 'inset' || /^[-+.\d]|^calc\(/.test(parts[i] as string))) i--;
-      if (i < 0) return `${layer} var(--bs-shadow-color, currentcolor)`;
-      parts[i] = `var(--bs-shadow-color, ${parts[i]})`;
+      if (i < 0) return `${layer} ${wrap('currentcolor')}`;
+      parts[i] = wrap(parts[i] as string);
       return parts.join(' ');
     })
     .join(', ');
@@ -67,18 +78,42 @@ export function effects(r: Registry): void {
     'shadow',
     (c, theme) => {
       const v = c.value;
+      const m = c.modifier;
+      const alpha = m && (m.kind === 'arbitrary' ? m.value : isMultiple(m.value) ? `${m.value}%` : undefined);
       let shadow: string | undefined;
       if (!v) shadow = theme.get('--shadow');
-      else if (v.kind === 'arbitrary') shadow = v.value;
-      else if (v.value === 'none') shadow = '0 0 #0000';
-      else if (v.value === 'inner') shadow = 'inset 0 2px 4px 0 rgb(0 0 0 / 0.05)';
+      else if (v.kind === 'arbitrary') {
+        // shortcut: a bare word but `none` or a CSS-wide keyword is a named colour, as Tailwind's colour test finds
+        const word = /^[a-z]+$/i.test(v.value) && !/^(?:none|inherit|initial|unset|revert)$/.test(v.value);
+        const isColour = v.dataType
+          ? v.dataType === 'color'
+          : word || /^#|^(?:rgba?|hsla?|hwb|color|(?:ok)?(?:lab|lch)|light-dark|color-mix)\(/i.test(v.value);
+        if (!isColour) shadow = v.value;
+      } else if (v.value === 'none' || v.value === 'inherit' || v.value === 'initial') {
+        if (m) return null;
+        return v.value === 'none'
+          ? [
+              ['--bs-shadow', '0 0 #0000'],
+              ['box-shadow', BOX_SHADOW],
+            ]
+          : [['--bs-shadow-color', v.value]];
+      } else if (v.value === 'inner') shadow = 'inset 0 2px 4px 0 rgb(0 0 0 / 0.05)';
       else shadow = theme.resolveValue(['--shadow'], v.value);
-      if (!shadow) return null;
+      if (shadow === undefined) {
+        const out = color(c, theme);
+        return out ? [['--bs-shadow-color', `color-mix(in oklab, ${out} var(--bs-shadow-alpha), transparent)`]] : null;
+      }
+      if (!shadow || (m && !alpha)) return null;
       return [
-        ['--bs-shadow', shadow === '0 0 #0000' || shadow === 'none' ? shadow : colorable(shadow)],
+        ...(alpha ? [['--bs-shadow-alpha', alpha] as [string, string]] : []),
+        ['--bs-shadow', shadow === '0 0 #0000' || shadow === 'none' ? shadow : colorable(shadow, alpha ?? undefined)],
         ['box-shadow', BOX_SHADOW],
       ];
     },
-    { values: ['', 'none', 'inner', ...keys('--shadow')], atProperties: SHADOW_GROUP },
+    {
+      modifier: true,
+      values: ['', 'none', 'inner', 'inherit', 'initial', ...keys('--shadow'), 'black', 'red-500', 'current'],
+      atProperties: SHADOW_GROUP,
+    },
   );
 }
