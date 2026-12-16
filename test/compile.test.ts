@@ -247,3 +247,16 @@ describe('escapeClass', () => {
     expect(escapeClass(raw)).toBe(out);
   });
 });
+
+describe('compile with nothing to build', () => {
+  it('takes no options at all, and emits the base and theme only', () => {
+    const r = compile(IMPORT);
+    expect(r.classes).toEqual([]);
+    expect(r.css).toContain('@layer bs.theme');
+    expect(r.css).not.toContain('@layer bs.utilities {');
+  });
+  it('skips empty and unknown candidates', () => {
+    const r = run(['', 'not-a-utility', 'flex']);
+    expect(r.classes).toEqual(['flex']);
+  });
+});

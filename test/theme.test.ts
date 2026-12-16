@@ -91,3 +91,18 @@ describe('Theme', () => {
     expect(base.get('--spacing')).toBe('0.25rem');
   });
 });
+
+describe('Theme lookups that miss', () => {
+  const theme = new Theme([['--color-red', '#f00']]);
+  it('returns undefined and marks nothing used', () => {
+    expect(theme.resolve(['--color'], 'blue')).toBeUndefined();
+    expect(theme.resolveValue(['--color'], 'blue')).toBeUndefined();
+    theme.markUsed('--color-blue');
+    expect(theme.used()).toEqual([]);
+  });
+  it('marks a known name used, and resolves its value', () => {
+    expect(theme.resolveValue(['--color'], 'red')).toBe('#f00');
+    theme.markUsed('--color-red');
+    expect(theme.used()).toEqual([['--color-red', '#f00']]);
+  });
+});
