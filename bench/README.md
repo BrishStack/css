@@ -12,12 +12,12 @@ Reproduce: `npm ci && npm run build && npm run bench`. `npm run size` prints the
 
 ## Timing (never gated)
 
-`performance.now()`, 3 warm-up runs, then 15 measured runs; the median, min and max are recorded. Every statement below is about one cold full build of a fixed list of classes, on one machine, unless it says otherwise.
+`performance.now()`. One pass is 3 warm-up runs, then 15 measured runs, and the median of those 15. The whole comparison is repeated in 5 passes. Every ratio is computed per pass, and results.json records, per ratio, the median of the 5 pass values plus the min and max across passes. This README quotes them as "median (min-max across 5 passes)". Every statement is about one cold full build of a fixed list of classes, unless it says otherwise. These are single-machine timings: indicative, not a claim about other machines.
 
 - `ours`: `compile(entry, { candidates })`.
 - `tailwindCompilePlusBuild`: Tailwind's `compile(entry, { loadStylesheet })` and `.build(candidates)` together, a fresh compiler each run. `buildRatioSetupIncluded` is ours divided by this.
-- `tailwindColdBuildOnly`: a fresh Tailwind compiler per run, its `compile` not timed, then a timed `.build(candidates)`. `buildRatioColdBuildOnly` is ours divided by this. It is the less flattering ratio for us; quote it with the other one.
-- `incremental`: a warm Tailwind compiler that already built the list, then the list plus one new class (a different one each run), against our `compile` on the list plus that class. We rebuild everything each time and Tailwind reuses its cache, so **we are slower here today (about 1.1x to 1.7x, see results.json)**. We make no incremental or watch-mode speed claim.
+- `tailwindColdBuildOnly`: a fresh Tailwind compiler per run, its `compile` not timed, then a timed `.build(candidates)`. `buildRatioColdBuildOnly` is ours divided by this.
+- `incremental`: a warm Tailwind compiler that already built the list, then the list plus one new class (a different one each run), against our `compile` on the list plus that class. We rebuild everything each time and Tailwind reuses its cache, so we are not faster here: about even to slower, depending on the input (see the table). We make no incremental or watch-mode speed claim.
 
 Below 1 means we are faster on that machine. Timings vary by machine and load, so CI never gates on them. (Calling `.build` again on the same compiler with the same classes returns Tailwind's cache, so that is never used as a build time.)
 
@@ -25,8 +25,16 @@ Below 1 means we are faster on that machine. Timings vary by machine and load, s
 
 Both outputs are minified with esbuild (our `compile` gets `minify: false`), then gzipped at level 9. The gate passes when ours is at most Tailwind's on small and on large. Also recorded, not gated: our own `minify: true` output, and Tailwind's raw output.
 
-`layerGzip` in results.json splits each output by `@layer` (theme, base, utilities, and for Tailwind `properties` and other at-rules), each part esbuild-minified and gzipped on its own. Read it as follows:
+`layerGzip` in results.json splits each output into buckets, each esbuild-minified and gzipped on its own: `theme`, `base`, `utilities`, `properties` (every `@property` rule, taken out of whatever layer holds it), and `propertiesFallback` (Tailwind's `@layer properties` block of `initial` fallbacks, which we do not emit). `layerNotes` records the `@property` count (18 in each engine), the contents of any `other` bucket (empty for both), and the colour-variable measurement below.
 
-- The size advantage comes from the theme layer (our palette has shorter values) and the base layer (our preflight is leaner).
-- The utilities layer is at parity: on large ours is about 61 bytes bigger than Tailwind's.
-- Our base layer is smaller partly because it is incomplete. Preflight rules Tailwind has that ours lacks today: `hr`, `abbr[title]`, `small`, `sub`/`sup`, `progress`, `summary`, the WebKit date/time and search fixes, the button appearance reset, the placeholder `color-mix` fallback, `:-moz-focusring`, `:-moz-ui-invalid`, and the spin buttons. They are planned for milestone 2, and the base layer will grow when they land.
+What the numbers on large show:
+
+- `properties`: parity. Both emit the same 18 `@property` rules (251 B ours, 249 B Tailwind). Ours were previously counted inside our base layer.
+- `utilities`: parity, ours about 61 B bigger.
+- `theme`: ours is 1,950 B against 3,558 B. Both emit the same 244 colour variables. Their gzip as a block of their own is 4.77 B per variable for ours against 11.34 B for Tailwind's, and the rest of the theme layer is the same size (755 B against 753 B). So the theme difference is the colour values, measured; the likely reason is our palette's shorter notation, which this benchmark does not isolate further.
+- `base`: ours is 784 B against 1,289 B. Our preflight is smaller, partly because it is incomplete. Preflight rules Tailwind has that ours lacks today: `hr`, `abbr[title]`, `small`, `sub`/`sup`, `progress`, `summary`, the WebKit date/time and search fixes, the button appearance reset, the placeholder `color-mix` fallback, `:-moz-focusring`, `:-moz-ui-invalid`, and the spin buttons. They are planned for milestone 2, and the base layer will grow when they land.
+- `propertiesFallback`: Tailwind only, 288 B that ours does not have.
+
+### Results
+
+RESULTS_TABLE

@@ -13,18 +13,21 @@ import { createRegistry } from '../dist/utilities/index.js';
 
 const WARMUP = 3;
 const RUNS = 15;
+const PASSES = 5;
 const OURS = '@import "@brishstack/css";';
 const TW = '@import "tailwindcss";';
 const modules = fileURLToPath(new URL('../node_modules/', import.meta.url));
 const twRoot = join(modules, 'tailwindcss');
 const version = (pkg) => JSON.parse(readFileSync(join(modules, pkg, 'package.json'), 'utf8')).version;
-const sha = () => {
+const git = (...args) => {
   try {
-    return execFileSync('git', ['rev-parse', 'HEAD'], { cwd: dirname(modules), encoding: 'utf8' }).trim();
+    return execFileSync('git', args, { cwd: dirname(modules), encoding: 'utf8' }).trim();
   } catch {
     return null;
   }
 };
+// Read before anything is written, so results.json itself never makes the tree look dirty.
+const gitInfo = { gitSha: git('rev-parse', 'HEAD'), gitDirty: git('status', '--porcelain') !== '' };
 const loadStylesheet = async (id, base) => {
   const path = id === 'tailwindcss' ? join(twRoot, 'index.css') : resolve(base, id);
   return { path, base: dirname(path), content: readFileSync(path, 'utf8') };
@@ -66,25 +69,48 @@ async function time(fn, setup = async () => undefined) {
   return stats(ts);
 }
 const freshTailwind = () => twCompile(TW, { loadStylesheet, base: twRoot });
-// A top-level @layer block per layer name (without our bs. prefix), each esbuild-minified and gzipped.
+// Splits an output into buckets: every @property rule (any depth) goes to `properties`; each top-level
+// @layer block to its name (without our bs. prefix, Tailwind's `@layer properties` fallback to
+// `propertiesFallback`); anything else to `other`. Returns the esbuild-minified text per bucket.
 async function layers(css) {
   const parts = {};
+  const add = (name, text) => {
+    parts[name] = `${parts[name] ?? ''}${text}\n`;
+  };
+  const rest = css.replace(/@property [^{]+\{[^}]*\}/g, (m) => {
+    add('properties', m);
+    return '';
+  });
+  const other = [];
   let depth = 0;
   let start = 0;
-  for (let i = 0; i < css.length; i++) {
-    if (css[i] === ';' && depth === 0) start = i + 1;
-    else if (css[i] === '{') depth++;
-    else if (css[i] === '}' && --depth === 0) {
-      const block = css.slice(start, i + 1).trim();
+  for (let i = 0; i < rest.length; i++) {
+    if (rest[i] === ';' && depth === 0) start = i + 1;
+    else if (rest[i] === '{') depth++;
+    else if (rest[i] === '}' && --depth === 0) {
+      const block = rest.slice(start, i + 1).trim();
       start = i + 1;
-      const name = /^@layer\s+(?:bs\.)?(\w+)\s*\{/.exec(block)?.[1] ?? 'other';
-      parts[name] = `${parts[name] ?? ''}${block}\n`;
+      const name = /^@layer\s+(?:bs\.)?(\w+)\s*\{/.exec(block)?.[1];
+      if (!name) other.push(block.split('\n')[0]);
+      add(name === 'properties' ? 'propertiesFallback' : (name ?? 'other'), block);
     }
   }
   const out = {};
-  for (const [name, css] of Object.entries(parts)) out[name] = gz(await min(css));
-  return out;
+  for (const [name, text] of Object.entries(parts)) out[name] = await min(text);
+  return { text: out, otherContents: other, propertyRules: (css.match(/@property /g) ?? []).length };
 }
+// The colour variables of a minified theme layer: how many, and their gzip as a `:root{}` block of their own.
+const colours = (theme = '') => {
+  const decls = theme.match(/--color-[\w-]+:[^;}]+/g) ?? [];
+  const only = `:root{${decls.join(';')}}`;
+  const rest = theme.replace(/--color-[\w-]+:[^;}]+;?/g, '');
+  return {
+    variables: decls.length,
+    gzip: gz(only),
+    gzipPerVariable: decls.length ? gz(only) / decls.length : 0,
+    themeWithoutColoursGzip: gz(rest),
+  };
+};
 const gz = (s) => gzipSync(s, { level: 9 }).length;
 const min = async (css) => (await transform(css, { loader: 'css', minify: true })).code;
 const bytes = (s) => Buffer.byteLength(s);
@@ -97,35 +123,68 @@ const results = {
     os: `${os.type()} ${os.release()}`,
     node: process.version,
     platform: `${process.platform} ${process.arch}`,
-    gitSha: sha(),
+    ...gitInfo,
     tailwindcss: version('tailwindcss'),
     esbuild: version('esbuild'),
   },
   date: new Date().toISOString(),
-  runs: { warmup: WARMUP, measured: RUNS },
+  runs: { warmup: WARMUP, measured: RUNS, passes: PASSES },
   inputs: {},
 };
 let failed = false;
 const rows = [];
 
-for (const [name, candidates] of Object.entries(inputs)) {
-  const oursMs = await time(() => compile(OURS, { candidates }));
+const spread = (xs) => stats(xs);
+async function onePass(candidates) {
+  const ours = await time(() => compile(OURS, { candidates }));
   // Setup included: Tailwind's compile (parse the stylesheet) and build, timed together.
-  const twMs = await time(async () => (await freshTailwind()).build(candidates));
+  const twFull = await time(async () => (await freshTailwind()).build(candidates));
   // Cold build only: a fresh compiler per run, its compile untimed, then one timed build.
-  const twBuildMs = await time((c) => c.build(candidates), freshTailwind);
+  const twCold = await time((c) => c.build(candidates), freshTailwind);
   // Incremental: a warm compiler that built the list, then the list plus one new class each run.
   const warm = await freshTailwind();
   warm.build(candidates);
   const extra = (i) => `w-[${1000 + i}px]`;
-  const twIncMs = await time((_, i) => warm.build([...candidates, extra(i)]));
-  const oursIncMs = await time((_, i) => compile(OURS, { candidates: [...candidates, extra(i)] }));
+  const twInc = await time((_, i) => warm.build([...candidates, extra(i)]));
+  const oursInc = await time((_, i) => compile(OURS, { candidates: [...candidates, extra(i)] }));
+  return { ours, twFull, twCold, twInc, oursInc };
+}
+// Per metric: the median of the pass medians, and the min and max across passes. Ratios are per pass first.
+const across = (passes, f) => {
+  const xs = passes.map(f);
+  return { ...spread(xs), passes: xs };
+};
+
+for (const [name, candidates] of Object.entries(inputs)) {
+  const passes = [];
+  for (let p = 0; p < PASSES; p++) passes.push(await onePass(candidates));
+  const med = (k) => across(passes, (r) => r[k].median);
+  const ratio = (a, b) => across(passes, (r) => r[a].median / r[b].median);
+  const timeMs = {
+    ours: med('ours'),
+    tailwindCompilePlusBuild: med('twFull'),
+    tailwindColdBuildOnly: med('twCold'),
+    buildRatioSetupIncluded: ratio('ours', 'twFull'),
+    buildRatioColdBuildOnly: ratio('ours', 'twCold'),
+    incremental: { ours: med('oursInc'), tailwindWarm: med('twInc'), ratio: ratio('oursInc', 'twInc') },
+    oursPerCandidate: across(passes, (r) => r.ours.median / candidates.length),
+    tailwindPerCandidate: across(passes, (r) => r.twFull.median / candidates.length),
+  };
   const oursRaw = compile(OURS, { candidates, minify: false }).css;
   const oursNative = compile(OURS, { candidates, minify: true }).css;
   const twRaw = (await freshTailwind()).build(candidates);
   const oursMin = await min(oursRaw);
   const twMin = await min(twRaw);
-  const layerGzip = { ours: await layers(oursRaw), tailwind: await layers(twRaw) };
+  const L = { ours: await layers(oursRaw), tailwind: await layers(twRaw) };
+  const layerGzip = {
+    ours: Object.fromEntries(Object.entries(L.ours.text).map(([k, v]) => [k, gz(v)])),
+    tailwind: Object.fromEntries(Object.entries(L.tailwind.text).map(([k, v]) => [k, gz(v)])),
+  };
+  const layerNotes = {
+    propertyRules: { ours: L.ours.propertyRules, tailwind: L.tailwind.propertyRules },
+    otherContents: { ours: L.ours.otherContents, tailwind: L.tailwind.otherContents },
+    themeColours: { ours: colours(L.ours.text.theme), tailwind: colours(L.tailwind.text.theme) },
+  };
   const size = {
     oursEsbuildMin: { bytes: bytes(oursMin), gzip: gz(oursMin) },
     tailwindEsbuildMin: { bytes: bytes(twMin), gzip: gz(twMin) },
@@ -137,31 +196,24 @@ for (const [name, candidates] of Object.entries(inputs)) {
   if (gated && !gate) failed = true;
   results.inputs[name] = {
     candidates: candidates.length,
-    timeMs: {
-      ours: oursMs,
-      tailwindCompilePlusBuild: twMs,
-      tailwindColdBuildOnly: twBuildMs,
-      buildRatioSetupIncluded: oursMs.median / twMs.median,
-      buildRatioColdBuildOnly: oursMs.median / twBuildMs.median,
-      incremental: {
-        ours: oursIncMs,
-        tailwindWarm: twIncMs,
-        ratio: oursIncMs.median / twIncMs.median,
-      },
-      oursPerCandidateMedian: oursMs.median / candidates.length,
-      tailwindPerCandidateMedian: twMs.median / candidates.length,
-    },
+    timeMs,
     size,
     layerGzip,
+    layerNotes,
     sizeGate: gated ? (gate ? 'pass' : 'fail') : 'not gated',
   };
   const f = (n) => n.toFixed(1);
+  const r2 = (x) => `${x.median.toFixed(2)}x (${x.min.toFixed(2)}-${x.max.toFixed(2)})`;
+  const inc = timeMs.incremental;
   rows.push(
-    `${name} (${candidates.length} candidates)`,
-    `  time ms  ours ${f(oursMs.median)} [${f(oursMs.min)}-${f(oursMs.max)}]  tailwind compile+build ${f(twMs.median)} [${f(twMs.min)}-${f(twMs.max)}]  tailwind cold build only ${f(twBuildMs.median)}  ratio ${(oursMs.median / twMs.median).toFixed(2)}x setup-included, ${(oursMs.median / twBuildMs.median).toFixed(2)}x cold build-only (not gated)`,
-    `  incremental (+1 class) ms  ours ${f(oursIncMs.median)}  tailwind warm ${f(twIncMs.median)}  ratio ${(oursIncMs.median / twIncMs.median).toFixed(2)}x`,
+    `${name} (${candidates.length} candidates), median (min-max) across ${PASSES} passes`,
+    `  time ms  ours ${f(timeMs.ours.median)}  tailwind compile+build ${f(timeMs.tailwindCompilePlusBuild.median)}  tailwind cold build only ${f(timeMs.tailwindColdBuildOnly.median)}`,
+    `  ratio setup-included ${r2(timeMs.buildRatioSetupIncluded)}  cold build-only ${r2(timeMs.buildRatioColdBuildOnly)} (not gated)`,
+    `  incremental (+1 class) ms  ours ${f(inc.ours.median)}  tailwind warm ${f(inc.tailwindWarm.median)}  ratio ${r2(inc.ratio)}`,
     `  gzip per layer  ours ${JSON.stringify(layerGzip.ours)}  tailwind ${JSON.stringify(layerGzip.tailwind)}`,
-    `  per candidate us  ours ${((oursMs.median / candidates.length) * 1000).toFixed(1)}  tailwind ${((twMs.median / candidates.length) * 1000).toFixed(1)}`,
+    `  @property rules ours ${layerNotes.propertyRules.ours} tailwind ${layerNotes.propertyRules.tailwind}; other: ours ${JSON.stringify(L.ours.otherContents)} tailwind ${JSON.stringify(L.tailwind.otherContents)}`,
+    `  colour vars (count, gzip B/var) ours ${layerNotes.themeColours.ours.variables}, ${layerNotes.themeColours.ours.gzipPerVariable.toFixed(2)}  tailwind ${layerNotes.themeColours.tailwind.variables}, ${layerNotes.themeColours.tailwind.gzipPerVariable.toFixed(2)}; theme without colours gzip ours ${layerNotes.themeColours.ours.themeWithoutColoursGzip} tailwind ${layerNotes.themeColours.tailwind.themeWithoutColoursGzip}`,
+    `  per candidate us  ours ${(timeMs.oursPerCandidate.median * 1000).toFixed(1)}  tailwind ${(timeMs.tailwindPerCandidate.median * 1000).toFixed(1)}`,
     `  esbuild-min bytes/gzip  ours ${size.oursEsbuildMin.bytes}/${size.oursEsbuildMin.gzip}  tailwind ${size.tailwindEsbuildMin.bytes}/${size.tailwindEsbuildMin.gzip}  gate ${results.inputs[name].sizeGate}`,
     `  ours own minify ${size.oursOwnMinify.bytes}/${size.oursOwnMinify.gzip}  tailwind raw ${size.tailwindRaw.bytes}/${size.tailwindRaw.gzip}`,
   );
@@ -169,7 +221,7 @@ for (const [name, candidates] of Object.entries(inputs)) {
 
 writeFileSync(new URL('./results.json', import.meta.url), `${JSON.stringify(results, null, 2)}\n`);
 console.log(
-  `${results.machine.cpu}, Node ${results.machine.node}, ${WARMUP} warm-ups + ${RUNS} runs\n${rows.join('\n')}`,
+  `${results.machine.cpu}, Node ${results.machine.node}, ${WARMUP} warm-ups + ${RUNS} runs per pass\n${rows.join('\n')}`,
 );
 if (failed) {
   console.error("size gate FAILED: our gzip is larger than Tailwind's");
