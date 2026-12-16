@@ -30,6 +30,8 @@ export default defineConfig({
           name: 'browser',
           include: ['test/browser/**/*.test.ts'],
           globalSetup: ['test/parity/setup.ts'],
+          // Shared self-hosted CI runners: the slowest parity test takes about 25 s alone, so leave room.
+          testTimeout: 180_000,
           browser: {
             enabled: true,
             headless: true,

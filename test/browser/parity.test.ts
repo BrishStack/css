@@ -41,6 +41,7 @@
  *   effect the computed check covers.
  */
 import { describe, expect, inject, it } from 'vitest';
+import { server } from 'vitest/browser';
 import { known, noBefore } from '../parity/known.js';
 
 const { ours, tailwind, classes } = inject('parity');
@@ -269,7 +270,8 @@ function mismatches(list: string[], width: number, expectEffect: boolean): strin
 type Rule = { conditions: string[]; selector: string; styles: CSSStyleDeclaration[] };
 
 // Tailwind's own fallbacks, for browsers without lab() or color-mix(): every browser we target takes the
-// @supports branch, the only one we write. The structural checks drop the condition and keep the last value.
+// @supports branch, the only one we write. In Tailwind's sheet only, the structural checks drop the condition,
+// read it as part of its rule, and keep the last value; our sheet is read as written.
 const MODERN = /in lab, red, red\)/;
 
 /** A style rule's declarations, those nested in its fallback @supports included, in order. */
@@ -285,7 +287,7 @@ const styles = (r: CSSStyleRule | CSSGroupingRule): CSSStyleDeclaration[] => [
 ];
 
 /** Each style rule of a sheet, by its leading class selector, with the at-rule conditions around it (layers left out: their names differ). */
-function rulesByClass(sheet: CSSStyleSheet): Map<string, Rule[]> {
+function rulesByClass(sheet: CSSStyleSheet, fallbacks: boolean): Map<string, Rule[]> {
   const out = new Map<string, Rule[]>();
   const walk = (rules: CSSRuleList, conditions: string[]) => {
     for (const r of rules) {
@@ -293,13 +295,20 @@ function rulesByClass(sheet: CSSStyleSheet): Map<string, Rule[]> {
         for (const s of r.selectorText.split(',')) {
           const esc = /^\s*(\.(?:\\[\da-f]{1,6} ?|\\.|[\w-])+)/.exec(s)?.[1];
           if (!esc) continue;
-          const rule = { conditions, selector: r.selectorText.replaceAll(esc, '.X'), styles: styles(r) };
-          // a fallback split into several rules under the same conditions is one rule
-          const same = out.get(esc)?.find((o) => o.selector === rule.selector && `${o.conditions}` === `${conditions}`);
+          const rule = {
+            conditions,
+            selector: r.selectorText.replaceAll(esc, '.X'),
+            styles: fallbacks ? styles(r) : [r.style],
+          };
+          // Tailwind's fallback split into several rules under the same conditions is one rule
+          const same =
+            fallbacks &&
+            out.get(esc)?.find((o) => o.selector === rule.selector && `${o.conditions}` === `${conditions}`);
           if (same) same.styles.push(...rule.styles);
           else out.set(esc, [...(out.get(esc) ?? []), rule]);
         }
-      } else if (r instanceof CSSConditionRule && MODERN.test(r.conditionText)) walk(r.cssRules, conditions);
+      } else if (fallbacks && r instanceof CSSConditionRule && MODERN.test(r.conditionText))
+        walk(r.cssRules, conditions);
       else if (r instanceof CSSConditionRule) walk(r.cssRules, [...conditions, r.conditionText.replace(/\s+/g, ' ')]);
       else if ('cssRules' in r) walk((r as CSSGroupingRule).cssRules, conditions);
     }
@@ -309,13 +318,12 @@ function rulesByClass(sheet: CSSStyleSheet): Map<string, Rule[]> {
 }
 
 // As written, not by longhand: a longhand of a shorthand with var() reads as "" until substitution.
-// The last value of a property wins: Tailwind's fallback comes first.
-const declarations = (ss: CSSStyleDeclaration[]) => {
-  const out = new Map<string, string>();
-  for (const s of ss)
-    for (const d of s.cssText.split(';').map((d) => d.trim())) if (d) out.set(d.slice(0, d.indexOf(':')), d);
-  return [...out.values()];
-};
+const written = (ss: CSSStyleDeclaration[]) =>
+  ss.flatMap((s) => s.cssText.split(';').map((d) => d.trim())).filter(Boolean);
+const property = (d: string) => d.slice(0, d.indexOf(':'));
+/** Our declarations as written; Tailwind's with the last value of each property, as its fallback comes first. */
+const declarations = (ss: CSSStyleDeclaration[], system: System) =>
+  system === 'ours' ? written(ss) : [...new Map(written(ss).map((d) => [property(d), d])).values()];
 const sorted = (xs: Iterable<string>) => [...new Set(xs)].sort();
 
 function parsedSheets() {
@@ -323,7 +331,7 @@ function parsedSheets() {
     (Object.keys(systems) as System[]).map((s) => {
       const sheet = new CSSStyleSheet();
       sheet.replaceSync(systems[s]);
-      return [s, rulesByClass(sheet)];
+      return [s, rulesByClass(sheet, s === 'tailwind')];
     }),
   ) as Record<System, Map<string, Rule[]>>;
   return (system: System, cls: string) => sheets[system].get(`.${CSS.escape(cls)}`) ?? [];
@@ -337,6 +345,11 @@ describe('parity with Tailwind', () => {
     expect(classes.length).toBe(5 * base.length - base.filter((c) => noBefore.test(c)).length);
   });
 
+  // Chromium computes no ::placeholder style; the others must, or the placeholder check would weaken unseen.
+  it('reads ::placeholder where the browser computes it', () => {
+    expect(readsPlaceholder).toBe(server.browser !== 'chromium');
+  });
+
   it('sees each system apply a class', () => {
     const e = effects(['p-4', 'shadow-md', 'before:block'], 768);
     for (const system of Object.keys(systems) as System[]) {
@@ -348,18 +361,18 @@ describe('parity with Tailwind', () => {
   });
 
   // hover: and dark: forms cannot be triggered here; the structural test below checks them.
+  // The before: forms are the slowest in Chromium, so they run in two halves.
   it.each([
-    ['base classes', ''],
-    ['md: forms', 'md:'],
-    ['before: forms', 'before:'],
-  ])(
-    'matches computed styles at 768px: %s',
-    (_, form) => {
-      const forms = classes.filter((c) => (form ? c.startsWith(form) : !variant.test(c)));
-      expect(mismatches(forms, 768, true)).toEqual([]);
-    },
-    60_000,
-  ); // shared self-hosted runners: room for a slow machine
+    ['base classes', '', 0],
+    ['md: forms', 'md:', 0],
+    ['before: forms, first half', 'before:', 1],
+    ['before: forms, second half', 'before:', 2],
+  ] as const)('matches computed styles at 768px: %s', (_, form, half) => {
+    const all = classes.filter((c) => (form ? c.startsWith(form) : !variant.test(c)));
+    const mid = Math.ceil(all.length / 2);
+    const forms = half === 1 ? all.slice(0, mid) : half === 2 ? all.slice(mid) : all;
+    expect(mismatches(forms, 768, true)).toEqual([]);
+  });
 
   it('matches md: forms at 767px, below the breakpoint', () => {
     expect(
@@ -389,6 +402,10 @@ describe('parity with Tailwind', () => {
       const m = variant.exec(cls);
       if (!m) continue;
       const [o, t] = [rulesFor('ours', cls), rulesFor('tailwind', cls)];
+      for (const r of o) {
+        const props = written(r.styles).map(property);
+        if (new Set(props).size !== props.length) problems.push(`${cls} (ours): a property declared twice`);
+      }
       const shape = (rs: typeof o) => rs.map((r) => [...r.conditions, r.selector].join(' | '));
       if (JSON.stringify(shape(o)) !== JSON.stringify(shape(t)))
         problems.push(`${cls}: ours ${shape(o).join(', ') || '(none)'}, tailwind ${shape(t).join(', ') || '(none)'}`);
@@ -396,10 +413,12 @@ describe('parity with Tailwind', () => {
         ['ours', o],
         ['tailwind', t],
       ] as const) {
-        const base = sorted(rulesFor(system, m[2] as string).flatMap((r) => declarations(r.styles)));
+        const base = sorted(rulesFor(system, m[2] as string).flatMap((r) => declarations(r.styles, system)));
         // before: adds only `content`, so the pseudo-element exists
         const has = sorted(
-          rules.flatMap((r) => declarations(r.styles)).filter((d) => m[1] !== 'before' || !d.startsWith('content:')),
+          rules
+            .flatMap((r) => declarations(r.styles, system))
+            .filter((d) => m[1] !== 'before' || !d.startsWith('content:')),
         );
         if (JSON.stringify(base) !== JSON.stringify(has))
           problems.push(`${cls} (${system}): ${has.join('; ')} instead of ${base.join('; ')}`);

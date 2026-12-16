@@ -106,6 +106,20 @@ const SHAPES: ((p: string) => string)[] = [
   (p) => `text-lg/[${p}]`,
   (p) => `dark:${p}:p-4`,
   (p) => `w-(${p})`,
+  // gradients, bare-root modifiers, stops and the bg data types
+  (p) => `-bg-linear-[${p}]`,
+  (p) => `bg-radial-[${p}]`,
+  (p) => `bg-conic-[${p}]`,
+  (p) => `bg-radial/[${p}]`,
+  (p) => `bg-linear-45/[${p}]`,
+  (p) => `bg-linear/[${p}]`,
+  (p) => `shadow/[${p}]`,
+  (p) => `from-[${p}]`,
+  (p) => `via-[length:${p}]`,
+  (p) => `to-[${p}]/50`,
+  (p) => `shadow-[${p}]/[${p}]`,
+  (p) => `placeholder-[${p}]`,
+  (p) => `bg-[${['length', 'url', 'image', 'color'][p.length % 4]}:${p}]`,
 ];
 
 it('never lets a hostile class escape its declaration (20,000 seeded cases)', () => {
