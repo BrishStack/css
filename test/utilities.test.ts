@@ -1,0 +1,171 @@
+import { readFileSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
+import { compile as twCompile } from 'tailwindcss';
+import { beforeAll, describe, expect, it } from 'vitest';
+import { parseClass } from '../src/parse.js';
+import type { Declaration } from '../src/registry.js';
+import { defaultTheme } from '../src/theme/defaults.js';
+import { Theme } from '../src/theme/theme.js';
+import { createRegistry } from '../src/utilities/index.js';
+
+const registry = createRegistry();
+const parse = (cls: string) => parseClass(cls, (r) => registry.isRoot(r));
+const ours = (cls: string, theme = new Theme(defaultTheme)) => {
+  const c = parse(cls);
+  return c && registry.compile(c, theme);
+};
+
+// Tailwind's names, renamed to ours. Bootstrap 5 defines --bs-border-style, so ours differs.
+const rename = (s: string) => s.replaceAll('--tw-border-style', '--bs-border-line-style').replaceAll('--tw-', '--bs-');
+
+const twRoot = resolve('node_modules/tailwindcss');
+const loadStylesheet = async (id: string, base: string) => {
+  const path = id === 'tailwindcss' ? join(twRoot, 'index.css') : resolve(base, id);
+  return { path, base: dirname(path), content: readFileSync(path, 'utf8') };
+};
+
+/** Tailwind's declarations for one class (the last value per property: the modern branch), and its @property blocks. */
+async function tailwind(cls: string): Promise<{ decls: Declaration[] | null; atProperties: string[] }> {
+  const css = rename((await twCompile('@import "tailwindcss";', { loadStylesheet, base: twRoot })).build([cls]));
+  const at = css.indexOf('@layer utilities {');
+  const atProperties = [...css.matchAll(/@property [^{]+\{[^}]*\}/g)].map((m) => m[0].replace(/\s+/g, ' '));
+  if (at < 0) return { decls: null, atProperties };
+  const body = css.slice(at).split(/\n}\n/)[0] as string;
+  const map = new Map<string, string>();
+  for (const m of body.matchAll(/^\s+([-\w]+): (.*);$/gm)) map.set(m[1] as string, m[2] as string);
+  return { decls: map.size ? [...map] : null, atProperties };
+}
+
+describe('the brief table, as Tailwind writes it', () => {
+  const table: [string, Declaration[] | null][] = [
+    ['p-4', [['padding', 'calc(var(--spacing) * 4)']]],
+    ['-mt-2', [['margin-top', 'calc(var(--spacing) * -2)']]],
+    ['px-2.5', [['padding-inline', 'calc(var(--spacing) * 2.5)']]],
+    ['p-px', [['padding', '1px']]],
+    ['w-1/2', [['width', 'calc(1 / 2 * 100%)']]],
+    ['w-full', [['width', '100%']]],
+    ['max-w-lg', [['max-width', 'var(--container-lg)']]],
+    [
+      'text-sm',
+      [
+        ['font-size', 'var(--text-sm)'],
+        ['line-height', 'var(--bs-leading, var(--text-sm--line-height))'],
+      ],
+    ],
+    [
+      'font-bold',
+      [
+        ['--bs-font-weight', 'var(--font-weight-bold)'],
+        ['font-weight', 'var(--font-weight-bold)'],
+      ],
+    ],
+    ['bg-red-500', [['background-color', 'var(--color-red-500)']]],
+    ['bg-red-500/50', [['background-color', 'color-mix(in oklab, var(--color-red-500) 50%, transparent)']]],
+    ['rounded-lg', [['border-radius', 'var(--radius-lg)']]],
+    [
+      'border-2',
+      [
+        ['border-style', 'var(--bs-border-line-style)'],
+        ['border-width', '2px'],
+      ],
+    ],
+    ['opacity-50', [['opacity', '50%']]],
+    ['flex', [['display', 'flex']]],
+    ['hidden', [['display', 'none']]],
+    ['p-foo', null],
+    ['w-[37px]', [['width', '37px']]],
+    ['[mask-type:luminance]', [['mask-type', 'luminance']]],
+  ];
+  it.each(table)('%s', (cls, expected) => {
+    expect(ours(cls)).toEqual(expected);
+  });
+});
+
+// Classes beyond list(): edges, keywords, negatives, arbitrary values, and classes Tailwind rejects.
+const edges =
+  `inset-auto inset-px -inset-px -inset-full -inset-x-2 -top-1/2 end-auto -start-px -m-px -m-0 m-auto mx-auto
+  -mt-[3px] p-[3px] p-1.3 p-1.25 p-01 p-auto -p-4 -w-4 -m-auto -z-auto -top-auto -basis-4 p-1/2 gap-1/2 -gap-2 gap-full
+  w-5/0 h-xs h-lh size-screen size-xs max-w-auto min-h-xs w-dvh h-dvw w-[calc(100%-1rem)] size-[3px] max-w-[10ch]
+  -z-10 z-[5] z-1.5 z-(--z) flex-2 flex-1/2 -flex-1 flex-[2_2_0%] grow-2 grow-[2] shrink-2 basis-[30%] basis-(--b)
+  text-sm/6 text-sm/tight text-sm/[20px] text-sm/foo text-sm/(--x) text-xs/none text-xs/0 text-[14px] text-[14px]/6
+  text-[1.5rem]/[2] text-[#fff] text-[larger] text-[var(--x)] text-[length:var(--x)] text-[color:var(--x)] text-(--t)
+  font-900 font-[500] font-[Inter] font-[family-name:Inter] font-(--f) font-weight-bold leading-none leading-0 leading-px
+  leading-[1.3] leading-(--l) -tracking-wide -tracking-[1px] tracking-[0.1em] tracking-4 opacity-7 opacity-2.5
+  opacity-101 opacity-[.5] opacity-[50%] opacity-(--o) -opacity-5 bg-current/50 bg-transparent/50 bg-red-500/[33%]
+  bg-red-500/[0.5] bg-red-500/2.5 bg-red-500/foo bg-red-500/101 bg-red-500/(--o) bg-white/10 bg-[#123456]
+  bg-[#123456]/50 bg-[url(/a.png)] bg-[linear-gradient(red,blue)] bg-[color:var(--x)] bg-(--x) text-red-500/50
+  border-red-500/25 border-[3px] border-[thin] border-[#f00] border-[length:var(--x)] border-[var(--x)] border-x-[3px]
+  border-x-red-500 border-3 border-(--b) shadow-[0_0_2px] shadow-[inset_0_1px_red] shadow-[var(--x)] shadow-[none]
+  shadow-[0_1px_rgb(0_0_0/0.5),0_2px_#000] rounded-[3px] rounded-5xl -rounded-lg rounded-t-[4px]
+  rounded-(--r) font-sans/50 -start-1/2 -start-0 start-0.5 -m-1 leading-1 text-sm/1 -z-0 -start-[3px] -z-[2]`.split(
+    /\s+/,
+  );
+
+describe('parity with Tailwind 4.3.5', () => {
+  const classes = [...new Set([...registry.list(), ...edges])];
+  const expected = new Map<string, Awaited<ReturnType<typeof tailwind>>>();
+  beforeAll(async () => {
+    for (const cls of classes) expected.set(cls, await tailwind(cls));
+  }, 60_000);
+
+  it('gives the same declarations as Tailwind for every listed and edge class', () => {
+    const diffs = classes
+      .map((cls) => ({ cls, ours: ours(cls), tailwind: expected.get(cls)?.decls }))
+      .filter((d) => JSON.stringify(d.ours) !== JSON.stringify(d.tailwind));
+    expect(diffs).toEqual([]);
+  });
+
+  it('reports the @property registrations Tailwind emits', () => {
+    const diffs = classes
+      .map((cls) => {
+        const c = parse(cls);
+        return { cls, ours: c ? registry.atProperties(c) : [], tailwind: expected.get(cls)?.atProperties };
+      })
+      .filter((d) => JSON.stringify(d.ours) !== JSON.stringify(d.tailwind));
+    expect(diffs).toEqual([]);
+  });
+});
+
+describe('Registry', () => {
+  it('lists at least 300 classes, each compiling', () => {
+    const list = registry.list();
+    expect(list.length).toBeGreaterThanOrEqual(300);
+    expect(list.filter((cls) => !ours(cls))).toEqual([]);
+    expect(list).toContain('bg-rose-950');
+  });
+
+  it('appends !important to every value', () => {
+    expect(ours('font-bold!')).toEqual([
+      ['--bs-font-weight', 'var(--font-weight-bold) !important'],
+      ['font-weight', 'var(--font-weight-bold) !important'],
+    ]);
+  });
+
+  it('rejects a negative or a modifier the utility does not take', () => {
+    expect(ours('-p-4')).toBeNull();
+    expect(ours('-opacity-50')).toBeNull();
+    expect(ours('p-4/50')).toBeNull();
+  });
+
+  it('reports the properties a class sets', () => {
+    const c = parse('size-4');
+    expect(c && registry.properties(c)).toEqual(['width', 'height']);
+  });
+
+  it('marks the theme variables it uses', () => {
+    const theme = new Theme(defaultTheme);
+    for (const cls of ['p-4', 'text-sm', 'bg-red-500', 'rounded', 'max-w-prose']) ours(cls, theme);
+    expect(theme.used().map(([name]) => name)).toEqual([
+      '--color-red-500',
+      '--spacing',
+      '--text-sm',
+      '--text-sm--line-height',
+    ]);
+  });
+
+  it('follows theme overrides', () => {
+    const theme = new Theme(defaultTheme).extend([['--color-brand', '#f00']]);
+    expect(ours('bg-brand', theme)).toEqual([['background-color', 'var(--color-brand)']]);
+    expect(ours('bg-brand')).toBeNull();
+  });
+});

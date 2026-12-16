@@ -1,0 +1,97 @@
+import type { Candidate } from './parse.js';
+import { defaultTheme } from './theme/defaults.js';
+import { Theme } from './theme/theme.js';
+
+export type Declaration = [property: string, value: string];
+export type CompileFn = (c: Candidate, theme: Theme) => Declaration[] | null;
+
+export interface UtilityOptions {
+  negative?: boolean;
+  modifier?: boolean;
+  /** Example values for list(): `''` stands for the bare root. */
+  values?: string[];
+  /** Names of the @property registrations (in AT_PROPERTIES) the utility needs when its output uses one of them. */
+  atProperties?: string[];
+}
+
+interface Functional extends UtilityOptions {
+  compile: CompileFn;
+}
+
+const none = (name: string, syntax = '*', initial?: string) =>
+  `@property ${name} { syntax: "${syntax}"; inherits: false;${initial ? ` initial-value: ${initial};` : ''} }`;
+
+/** Tailwind's @property registrations, renamed, keyed by variable. */
+export const AT_PROPERTIES: Record<string, string> = {
+  '--bs-border-line-style': none('--bs-border-line-style', '*', 'solid'),
+  '--bs-font-weight': none('--bs-font-weight'),
+  '--bs-leading': none('--bs-leading'),
+  '--bs-tracking': none('--bs-tracking'),
+  '--bs-shadow': none('--bs-shadow', '*', '0 0 #0000'),
+  '--bs-shadow-color': none('--bs-shadow-color'),
+  '--bs-shadow-alpha': none('--bs-shadow-alpha', '<percentage>', '100%'),
+  '--bs-inset-shadow': none('--bs-inset-shadow', '*', '0 0 #0000'),
+  '--bs-inset-shadow-color': none('--bs-inset-shadow-color'),
+  '--bs-inset-shadow-alpha': none('--bs-inset-shadow-alpha', '<percentage>', '100%'),
+  '--bs-ring-color': none('--bs-ring-color'),
+  '--bs-ring-shadow': none('--bs-ring-shadow', '*', '0 0 #0000'),
+  '--bs-inset-ring-color': none('--bs-inset-ring-color'),
+  '--bs-inset-ring-shadow': none('--bs-inset-ring-shadow', '*', '0 0 #0000'),
+  '--bs-ring-inset': none('--bs-ring-inset'),
+  '--bs-ring-offset-width': none('--bs-ring-offset-width', '<length>', '0px'),
+  '--bs-ring-offset-color': none('--bs-ring-offset-color', '*', '#fff'),
+  '--bs-ring-offset-shadow': none('--bs-ring-offset-shadow', '*', '0 0 #0000'),
+};
+
+export class Registry {
+  readonly #static = new Map<string, Declaration[]>();
+  readonly #functional = new Map<string, Functional>();
+  readonly #theme = new Theme(defaultTheme);
+
+  staticUtility(name: string, decls: Declaration[]): void {
+    this.#static.set(name, decls);
+  }
+
+  functionalUtility(root: string, compile: CompileFn, options: UtilityOptions = {}): void {
+    this.#functional.set(root, { ...options, compile });
+  }
+
+  isRoot(root: string): boolean {
+    return this.#static.has(root) || this.#functional.has(root);
+  }
+
+  compile(c: Candidate, theme: Theme): Declaration[] | null {
+    const decls = this.#compile(c, theme);
+    return decls && c.important ? decls.map(([p, v]) => [p, `${v} !important`]) : decls;
+  }
+
+  #compile(c: Candidate, theme: Theme): Declaration[] | null {
+    if (c.property) return [[c.property.name, c.property.value]];
+    const fixed = !c.value && !c.negative && !c.modifier ? this.#static.get(c.root) : undefined;
+    if (fixed) return fixed;
+    const u = this.#functional.get(c.root);
+    if (!u || (c.negative && !u.negative) || (c.modifier && !u.modifier)) return null;
+    const decls = u.compile(c, theme);
+    return decls?.length ? decls : null;
+  }
+
+  /** Theme defaults to the default theme; pass the user's so their own keys (bg-brand) resolve. */
+  properties(c: Candidate, theme: Theme = this.#theme): string[] {
+    return (this.#compile(c, theme) ?? []).map(([p]) => p);
+  }
+
+  /** The @property blocks a class needs: its utility's group, when its output mentions any of it. */
+  atProperties(c: Candidate, theme: Theme = this.#theme): string[] {
+    const names = (!c.property && this.#functional.get(c.root)?.atProperties) || [];
+    const text = JSON.stringify(this.#compile(c, theme) ?? []);
+    return names.some((n) => text.includes(`${n}"`) || text.includes(`${n})`))
+      ? names.map((n) => AT_PROPERTIES[n] as string)
+      : [];
+  }
+
+  list(): string[] {
+    const out = [...this.#static.keys()];
+    for (const [root, u] of this.#functional) for (const v of u.values ?? []) out.push(v ? `${root}-${v}` : root);
+    return out;
+  }
+}
