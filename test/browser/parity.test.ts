@@ -221,7 +221,12 @@ function rulesByClass(sheet: CSSStyleSheet): Map<string, Rule[]> {
   return out;
 }
 
-const declarations = (s: CSSStyleDeclaration) => [...s].map((p) => `${p}: ${s.getPropertyValue(p)}`);
+// As written, not by longhand: a longhand of a shorthand with var() reads as "" until substitution.
+const declarations = (s: CSSStyleDeclaration) =>
+  s.cssText
+    .split(';')
+    .map((d) => d.trim())
+    .filter(Boolean);
 const sorted = (xs: Iterable<string>) => [...new Set(xs)].sort();
 
 function parsedSheets() {
