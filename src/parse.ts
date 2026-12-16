@@ -50,9 +50,8 @@ export function validArbitrary(value: string): boolean {
           const end = value.indexOf(')', j);
           if (end < 0) return false;
           const body = value.slice(j, end).replace(/[ \t]+$/, '');
-          if (/[\s'"(\\\x00-\x1f\x7f]/.test(body)) return false;
-          stack.pop();
-          i = end;
+          if (/[\s'"(\\]/.test(body) || [...body].some((ch) => ch < ' ' || ch === '\x7f')) return false;
+          // no skip: the loop still checks the body and pops the stack at ')'
         }
       }
     } else if (c === '[') stack.push(']');
