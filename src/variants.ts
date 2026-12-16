@@ -11,6 +11,8 @@ export interface Rule {
   order: number[];
   /** Keys of AT_PROPERTIES this rule needs registered. */
   atProperties?: string[];
+  /** The part of `selector` the variants added after the base selector. */
+  suffix?: string;
 }
 
 const PSEUDO: Record<string, string> = {
@@ -20,9 +22,9 @@ const PSEUDO: Record<string, string> = {
   odd: ':nth-child(odd)',
   even: ':nth-child(even)',
   visited: ':visited',
+  checked: ':checked',
   required: ':required',
   invalid: ':invalid',
-  checked: ':checked',
   'focus-within': ':focus-within',
   hover: ':hover',
   focus: ':focus',
@@ -53,19 +55,22 @@ export class Variants {
       out.atRules = [at, ...rule.atRules];
       return out;
     };
-    if (name === 'hover') wrap('@media (hover: hover)');
-    if (PSEUDO[name]) {
-      out.selector += PSEUDO[name];
-      return out;
-    }
-    if (name === 'placeholder') {
-      out.selector += '::placeholder';
-      return out;
-    }
-    if (name === 'before' || name === 'after') {
-      out.selector += `::${name}`;
-      out.declarations = [['content', 'var(--bs-content)'], ...rule.declarations];
-      out.atProperties = [...(rule.atProperties ?? []), '--bs-content'];
+    const inner = rule.suffix ?? '';
+    // Variants apply right to left, so a later one goes before the suffix already added.
+    const add = (s: string) => {
+      out.selector = rule.selector.slice(0, rule.selector.length - inner.length) + s + inner;
+      out.suffix = s + inner;
+    };
+    const element = ELEMENT.includes(name);
+    // A pseudo-element must be last: `.x::before:hover` is invalid, so `before:hover` yields nothing.
+    if (element && inner) return null;
+    if (PSEUDO[name] || element) {
+      add(element ? `::${name}` : (PSEUDO[name] as string));
+      if (name === 'hover') wrap('@media (hover: hover)');
+      if (name === 'before' || name === 'after') {
+        out.declarations = [['content', 'var(--bs-content)'], ...rule.declarations];
+        out.atProperties = [...(rule.atProperties ?? []), '--bs-content'];
+      }
       return out;
     }
     if (name === 'dark') return wrap('@media (prefers-color-scheme: dark)');

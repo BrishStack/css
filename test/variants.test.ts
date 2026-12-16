@@ -89,6 +89,24 @@ describe('variants, as Tailwind 4.3.5 writes them', () => {
     expect(variants.order('max-md')).toBeLessThan(variants.order('md'));
     expect(variants.order('md')).toBeLessThan(variants.order('dark'));
   });
+  it('puts a later-applied suffix before the ones inside it', () => {
+    expect(run('hover:before')?.selector).toBe('.x:hover::before');
+    expect(run('focus:after')?.selector).toBe('.x:focus::after');
+    expect(run('focus:placeholder')?.selector).toBe('.x:focus::placeholder');
+    expect(run('hover:before')?.atRules).toEqual(['@media (hover: hover)']);
+  });
+  it('rejects a pseudo-class that would follow a pseudo-element', () => {
+    for (const s of ['before:hover', 'after:focus', 'placeholder:hover']) expect(run(s)).toBeNull();
+  });
+  it('rejects a missing breakpoint', () => {
+    expect(run('max-foo')).toBeNull();
+    expect(run('3xl')).toBeNull();
+  });
+  it('orders checked before required and invalid', () => {
+    expect(variants.order('visited')).toBeLessThan(variants.order('checked'));
+    expect(variants.order('checked')).toBeLessThan(variants.order('required'));
+    expect(variants.order('required')).toBeLessThan(variants.order('invalid'));
+  });
   it('has() and rejection of anything else', () => {
     expect(variants.has('hover')).toBe(true);
     for (const n of ['foo', '[&_}body{x]', 'data-[a;}]', 'max-', '']) {
