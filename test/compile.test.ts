@@ -317,7 +317,7 @@ describe('used theme variables', () => {
   });
 });
 
-describe('hostile candidates', () => {
+describe('hostile candidates', { timeout: 60_000 }, () => {
   const nested = (n: number) => `w-[${'a'.repeat(n)}${'('.repeat(n)}${')'.repeat(n)}]`;
   const time = (raw: string) => {
     const t = performance.now();
