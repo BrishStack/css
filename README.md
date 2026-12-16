@@ -80,10 +80,10 @@ One cold full build of a fixed list of classes, on one machine (Apple M1, Node 2
 
 | input | classes | setup included | cold build only |
 |---|---|---|---|
-| small | 877 | 0.33x (0.26-0.35) | 0.44x (0.39-0.51) |
-| large | 4,385 | 0.36x (0.33-0.39) | 0.39x (0.38-0.41) |
+| small | 877 | 0.38x (0.26-0.41) | 0.52x (0.40-0.71) |
+| large | 4,385 | 0.41x (0.40-0.44) | 0.42x (0.41-0.46) |
 
-**Incremental rebuilds are slower than Tailwind today.** We rebuild everything each time and Tailwind reuses its cache: 1.52x (1.31-1.80) on small and 1.05x (1.05-1.27) on large. We make no incremental or watch-mode speed claim.
+**Incremental rebuilds are slower than Tailwind today.** We rebuild everything each time and Tailwind reuses its cache: 1.47x (1.08-2.11) on small and 1.33x (1.28-1.39) on large. We make no incremental or watch-mode speed claim.
 
 ### A note on speed
 

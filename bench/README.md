@@ -17,7 +17,7 @@ Reproduce: `npm ci && npm run build && npm run bench`. `npm run size` prints the
 - `ours`: `compile(entry, { candidates })`.
 - `tailwindCompilePlusBuild`: Tailwind's `compile(entry, { loadStylesheet })` and `.build(candidates)` together, a fresh compiler each run. `buildRatioSetupIncluded` is ours divided by this.
 - `tailwindColdBuildOnly`: a fresh Tailwind compiler per run, its `compile` not timed, then a timed `.build(candidates)`. `buildRatioColdBuildOnly` is ours divided by this.
-- `incremental`: a warm Tailwind compiler that already built the list, then the list plus one new class (a different one each run), against our `compile` on the list plus that class. We rebuild everything each time and Tailwind reuses its cache, so we are not faster here: about even to slower, depending on the input (see the table). We make no incremental or watch-mode speed claim.
+- `incremental`: a warm Tailwind compiler that already built the list, then the list plus one new class (a different one each run), against our `compile` on the list plus that class. We rebuild everything each time and Tailwind reuses its cache, so we are slower here: about 1.3x to 1.5x on these inputs (see the table). We make no incremental or watch-mode speed claim.
 
 Below 1 means we are faster on that machine. Timings are reported; a regression gate against our own baseline is planned but not yet enforced, because the shared self-hosted runners make timings noisy. (Calling `.build` again on the same compiler with the same classes returns Tailwind's cache, so that is never used as a build time.)
 
@@ -41,10 +41,10 @@ Apple M1, Node 26, tailwindcss 4.3.5, median (min-max across 5 passes); the sour
 
 | input | classes | ours / Tailwind, setup included | ours / Tailwind, cold build only | incremental, ours / warm Tailwind |
 |---|---|---|---|---|
-| small | 877 | 0.33x (0.26-0.35) | 0.44x (0.39-0.51) | 1.52x (1.31-1.80) |
-| large | 4,385 | 0.36x (0.33-0.39) | 0.39x (0.38-0.41) | 1.05x (1.05-1.27) |
-| unknown-heavy | 9,385 | 0.36x (0.35-0.36) | 0.37x (0.35-0.38) | 1.14x (1.07-1.32) |
+| small | 877 | 0.38x (0.26-0.41) | 0.52x (0.40-0.71) | 1.47x (1.08-2.11) |
+| large | 4,385 | 0.41x (0.40-0.44) | 0.42x (0.41-0.46) | 1.33x (1.28-1.39) |
+| unknown-heavy | 9,385 | 0.42x (0.40-0.45) | 0.43x (0.41-0.48) | 1.39x (1.32-1.50) |
 
-Incremental, in words: about 1.05x on large (up to 1.27x), 1.5x on small, 1.1x on unknown-heavy. We are slower there today.
+Incremental, in words: about 1.3x on large (up to 1.39x), 1.5x on small, 1.4x on unknown-heavy. We are slower there today.
 
 Size, gzip level 9 after esbuild minify (gated): small 9,310 B ours against 11,519 B Tailwind; large 35,178 B against 37,402 B.
