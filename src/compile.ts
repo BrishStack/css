@@ -27,8 +27,6 @@ const isRoot = (root: string) => registry.isRoot(root);
 const toBlocks = (css: string): Block[] =>
   scan(css).map((s) => ({ head: s.prelude.replace(/\s+/g, ' '), declarations: declarations(s.block ?? '') }));
 const PREFLIGHT = toBlocks(BASE);
-// The theme variables the preflight reads.
-const BASE_THEME = ['--default-font-family', '--font-sans', '--default-mono-font-family', '--font-mono'];
 // Tailwind's test for engines whose @property is missing or ignores initial-value (older Safari and Firefox).
 const NO_PROPERTY =
   '@supports ((-webkit-hyphens: none) and (not (margin-trim: block))) or ((-moz-orient: inline) and (not (color:rgb(from red r g b))))';
@@ -46,7 +44,6 @@ export function compile(css: string, options: CompileOptions = {}): CompileResul
       warnings: config.warnings,
     };
   const theme = new Theme(defaultTheme).extend(config.theme);
-  for (const name of BASE_THEME) theme.markUsed(name);
 
   const entries: Entry[] = [];
   const warnings = [...config.warnings];
@@ -54,7 +51,6 @@ export function compile(css: string, options: CompileOptions = {}): CompileResul
   for (const raw of new Set(options.candidates ?? [])) {
     if (!raw) continue;
     const c = parseClass(raw, isRoot);
-    // Variants first, with no declarations yet: a class they reject must not mark theme variables used.
     let rule: Rule | null = c && {
       selector: `.${escapeClass(raw)}`,
       atRules: [],
@@ -99,6 +95,8 @@ export function compile(css: string, options: CompileOptions = {}): CompileResul
     lastInner = [style];
     utilities.push(...rule.atRules.reduceRight((children, head) => [{ head, children }], lastInner));
   }
+  // The theme variables the output reads: through the preflight, the accepted rules, and the theme values themselves.
+  const reads = [...PREFLIGHT, ...sorted.map((e) => e.rule)].flatMap((b) => (b.declarations ?? []).map(([, v]) => v));
   const layers: Block[] = [
     {
       head: '@layer bs.base',
@@ -108,7 +106,7 @@ export function compile(css: string, options: CompileOptions = {}): CompileResul
         { head: NO_PROPERTY, children: [{ head: '*, ::before, ::after, ::backdrop', declarations: fallback }] },
       ],
     },
-    { head: '@layer bs.theme', children: [{ head: ':root, :host', declarations: theme.used() }] },
+    { head: '@layer bs.theme', children: [{ head: ':root, :host', declarations: theme.used(reads.join('\n')) }] },
     { head: '@layer bs.components' },
     { head: '@layer bs.utilities', children: utilities },
   ];

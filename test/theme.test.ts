@@ -55,34 +55,41 @@ describe('defaultTheme', () => {
 });
 
 describe('Theme', () => {
-  it('resolves to var() and records use', () => {
+  it('resolves to var() without marking use', () => {
     const t = new Theme(defaultTheme);
-    expect(t.used()).toEqual([]);
     expect(t.resolve(['--radius'], 'lg')).toBe('var(--radius-lg)');
-    expect(t.used()).toEqual([['--radius-lg', '0.5rem']]);
     expect(t.resolve(['--radius'], 'nope')).toBeUndefined();
   });
 
-  it('resolveValue returns the raw value without marking use', () => {
+  it('resolveValue returns the raw value', () => {
     const t = new Theme(defaultTheme);
     expect(t.resolveValue(['--missing', '--radius'], 'lg')).toBe('0.5rem');
-    expect(t.used()).toEqual([]);
   });
 
-  it('markUsed and used keep insertion order, then overrides', () => {
+  it('used reads var() names, follows them through values, and keeps theme order', () => {
     const t = new Theme(defaultTheme).extend([
-      ['--color-brand', '#f00'],
+      ['--color-brand', 'var(--color-white)'],
       ['--spacing', '0.5rem'],
     ]);
-    t.markUsed('--color-brand');
-    t.markUsed('--spacing');
-    t.markUsed('--color-white');
-    expect(t.used()).toEqual([
+    expect(t.used('a: var(--color-brand); b: calc(var( --spacing) * 2); c: var(--missing, var(--radius-lg))')).toEqual([
       ['--color-white', '#fff'],
       ['--spacing', '0.5rem'],
-      ['--color-brand', '#f00'],
+      ['--radius-lg', '0.5rem'],
+      ['--color-brand', 'var(--color-white)'],
     ]);
     expect(t.get('--spacing')).toBe('0.5rem');
+  });
+
+  it('used stops on a cycle', () => {
+    const t = new Theme([
+      ['--a', 'var(--b)'],
+      ['--b', 'var(--a)'],
+      ['--c', '1px'],
+    ]);
+    expect(t.used('var(--a)')).toEqual([
+      ['--a', 'var(--b)'],
+      ['--b', 'var(--a)'],
+    ]);
   });
 
   it('extend leaves the original untouched', () => {
@@ -94,15 +101,13 @@ describe('Theme', () => {
 
 describe('Theme lookups that miss', () => {
   const theme = new Theme([['--color-red', '#f00']]);
-  it('returns undefined and marks nothing used', () => {
+  it('returns undefined, and an unknown name is never used', () => {
     expect(theme.resolve(['--color'], 'blue')).toBeUndefined();
     expect(theme.resolveValue(['--color'], 'blue')).toBeUndefined();
-    theme.markUsed('--color-blue');
-    expect(theme.used()).toEqual([]);
+    expect(theme.used('var(--color-blue)')).toEqual([]);
   });
-  it('marks a known name used, and resolves its value', () => {
+  it('resolves a known value', () => {
     expect(theme.resolveValue(['--color'], 'red')).toBe('#f00');
-    theme.markUsed('--color-red');
-    expect(theme.used()).toEqual([['--color-red', '#f00']]);
+    expect(theme.used('var(--color-red)')).toEqual([['--color-red', '#f00']]);
   });
 });

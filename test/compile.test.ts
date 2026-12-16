@@ -260,3 +260,59 @@ describe('compile with nothing to build', () => {
     expect(r.classes).toEqual(['flex']);
   });
 });
+
+/** The variable names in the theme layer, in order. */
+const themeVars = (css: string) => {
+  const at = css.indexOf('@layer bs.theme {');
+  const body = at < 0 ? '' : css.slice(at, css.indexOf('\n}\n', at));
+  return [...body.matchAll(/(--[\w-]+):/g)].map((m) => m[1]);
+};
+const twThemeVars = async (classes: string[], theme = '') => {
+  const tw = await twCompile(`@import "tailwindcss";${theme}`, { loadStylesheet, base: twRoot });
+  const css = tw.build(classes);
+  const at = css.indexOf('@layer theme {');
+  return [...css.slice(at, css.indexOf('@layer base {')).matchAll(/(--[\w-]+):/g)].map((m) => m[1] as string);
+};
+
+describe('used theme variables', () => {
+  const BRAND = '@theme { --color-brand: var(--color-red-500); }';
+
+  it('follows var() inside a used theme value', () => {
+    const vars = themeVars(run(['bg-brand'], `${IMPORT}\n${BRAND}`).css);
+    expect(vars).toContain('--color-brand');
+    expect(vars).toContain('--color-red-500');
+  });
+
+  it.each(['bg-red-500/0.3', 'text-lg/foo'])('a rejected class (%s) emits none of its variables', (raw) => {
+    const r = run([raw]);
+    expect(r.classes).toEqual([]);
+    expect(themeVars(r.css)).toEqual(themeVars(run([]).css));
+  });
+
+  it('inset-0 does not emit --spacing, text-lg/7 not --text-lg--line-height', () => {
+    expect(themeVars(run(['inset-0']).css)).not.toContain('--spacing');
+    expect(themeVars(run(['md:p-4']).css)).not.toContain('--breakpoint-md');
+    const vars = themeVars(run(['text-lg/7']).css);
+    expect(vars).toContain('--text-lg');
+    expect(vars).not.toContain('--text-lg--line-height');
+  });
+
+  it('terminates on a cycle', () => {
+    const vars = themeVars(
+      run(['bg-cyc'], `${IMPORT}\n@theme { --a: var(--b); --b: var(--a); --color-cyc: var(--a); }`).css,
+    );
+    expect(vars).toEqual(expect.arrayContaining(['--a', '--b', '--color-cyc']));
+  });
+
+  it.each([
+    [['bg-brand'], BRAND],
+    [['inset-0'], ''],
+    [['text-lg/7'], ''],
+    [['text-lg/foo'], ''],
+    [['bg-red-500/0.3'], ''],
+    [['p-4', 'bg-red-500/50', 'text-sm', 'font-bold', 'rounded-lg', 'shadow-md'], ''],
+  ])('match Tailwind for %j', async (classes, theme) => {
+    const ours = themeVars(run(classes, `${IMPORT}\n${theme}`).css);
+    expect(new Set(ours)).toEqual(new Set(await twThemeVars(classes, theme)));
+  });
+});

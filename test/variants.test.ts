@@ -54,10 +54,9 @@ describe('variants, as Tailwind 4.3.5 writes them', () => {
     expect(run('max-md')?.atRules).toEqual(['@media (width < 48rem)']);
     expect(run('md')?.selector).toBe('.x');
   });
-  it('a theme override changes the query, and the variable is not marked used', () => {
+  it('a theme override changes the query', () => {
     const t = theme().extend([['--breakpoint-md', '50rem']]);
     expect(run('md', t)?.atRules).toEqual(['@media (width >= 50rem)']);
-    expect(t.used()).toEqual([]);
   });
   it('dark', () => {
     expect(run('dark')?.atRules).toEqual(['@media (prefers-color-scheme: dark)']);

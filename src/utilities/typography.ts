@@ -10,7 +10,7 @@ function leading(v: Value, theme: Theme): string | null {
   if (v.kind === 'arbitrary') return v.value;
   if (v.value === 'none') return '1';
   if (v.value === 'px') return '1px';
-  return theme.resolve(['--leading'], v.value) ?? (isMultiple(v.value) ? multiple(theme, v.value) : null);
+  return theme.resolve(['--leading'], v.value) ?? (isMultiple(v.value) ? multiple(v.value) : null);
 }
 
 export function typography(r: Registry): void {
@@ -108,7 +108,6 @@ export function textSize(c: { value: Value; modifier: Value | null }, theme: The
     if (!size) return null;
     const lhName = `--text-${v.value}--line-height`;
     if (theme.get(lhName) !== undefined) {
-      theme.markUsed(lhName);
       lh = `var(--bs-leading, var(${lhName}))`;
     }
   }

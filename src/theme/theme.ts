@@ -1,6 +1,5 @@
 export class Theme {
   readonly #entries: Map<string, string>;
-  readonly #used = new Set<string>();
 
   constructor(entries: Iterable<[string, string]>) {
     this.#entries = new Map(entries);
@@ -12,9 +11,7 @@ export class Theme {
 
   resolve(namespaces: readonly string[], key: string): string | undefined {
     const name = this.#find(namespaces, key);
-    if (name === undefined) return undefined;
-    this.#used.add(name);
-    return `var(${name})`;
+    return name === undefined ? undefined : `var(${name})`;
   }
 
   resolveValue(namespaces: readonly string[], key: string): string | undefined {
@@ -22,14 +19,18 @@ export class Theme {
     return name === undefined ? undefined : this.#entries.get(name);
   }
 
-  markUsed(name: string): void {
-    if (this.#entries.has(name)) this.#used.add(name);
-  }
-
-  used(): [string, string][] {
-    const out: [string, string][] = [];
-    for (const [name, value] of this.#entries) if (this.#used.has(name)) out.push([name, value]);
-    return out;
+  /** The entries `css` reads through var(), and those their values read in turn, in theme order. */
+  used(css: string): [string, string][] {
+    const used = new Set<string>();
+    const queue = [css];
+    for (let text = queue.pop(); text !== undefined; text = queue.pop())
+      for (const [, name] of text.matchAll(/var\(\s*(--[^\s,)]+)/g)) {
+        const value = this.#entries.get(name as string);
+        if (value === undefined || used.has(name as string)) continue;
+        used.add(name as string);
+        queue.push(value);
+      }
+    return [...this.#entries].filter(([name]) => used.has(name));
   }
 
   extend(entries: Iterable<[string, string]>): Theme {

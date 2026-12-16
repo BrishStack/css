@@ -18,8 +18,7 @@ export const isMultiple = (v: string) => NUMBER.test(v) && Number.isInteger(Numb
 export const isInteger = (v: string) => /^(?:0|[1-9]\d*)$/.test(v);
 
 /** `calc(var(--spacing) * n)`, folded at 0 and 1 as Tailwind does unless `unfolded`. */
-export function multiple(theme: Theme, n: string, negative = false, unfolded = false): string {
-  theme.markUsed('--spacing');
+export function multiple(n: string, negative = false, unfolded = false): string {
   if (!unfolded && Number(n) === 0) return '0px';
   if (!unfolded && !negative && Number(n) === 1) return 'var(--spacing)';
   return `calc(var(--spacing) * ${negative ? '-' : ''}${n})`;
@@ -50,7 +49,7 @@ export function length(c: Candidate, theme: Theme, opts: LengthOptions): string 
     if (!opts.fraction) return null;
     out = `calc(${opts.unfolded ? v.fraction : v.fraction.replace('/', ' / ')} * 100%)`;
   } else if (opts.keywords && Object.hasOwn(opts.keywords, v.value)) out = opts.keywords[v.value];
-  else if (opts.spacing !== false && isMultiple(v.value)) return multiple(theme, v.value, c.negative, opts.unfolded);
+  else if (opts.spacing !== false && isMultiple(v.value)) return multiple(v.value, c.negative, opts.unfolded);
   else if (opts.container) out = theme.resolve(['--container'], v.value);
   if (!out) return null;
   return c.negative ? negate(out) : out;

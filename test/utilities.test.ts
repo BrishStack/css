@@ -152,17 +152,6 @@ describe('Registry', () => {
     expect(c && registry.properties(c)).toEqual(['width', 'height']);
   });
 
-  it('marks the theme variables it uses', () => {
-    const theme = new Theme(defaultTheme);
-    for (const cls of ['p-4', 'text-sm', 'bg-red-500', 'rounded', 'max-w-prose']) ours(cls, theme);
-    expect(theme.used().map(([name]) => name)).toEqual([
-      '--color-red-500',
-      '--spacing',
-      '--text-sm',
-      '--text-sm--line-height',
-    ]);
-  });
-
   it('follows theme overrides', () => {
     const theme = new Theme(defaultTheme).extend([['--color-brand', '#f00']]);
     expect(ours('bg-brand', theme)).toEqual([['background-color', 'var(--color-brand)']]);
