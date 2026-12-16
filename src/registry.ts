@@ -23,6 +23,8 @@ const none = (name: string, syntax = '*', initial?: string) =>
 
 /** Tailwind's @property registrations, renamed, keyed by variable. */
 export const AT_PROPERTIES: Record<string, string> = {
+  '--bs-border-spacing-x': none('--bs-border-spacing-x', '<length>', '0'),
+  '--bs-border-spacing-y': none('--bs-border-spacing-y', '<length>', '0'),
   '--bs-content': none('--bs-content', '*', '""'),
   '--bs-border-line-style': none('--bs-border-line-style', '*', 'solid'),
   '--bs-font-weight': none('--bs-font-weight'),

@@ -3,6 +3,11 @@ import type { Registry } from '../registry.js';
 import type { Theme } from '../theme/theme.js';
 import { isMultiple, keys, multiple } from './values.js';
 
+const STRETCH_WORDS = new Set(
+  'normal ultra-condensed extra-condensed condensed semi-condensed semi-expanded expanded extra-expanded ultra-expanded'.split(
+    ' ',
+  ),
+);
 const SIZE_WORDS = new Set('xx-small x-small small medium large x-large xx-large xxx-large smaller larger'.split(' '));
 
 /** A line height from `--leading-*`, `none`, a spacing multiple or an arbitrary value. */
@@ -59,6 +64,18 @@ export function typography(r: Registry): void {
         .concat(keys('--font-weight')),
       atProperties: ['--bs-font-weight'],
     },
+  );
+
+  r.functionalUtility(
+    'font-stretch',
+    (c) => {
+      const v = c.value;
+      if (!v) return null;
+      if (v.kind === 'arbitrary' || STRETCH_WORDS.has(v.value)) return [['font-stretch', v.value]];
+      const n = /^(\d+)%$/.exec(v.value)?.[1];
+      return n && Number(n) >= 50 && Number(n) <= 200 ? [['font-stretch', v.value]] : null;
+    },
+    { values: ['50%', '100%', '200%', ...STRETCH_WORDS] },
   );
 
   r.functionalUtility(

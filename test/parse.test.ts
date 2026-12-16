@@ -97,6 +97,12 @@ describe('parseClass', () => {
     expect(parse('inset-x-2')).toMatchObject({ root: 'inset-x', value: named('2') });
   });
 
+  it('takes a trailing % in a named value, and only there', () => {
+    expect(parse('p-50%')).toMatchObject({ root: 'p', value: named('50%') });
+    expect(parse('p-5%0')).toBeNull();
+    expect(parse('p-%')).toBeNull();
+  });
+
   it.each([
     '',
     'hover:',

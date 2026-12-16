@@ -1,9 +1,13 @@
 /**
  * Known parity differences, by class, then property: each entry needs a comment with its reason.
  * A class listed here (even with no properties) may also have no effect in either system.
- * An engine fix is preferred to an entry here. Empty in M1.
+ * An engine fix is preferred to an entry here.
  */
-export const known: Record<string, string[]> = {};
+export const known: Record<string, string[]> = {
+  // Tailwind writes justify-content: baseline, which no browser accepts: no effect in either system.
+  'justify-baseline': [],
+  'md:justify-baseline': [],
+};
 
 /**
  * Tailwind classes in an enabled family that we do not compile, each pattern with its reason.
@@ -21,10 +25,6 @@ export const uncompiled: [pattern: RegExp, reason: string][] = [
   [/^-?inset-(?:s|e|bs|be)-/, 'M2 Task 4: logical insets'],
   [/^(?:(?:min|max)-)?(?:block|inline)-(?!(?:table|block|flex|grid)$)/, 'M2 Task 4: logical sizes'],
   [/^(?:inline-table|box-decoration-.+|not-sr-only)$/, 'M2 Task 4: layout extras'],
-  [
-    /^(?:(?:content-(?:baseline|normal|stretch)|justify-(?:baseline|normal))|(?:content|items|self|justify)-(?:center-safe|end-safe|baseline-last)|font-stretch-.+|rounded-(?:ss|se|ee|es)(?:-.+)?|border-(?:collapse|separate|spacing-.+)|shadow-inner)$/,
-    'M2 Task 1: milestone 1 gaps, filled in the next commit',
-  ],
   [/^(?:grid-(?:cols|rows|flow)-|justify-(?:items|self)-)/, 'M2 Task 5: grid'],
   [
     /^(?:text-(?:balance|clip|ellipsis|nowrap|pretty|wrap)|-?underline-offset-.+|normal-nums|content-none)$/,

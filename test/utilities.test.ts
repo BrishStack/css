@@ -97,7 +97,9 @@ const edges =
   border-red-500/25 border-[3px] border-[thin] border-[#f00] border-[length:var(--x)] border-[var(--x)] border-x-[3px]
   border-x-red-500 border-3 border-(--b) shadow-[0_0_2px] shadow-[inset_0_1px_red] shadow-[var(--x)] shadow-[none]
   shadow-[0_1px_rgb(0_0_0/0.5),0_2px_#000] rounded-[3px] rounded-5xl -rounded-lg rounded-t-[4px]
-  rounded-(--r) font-sans/50 -start-1/2 -start-0 start-0.5 -m-1 leading-1 text-sm/1 -z-0 -start-[3px] -z-[2]`.split(
+  rounded-(--r) rounded-ss-[4px] font-stretch-51% font-stretch-50.5% font-stretch-49% font-stretch-201% font-stretch-[66%]
+  font-stretch-(--x) border-spacing-[3px] border-spacing-1/2 -border-spacing-1 border-spacing-x-[2px] border-spacing-(--x)
+  border-spacing-0.5 font-sans/50 -start-1/2 -start-0 start-0.5 -m-1 leading-1 text-sm/1 -z-0 -start-[3px] -z-[2]`.split(
     /\s+/,
   );
 

@@ -145,7 +145,8 @@ function parseValue(s: string): Value | null {
     const inner = s.slice(1, -1);
     return /^--[a-zA-Z0-9_-]+$/.test(inner) ? { kind: 'arbitrary', value: `var(${inner})`, dataType: null } : null;
   }
-  return /^[a-zA-Z0-9._-]+$/.test(s) ? { kind: 'named', value: s, fraction: null } : null;
+  // a trailing % for named percentages, as in font-stretch-50%
+  return /^[a-zA-Z0-9._-]+%?$/.test(s) ? { kind: 'named', value: s, fraction: null } : null;
 }
 
 export function parseClass(raw: string, isRoot: (root: string) => boolean): Candidate | null {

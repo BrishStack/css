@@ -1,5 +1,5 @@
-import type { Registry } from '../registry.js';
-import { color, isColor, isInteger, keys } from './values.js';
+import type { Declaration, Registry } from '../registry.js';
+import { color, isColor, isInteger, keys, length, SAMPLE } from './values.js';
 
 // Bootstrap 5 already defines the bs-prefixed border-style variable, so ours takes another name.
 const STYLE = '--bs-border-line-style';
@@ -29,9 +29,31 @@ const CORNERS: Record<string, string[]> = {
   bl: ['border-bottom-left-radius'],
   s: ['border-start-start-radius', 'border-end-start-radius'],
   e: ['border-start-end-radius', 'border-end-end-radius'],
+  ss: ['border-start-start-radius'],
+  se: ['border-start-end-radius'],
+  ee: ['border-end-end-radius'],
+  es: ['border-end-start-radius'],
 };
+const SPACING = ['--bs-border-spacing-x', '--bs-border-spacing-y'];
 
 export function borders(r: Registry): void {
+  r.staticUtility('border-collapse', [['border-collapse', 'collapse']]);
+  r.staticUtility('border-separate', [['border-collapse', 'separate']]);
+  const spacing = {
+    'border-spacing': SPACING,
+    'border-spacing-x': SPACING.slice(0, 1),
+    'border-spacing-y': SPACING.slice(1),
+  };
+  for (const [root, vars] of Object.entries(spacing))
+    r.functionalUtility(
+      root,
+      (c, theme) => {
+        const v = length(c, theme, { keywords: { px: '1px' } });
+        if (v === null) return null;
+        return [...vars.map((p): Declaration => [p, v]), ['border-spacing', `var(${SPACING[0]}) var(${SPACING[1]})`]];
+      },
+      { values: SAMPLE, atProperties: SPACING },
+    );
   for (const s of ['solid', 'dashed', 'dotted', 'double', 'hidden', 'none'])
     r.staticUtility(`border-${s}`, [
       [STYLE, s],

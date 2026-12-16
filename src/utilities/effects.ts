@@ -71,6 +71,7 @@ export function effects(r: Registry): void {
       if (!v) shadow = theme.get('--shadow');
       else if (v.kind === 'arbitrary') shadow = v.value;
       else if (v.value === 'none') shadow = '0 0 #0000';
+      else if (v.value === 'inner') shadow = 'inset 0 2px 4px 0 rgb(0 0 0 / 0.05)';
       else shadow = theme.resolveValue(['--shadow'], v.value);
       if (!shadow) return null;
       return [
@@ -78,6 +79,6 @@ export function effects(r: Registry): void {
         ['box-shadow', BOX_SHADOW],
       ];
     },
-    { values: ['', 'none', ...keys('--shadow')], atProperties: SHADOW_GROUP },
+    { values: ['', 'none', 'inner', ...keys('--shadow')], atProperties: SHADOW_GROUP },
   );
 }

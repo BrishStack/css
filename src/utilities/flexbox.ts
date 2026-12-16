@@ -12,6 +12,10 @@ const ALIGN: Record<string, string> = {
   stretch: 'stretch',
   baseline: 'baseline',
   auto: 'auto',
+  normal: 'normal',
+  'center-safe': 'safe center',
+  'end-safe': 'safe flex-end',
+  'baseline-last': 'last baseline',
 };
 const align = (r: Registry, prefix: string, prop: string, names: string) => {
   for (const n of names.split(' ')) r.staticUtility(`${prefix}-${n}`, [[prop, ALIGN[n] as string]]);
@@ -53,10 +57,20 @@ export function flexbox(r: Registry): void {
     [...SAMPLE, 'auto', 'full', '1/2', ...keys('--container')],
   );
 
-  align(r, 'justify', 'justify-content', 'start end center between around evenly stretch');
-  align(r, 'items', 'align-items', 'start end center baseline stretch');
-  align(r, 'self', 'align-self', 'auto start end center stretch baseline');
-  align(r, 'content', 'align-content', 'start end center between around evenly');
+  align(
+    r,
+    'justify',
+    'justify-content',
+    'normal start end center between around evenly stretch baseline center-safe end-safe',
+  );
+  align(r, 'items', 'align-items', 'start end center baseline stretch baseline-last center-safe end-safe');
+  align(r, 'self', 'align-self', 'auto start end center stretch baseline baseline-last center-safe end-safe');
+  align(
+    r,
+    'content',
+    'align-content',
+    'normal start end center between around evenly baseline stretch center-safe end-safe',
+  );
 
   lengths(r, { gap: ['gap'], 'gap-x': ['column-gap'], 'gap-y': ['row-gap'] }, { keywords: { px: '1px' } }, SAMPLE);
 }
