@@ -7,19 +7,29 @@ export const TWO_WORD = [
   'inset-ring',
   'text-shadow',
   'line-clamp',
-  'font-variant',
   'bg-linear',
   'bg-radial',
   'bg-conic',
 ];
 
-/** A class's family: its first dash-word after its variants and a leading `-`, or a two-word family. */
+/** Tailwind's numeric font-variant classes (`tabular-nums`, `ordinal`…): one family, `font-variant`. */
+const FONT_VARIANT = /-(?:nums|fractions)$|^(?:ordinal|slashed-zero)$/;
+
+/**
+ * A class's family: its first dash-word after its variants and a leading `-`, a two-word family,
+ * or `font-variant`. Variant stripping handles simple variants only (`md:`, `hover:`): Tailwind's
+ * class list has no variants, so `*:` and `group-hover/name:` need no handling.
+ */
 export function familyOf(cls: string): string {
   const base = cls.replace(/^(?:[\w-]+:)+/, '').replace(/^-/, '');
+  if (FONT_VARIANT.test(base)) return 'font-variant';
   return TWO_WORD.find((f) => base.startsWith(f)) ?? (base.split('-')[0] as string);
 }
 
-/** The families switched on: the parity, order and vocabulary suites cover each. Later tasks only append. */
+/**
+ * The families switched on: the parity, order and vocabulary suites cover each. Later tasks only append.
+ * Entries are `familyOf` names (`place`, not `place-content`), and each must have a Tailwind class.
+ */
 export const ENABLED: readonly string[] = [
   // Milestone 1: the families of every class createRegistry().list() gave.
   'absolute',

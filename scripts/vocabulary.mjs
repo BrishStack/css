@@ -1,3 +1,4 @@
+// A dev script: importing the .ts files needs Node 22.18+ (type stripping).
 // Our vocabulary against Tailwind 4.3.5's own class list, per family and in total. Run `npm run build` first.
 import { compile } from '../dist/index.js';
 import { familyOf } from '../test/parity/families.ts';

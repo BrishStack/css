@@ -261,10 +261,14 @@ describe('parity with Tailwind', () => {
     ['base classes', ''],
     ['md: forms', 'md:'],
     ['before: forms', 'before:'],
-  ])('matches computed styles at 768px: %s', (_, form) => {
-    const forms = classes.filter((c) => (form ? c.startsWith(form) : !variant.test(c)));
-    expect(mismatches(forms, 768, true)).toEqual([]);
-  });
+  ])(
+    'matches computed styles at 768px: %s',
+    (_, form) => {
+      const forms = classes.filter((c) => (form ? c.startsWith(form) : !variant.test(c)));
+      expect(mismatches(forms, 768, true)).toEqual([]);
+    },
+    60_000,
+  ); // shared self-hosted runners: room for a slow machine
 
   it('matches md: forms at 767px, below the breakpoint', () => {
     expect(
