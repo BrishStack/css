@@ -10,6 +10,9 @@ export default defineConfig({
       include: ['src/**'],
       reporter: ['text', 'html', 'lcov'],
       reportsDirectory: 'coverage',
+      // Just below the measured values (98.65 / 96.31 / 100 / 99.84): a change that drops
+      // coverage fails `npm run coverage`.
+      thresholds: { statements: 98, branches: 95, functions: 99, lines: 98.5 },
     },
     projects: [
       {

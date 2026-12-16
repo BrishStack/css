@@ -33,7 +33,7 @@ const { css, classes, warnings } = compile('@import "@brishstack/css";\n@theme {
     --spacing: 0.25rem;
     --text-lg: 1.125rem;
     --color-brand: #0a6;
-    /* only the variables the classes use */
+    /* the variables the classes use, plus the default font variables */
   }
 }
 @layer bs.utilities {
@@ -76,7 +76,7 @@ Where the difference comes from, on large (gzip, per layer):
 
 ### Build time
 
-One cold full build of a fixed list of classes, on one machine (Apple M1, Node 26). Ours divided by Tailwind's, median (min-max across 5 passes). Below 1 means we are faster.
+One cold full build of a fixed list of classes, on one machine (Apple M1, Node 26). Ours divided by Tailwind's, median (min-max across 5 passes). Below 1 means we are faster. "Setup included" is our `compile()` against Tailwind's `compile()` plus `build()`; "cold build only" is our `compile()` against Tailwind's `build()` alone, on a fresh compiler.
 
 | input | classes | setup included | cold build only |
 |---|---|---|---|
