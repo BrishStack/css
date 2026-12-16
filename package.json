@@ -20,9 +20,9 @@
     "src/base.css"
   ],
   "scripts": {
-    "test": "vitest run --project node --project dom",
+    "test": "vitest run --project node",
     "test:browser": "vitest run --project browser",
-    "coverage": "vitest run --coverage --project node --project dom",
+    "coverage": "vitest run --coverage --project node",
     "typecheck": "\"${TSC:-tsc}\" --noEmit",
     "build": "\"${TSC:-tsc}\" -b tsconfig.build.json",
     "bench": "node bench/build.mjs",
@@ -41,7 +41,6 @@
     "@vitest/coverage-v8": "5.1.2",
     "bootstrap": "5.3.9",
     "esbuild": "^0.28.2",
-    "happy-dom": "21.0.4",
     "playwright": "1.66.0",
     "tailwindcss": "4.3.5",
     "typescript": "^7.0.2",

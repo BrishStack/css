@@ -1,7 +1,7 @@
 import { playwright } from '@vitest/browser-playwright';
 import { defineConfig } from 'vitest/config';
 
-// Three projects: node and dom run under `npm test`; browser runs real Chromium, Firefox and
+// Two projects: node runs under `npm test`; browser runs real Chromium, Firefox and
 // WebKit under `npm run test:browser` (once: `npx playwright install chromium firefox webkit`).
 export default defineConfig({
   test: {
@@ -17,13 +17,9 @@ export default defineConfig({
         test: {
           name: 'node',
           include: ['test/**/*.test.ts'],
-          exclude: ['test/browser/**', 'test/dom/**'],
+          exclude: ['test/browser/**'],
           environment: 'node',
         },
-      },
-      {
-        extends: true,
-        test: { name: 'dom', include: ['test/dom/**/*.test.ts'], environment: 'happy-dom' },
       },
       {
         extends: true,

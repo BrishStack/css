@@ -29,9 +29,9 @@ Both outputs are minified with esbuild (our `compile` gets `minify: false`), the
 
 What the numbers on large show:
 
-- `properties`: parity. Both emit the same 18 `@property` rules (251 B ours, 249 B Tailwind). Ours were previously counted inside our base layer.
+- `properties`: parity. Both emit the same 18 `@property` rules (251 B ours, 249 B Tailwind).
 - `utilities`: parity, ours about 61 B bigger.
-- `theme`: ours is 1,950 B against 3,558 B. Both emit the same 244 colour variables. Their gzip as a block of their own is 4.77 B per variable for ours against 11.34 B for Tailwind's, and the rest of the theme layer is the same size (755 B against 753 B). So the theme difference is the colour values, measured; the likely reason is our palette's shorter notation, which this benchmark does not isolate further.
+- `theme`: ours is 1,950 B against 3,558 B. 244 colour variables each. Their gzip as a block of their own is 4.77 B per variable for ours against 11.34 B for Tailwind's, and the rest of the theme layer is the same size (755 B against 753 B). So the theme difference is the colour values, measured; the likely reason is our palette's shorter notation, which this benchmark does not isolate further.
 - `base`: ours is 784 B against 1,289 B. Our preflight is smaller, partly because it is incomplete. Preflight rules Tailwind has that ours lacks today: `hr`, `abbr[title]`, `small`, `sub`/`sup`, `progress`, `summary`, the WebKit date/time and search fixes, the button appearance reset, the placeholder `color-mix` fallback, `:-moz-focusring`, `:-moz-ui-invalid`, and the spin buttons. They are planned for milestone 2, and the base layer will grow when they land.
 - `propertiesFallback`: Tailwind only, 288 B that ours does not have.
 
