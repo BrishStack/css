@@ -12,6 +12,10 @@ export const keys = (ns: string): string[] =>
 /** Spacing samples for list(). */
 export const SAMPLE = ['0', '0.5', '1', '2', '4', '8', 'px'];
 
+/** `map[key]` for the map's own keys only: a class like `text-constructor` must not reach Object.prototype. */
+export const own = <T>(map: Record<string, T>, key: string): T | undefined =>
+  Object.hasOwn(map, key) ? map[key] : undefined;
+
 const NUMBER = /^(?:0|[1-9]\d*)(?:\.\d+)?$/;
 /** A named number Tailwind accepts as a multiplier: a multiple of 0.25. */
 export const isMultiple = (v: string) => NUMBER.test(v) && Number.isInteger(Number(v) * 4);
@@ -86,7 +90,7 @@ const SPECIAL: Record<string, string> = { inherit: 'inherit', current: 'currentc
 export function color(c: Candidate, theme: Theme): string | null {
   const v = c.value;
   if (!v) return null;
-  const base = v.kind === 'arbitrary' ? v.value : (SPECIAL[v.value] ?? theme.resolve(['--color'], v.value));
+  const base = v.kind === 'arbitrary' ? v.value : (own(SPECIAL, v.value) ?? theme.resolve(['--color'], v.value));
   if (!base || !c.modifier) return base ?? null;
   const m = c.modifier;
   let alpha: string | null = null;

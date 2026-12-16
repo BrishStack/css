@@ -75,6 +75,13 @@ describe('compile', () => {
     },
   );
 
+  // a lookup by name must not reach Object.prototype, whose members would print as `function Object() { … }`
+  it.each(['text-constructor', 'bg-linear-constructor', 'bg-toString', 'from-__proto__'])('rejects %s', (raw) => {
+    const r = run([raw]);
+    expect(r.warnings).toEqual([`Unknown class "${raw}"`]);
+    expect(r.css).not.toContain('native code');
+  });
+
   it('emits only the theme variables used', () => {
     const { css } = run(['p-4']);
     expect(css).toMatch(/@layer bs\.theme \{\n {2}:root, :host \{\n[^}]* {4}--spacing: 0\.25rem;\n/);

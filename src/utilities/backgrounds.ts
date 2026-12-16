@@ -1,7 +1,7 @@
 import type { Candidate, Value } from '../parse.js';
 import { type Declaration, type Registry, SORT } from '../registry.js';
 import { SPECIAL } from './color.js';
-import { color, isColor, isInteger, keys, split } from './values.js';
+import { color, isColor, isInteger, keys, own, split } from './values.js';
 
 const GRADIENT = [
   '--bs-gradient-position',
@@ -159,7 +159,7 @@ export function backgrounds(r: Registry): void {
           ['background-image', `linear-gradient(var(--bs-gradient-stops,${pos}))`],
         ];
       }
-      const dir = c.negative ? undefined : DIRECTIONS[v.value];
+      const dir = c.negative ? undefined : own(DIRECTIONS, v.value);
       const pos = dir ?? (isInteger(v.value) ? degrees(v.value, c.negative) : null);
       if (!pos) return null;
       return [
