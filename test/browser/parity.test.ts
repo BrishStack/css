@@ -42,6 +42,7 @@
  */
 import { describe, expect, inject, it } from 'vitest';
 import { server } from 'vitest/browser';
+import { CHILD_FAMILIES, familyOf } from '../parity/families.js';
 import { known, noBefore } from '../parity/known.js';
 
 const { ours, tailwind, classes } = inject('parity');
@@ -104,7 +105,8 @@ const ALT = [
   'accent-color:rgb(7, 8, 9)',
   'caret-color:rgb(7, 8, 9)',
   'text-decoration-color:rgb(7, 8, 9)',
-  'outline-color:rgb(7, 8, 9)',
+  'outline:3px dotted rgb(7, 8, 9)',
+  'outline-offset:3px',
   'fill:rgb(7, 8, 9)',
   'stroke:rgb(7, 8, 9)',
   'stroke-width:3',
@@ -121,16 +123,39 @@ const ALT = [
   '--P-shadow-color:rgb(7, 8, 9)',
   '--P-ring-color:rgb(7, 8, 9)',
   '--P-ring-offset-color:rgb(7, 8, 9)',
-  'box-shadow:3px 3px 3px 3px var(--P-shadow-color, rgb(4, 5, 6)), 0 0 0 1px var(--P-ring-color, rgb(4, 5, 6)), 0 0 0 2px var(--P-ring-offset-color, rgb(4, 5, 6))',
+  '--P-inset-ring-color:rgb(7, 8, 9)',
+  // Tailwind's ring composition, so ring-inset and a ring-offset width alone have an effect too.
+  '--P-ring-offset-width:3px',
+  '--P-ring-shadow:var(--P-ring-inset, ) 0 0 0 1px var(--P-ring-color, rgb(4, 5, 6))',
+  '--P-inset-ring-shadow:inset 0 0 0 1px var(--P-inset-ring-color, rgb(4, 5, 6))',
+  '--P-ring-offset-shadow:var(--P-ring-inset, ) 0 0 0 var(--P-ring-offset-width) var(--P-ring-offset-color, rgb(4, 5, 6))',
+  'box-shadow:3px 3px 3px 3px var(--P-shadow-color, rgb(4, 5, 6)), var(--P-inset-ring-shadow), var(--P-ring-offset-shadow), var(--P-ring-shadow)',
+].join(';');
+// The ALT probe's children: margins and borders that read the reverse variables, so `space-x-reverse` and a zero
+// space or divide width alone have an effect.
+const ALT_CHILD = [
+  // neither the parent's border colour nor its text colour, so divide-inherit and divide-current have an effect
+  'border:3px dashed rgb(10, 11, 12)',
+  ...['x', 'y'].flatMap((axis) => {
+    const flip = (v: string) => `calc(3px * var(${v}, 0)) calc(5px * calc(1 - var(${v}, 0)))`;
+    const side = axis === 'x' ? 'inline' : 'block';
+    return [
+      `margin-${side}:${flip(`--P-space-${axis}-reverse`)}`,
+      `border-${side}-width:${flip(`--P-divide-${axis}-reverse`)}`,
+    ];
+  }),
 ].join(';');
 const prefix: Record<System, string> = { ours: '--bs-', tailwind: '--tw-' };
 const altSheet = (layer: string, system: System) =>
-  `@layer ${layer} { .alt, .alt::before { ${ALT.replaceAll('--P-', prefix[system])} } .alt.stops, .alt.stops::before { background-image: linear-gradient(var(${prefix[system]}gradient-stops)) } }`;
+  `@layer ${layer} { .alt, .alt::before { ${ALT.replaceAll('--P-', prefix[system])} } .alt.stops, .alt.stops::before { background-image: linear-gradient(var(${prefix[system]}gradient-stops)) } .alt-child { ${ALT_CHILD.replaceAll('--P-', prefix[system])} } }`;
 // Only gradient-stop (and bg-none) probes get a gradient: a gradient on every ALT probe makes Chromium's computed style very slow.
 const stops = /(?:^|:)(?:(?:from|via|to)-|bg-none$)/;
 const layers: Record<System, string> = { ours: 'bs.components', tailwind: 'components' };
 
 const placeholder = /(?:^|:)placeholder-/;
+// Classes that style the children: their probes get three, each compared on its own.
+const CHILDREN = ['first', 'middle', 'last'];
+const hasChildren = (c: string) => CHILD_FAMILIES.includes(familyOf(c));
 /** Whether getComputedStyle reads an input's ::placeholder here. */
 const readsPlaceholder = (() => {
   const style = document.createElement('style');
@@ -187,20 +212,36 @@ function effects(list: string[], width: number): Record<System, Effect[]> {
       const registrations = new win.CSSStyleSheet();
       registrations.replaceSync(atProperties(sheet.cssRules).join('\n'));
       doc.adoptedStyleSheets = [...doc.adoptedStyleSheets, registrations];
-      const probe = (cls: string, tag = 'div') => {
+      const probe = (cls: string, tag = 'div', kids?: string) => {
         const parent = doc.createElement('div');
         // contain: a containing block for fixed probes too, so no probe depends on where it sits
         parent.style.cssText = 'position:relative;contain:layout;width:200px;height:100px';
         const el = doc.createElement(tag);
         el.className = cls;
+        for (const _ of kids === undefined ? [] : CHILDREN)
+          el.append(Object.assign(doc.createElement('div'), { className: kids }));
         parent.append(el);
         root.append(parent);
         return el;
       };
       const tag = (c: string) => (readsPlaceholder && placeholder.test(c) ? 'input' : 'div');
       roots[system] = {
-        plain: [probe(''), probe('alt'), probe('', 'input'), probe('alt', 'input'), probe('alt stops')],
-        probes: list.map((c) => [probe(c, tag(c)), probe(`alt ${stops.test(c) ? 'stops ' : ''}${c}`, tag(c))]),
+        plain: [
+          probe(''),
+          probe('alt'),
+          probe('', 'input'),
+          probe('alt', 'input'),
+          probe('alt stops'),
+          probe('', 'div', ''),
+          probe('alt', 'div', 'alt-child'),
+        ],
+        probes: list.map((c) => {
+          const kids = (k: string) => (hasChildren(c) ? k : undefined);
+          return [
+            probe(c, tag(c), kids('')),
+            probe(`alt ${stops.test(c) ? 'stops ' : ''}${c}`, tag(c), kids('alt-child')),
+          ];
+        }),
       };
     }
     // Render everything first, then read: one layout for all probes.
@@ -214,6 +255,7 @@ function effects(list: string[], width: number): Record<System, Effect[]> {
       };
       const bases = plain.map((el) => [read(el), read(el, '::before'), read(el, '::placeholder')]);
       const [, , input, altInput, altStops] = bases;
+      const childBases = plain.slice(5).map((el) => [...el.children].map((kid) => read(kid)));
       out[system] = probes.map((els, i) => {
         const effect: Effect = {};
         const diff = (now: string[], was: string[], prefix: string) => {
@@ -230,6 +272,10 @@ function effects(list: string[], width: number): Record<System, Effect[]> {
             return;
           }
           diff(read(el), base as string[], prefix);
+          if (hasChildren(cls))
+            [...el.children].forEach((kid, j) => {
+              diff(read(kid), childBases[k]?.[j] as string[], `${prefix}${CHILDREN[j]} child `);
+            });
           if (cls.startsWith('before:')) diff(read(el, '::before'), baseBefore as string[], `${prefix}::before `);
         });
         return effect;
@@ -247,7 +293,7 @@ function compare(cls: string, o: Effect, t: Effect): string[] {
   const lines: string[] = [];
   for (const p of new Set([...Object.keys(o), ...Object.keys(t)])) {
     if (skip.has(p)) continue;
-    const prop = p.replace(/^(?:alt )?(?:::(?:before|placeholder) )?/, '');
+    const prop = p.replace(/^(?:alt )?(?:::(?:before|placeholder) |(?:first|middle|last) child )?/, '');
     if (!(p in o) || !(p in t))
       lines.push(`${cls} ${p}: ours ${o[p] ?? '(unchanged)'}, tailwind ${t[p] ?? '(unchanged)'}`);
     else if (isColour(prop) && !plainColour.test(cls)) continue;
@@ -293,7 +339,8 @@ function rulesByClass(sheet: CSSStyleSheet, fallbacks: boolean): Map<string, Rul
     for (const r of rules) {
       if (r instanceof CSSStyleRule) {
         for (const s of r.selectorText.split(',')) {
-          const esc = /^\s*(\.(?:\\[\da-f]{1,6} ?|\\.|[\w-])+)/.exec(s)?.[1];
+          // a class, or the children's `:where(.class > :not(:last-child))`
+          const esc = /^\s*(?::where\()?(\.(?:\\[\da-f]{1,6} ?|\\.|[\w-])+)/.exec(s)?.[1];
           if (!esc) continue;
           const rule = {
             conditions,
@@ -306,6 +353,16 @@ function rulesByClass(sheet: CSSStyleSheet, fallbacks: boolean): Map<string, Rul
             out.get(esc)?.find((o) => o.selector === rule.selector && `${o.conditions}` === `${conditions}`);
           if (same) same.styles.push(...rule.styles);
           else out.set(esc, [...(out.get(esc) ?? []), rule]);
+          // Tailwind nests an at-rule in a rule (outline-hidden's forced-colors fallback); we write it after the
+          // rule, so it reads as a rule of its own under one more condition
+          if (fallbacks)
+            for (const n of r.cssRules)
+              if (n instanceof CSSConditionRule && !MODERN.test(n.conditionText))
+                out.get(esc)?.push({
+                  conditions: [...conditions, n.conditionText.replace(/\s+/g, ' ')],
+                  selector: rule.selector,
+                  styles: styles(n),
+                });
         }
       } else if (fallbacks && r instanceof CSSConditionRule && MODERN.test(r.conditionText))
         walk(r.cssRules, conditions);

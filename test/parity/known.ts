@@ -10,10 +10,11 @@ export const known: Record<string, string[]> = {
 };
 
 /**
- * Classes whose rule already targets a pseudo-element (`::placeholder`). Tailwind nests that inside its
- * `::before` rule, where it matches nothing, and we do not compile the pair: their `before:` forms leave the corpus.
+ * Classes whose rule already targets a pseudo-element (`::placeholder`) or the element's children (`space-*`,
+ * `divide-*`). Tailwind nests that inside its `::before` rule, where it matches nothing, and we do not compile
+ * the pair: their `before:` forms leave the corpus.
  */
-export const noBefore = /^placeholder-/;
+export const noBefore = /^-?(?:placeholder|space|divide)-/;
 
 /**
  * Tailwind classes in an enabled family that we do not compile, each pattern with its reason.

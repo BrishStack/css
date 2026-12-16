@@ -12,6 +12,9 @@ export const TWO_WORD = [
   'bg-conic',
 ];
 
+/** Families whose rules style the element's children (`:where(.x > :not(:last-child))`): their probes get three. */
+export const CHILD_FAMILIES: readonly string[] = ['space', 'divide'];
+
 /** Tailwind's numeric font-variant classes (`tabular-nums`, `ordinal`…): one family, `font-variant`. */
 const FONT_VARIANT = /-(?:nums|fractions)$|^(?:ordinal|slashed-zero)$/;
 
