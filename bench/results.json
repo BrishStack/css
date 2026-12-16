@@ -1,10 +1,16 @@
 {
   "machine": {
     "cpu": "Apple M1",
+    "cpus": 8,
+    "memoryBytes": 8589934592,
+    "os": "Darwin 27.2.0",
     "node": "v26.14.0",
-    "platform": "darwin arm64"
+    "platform": "darwin arm64",
+    "gitSha": "27ed84bf1178a8768de7792d43209b9de7ac7d41",
+    "tailwindcss": "4.3.5",
+    "esbuild": "0.28.2"
   },
-  "date": "2026-12-16T02:24:21.355Z",
+  "date": "2026-12-16T02:30:58.633Z",
   "runs": {
     "warmup": 3,
     "measured": 15
@@ -14,23 +20,37 @@
       "candidates": 877,
       "timeMs": {
         "ours": {
-          "median": 2.117291999999992,
-          "min": 1.782749999999993,
-          "max": 2.851458000000001
+          "median": 1.9831250000000011,
+          "min": 1.8412080000000088,
+          "max": 2.9082089999999994
         },
         "tailwindCompilePlusBuild": {
-          "median": 7.575917000000004,
-          "min": 5.518167000000005,
-          "max": 11.780916999999988
+          "median": 8.373374999999982,
+          "min": 5.803333000000038,
+          "max": 12.20833300000001
         },
-        "tailwindBuildOnly": {
-          "median": 0.02820800000000645,
-          "min": 0.027791999999976724,
-          "max": 0.02933300000000827
+        "tailwindColdBuildOnly": {
+          "median": 4.344957999999963,
+          "min": 3.821749999999952,
+          "max": 8.922582999999975
         },
-        "buildRatioMedian": 0.27947666269310906,
-        "oursPerCandidateMedian": 0.002414244013683001,
-        "tailwindPerCandidateMedian": 0.008638445838084383
+        "buildRatioSetupIncluded": 0.23683699822353657,
+        "buildRatioColdBuildOnly": 0.4564198319063195,
+        "incremental": {
+          "ours": {
+            "median": 2.046916999999951,
+            "min": 1.7131669999999986,
+            "max": 2.60612500000002
+          },
+          "tailwindWarm": {
+            "median": 1.3135420000000408,
+            "min": 1.281583000000012,
+            "max": 2.774000000000001
+          },
+          "ratio": 1.5583186529246016
+        },
+        "oursPerCandidateMedian": 0.002261259977194984,
+        "tailwindPerCandidateMedian": 0.009547748004560982
       },
       "size": {
         "oursEsbuildMin": {
@@ -50,29 +70,57 @@
           "gzip": 12014
         }
       },
+      "layerGzip": {
+        "ours": {
+          "base": 947,
+          "theme": 1950,
+          "utilities": 6375
+        },
+        "tailwind": {
+          "theme": 3558,
+          "base": 1289,
+          "utilities": 6359,
+          "other": 249,
+          "properties": 288
+        }
+      },
       "sizeGate": "pass"
     },
     "large": {
       "candidates": 4385,
       "timeMs": {
         "ours": {
-          "median": 12.366667000000007,
-          "min": 11.636209000000008,
-          "max": 15.536749999999984
+          "median": 11.799209000000019,
+          "min": 10.788125000000036,
+          "max": 12.853374999999915
         },
         "tailwindCompilePlusBuild": {
-          "median": 31.11741600000005,
-          "min": 29.06429100000014,
-          "max": 41.683874999999944
+          "median": 31.416500000000042,
+          "min": 28.367124999999987,
+          "max": 41.71970800000008
         },
-        "tailwindBuildOnly": {
-          "median": 0.08762499999988904,
-          "min": 0.08720799999991868,
-          "max": 0.09058299999992414
+        "tailwindColdBuildOnly": {
+          "median": 30.070999999999913,
+          "min": 27.562165999999934,
+          "max": 39.19462500000009
         },
-        "buildRatioMedian": 0.39741947081981316,
-        "oursPerCandidateMedian": 0.002820220524515395,
-        "tailwindPerCandidateMedian": 0.007096332041049042
+        "buildRatioSetupIncluded": 0.3755736316903539,
+        "buildRatioColdBuildOnly": 0.39237833793355903,
+        "incremental": {
+          "ours": {
+            "median": 11.70425000000023,
+            "min": 10.841999999999643,
+            "max": 12.933082999999897
+          },
+          "tailwindWarm": {
+            "median": 10.611791999999696,
+            "min": 8.685583999999835,
+            "max": 16.36783299999979
+          },
+          "ratio": 1.1029475511770834
+        },
+        "oursPerCandidateMedian": 0.002690811630558727,
+        "tailwindPerCandidateMedian": 0.007164538198403659
       },
       "size": {
         "oursEsbuildMin": {
@@ -92,29 +140,57 @@
           "gzip": 39068
         }
       },
+      "layerGzip": {
+        "ours": {
+          "base": 947,
+          "theme": 1950,
+          "utilities": 32205
+        },
+        "tailwind": {
+          "theme": 3558,
+          "base": 1289,
+          "utilities": 32144,
+          "other": 249,
+          "properties": 288
+        }
+      },
       "sizeGate": "pass"
     },
     "unknown-heavy": {
       "candidates": 9385,
       "timeMs": {
         "ours": {
-          "median": 14.259417000000212,
-          "min": 12.735375000000204,
-          "max": 16.354749999999967
+          "median": 13.977792000000136,
+          "min": 11.86020899999994,
+          "max": 15.919416999999612
         },
         "tailwindCompilePlusBuild": {
-          "median": 34.9773339999997,
-          "min": 32.73462500000005,
-          "max": 49.24066600000015
+          "median": 33.90504099999998,
+          "min": 32.415042000000085,
+          "max": 47.41820899999993
         },
-        "tailwindBuildOnly": {
-          "median": 0.21620800000027884,
-          "min": 0.21550000000024738,
-          "max": 0.22550000000001091
+        "tailwindColdBuildOnly": {
+          "median": 32.25183300000026,
+          "min": 30.98029200000019,
+          "max": 45.819332999999915
         },
-        "buildRatioMedian": 0.407675925214893,
-        "oursPerCandidateMedian": 0.001519383803942484,
-        "tailwindPerCandidateMedian": 0.003726940223761289
+        "buildRatioSetupIncluded": 0.4122629434366454,
+        "buildRatioColdBuildOnly": 0.433395273998846,
+        "incremental": {
+          "ours": {
+            "median": 12.815375000000131,
+            "min": 11.797833999999966,
+            "max": 14.570291999999426
+          },
+          "tailwindWarm": {
+            "median": 11.794749999999112,
+            "min": 9.773958000000675,
+            "max": 12.25
+          },
+          "ratio": 1.0865321435385316
+        },
+        "oursPerCandidateMedian": 0.0014893758124667168,
+        "tailwindPerCandidateMedian": 0.003612684176877995
       },
       "size": {
         "oursEsbuildMin": {
@@ -132,6 +208,20 @@
         "tailwindRaw": {
           "bytes": 355556,
           "gzip": 39068
+        }
+      },
+      "layerGzip": {
+        "ours": {
+          "base": 947,
+          "theme": 1950,
+          "utilities": 32205
+        },
+        "tailwind": {
+          "theme": 3558,
+          "base": 1289,
+          "utilities": 32144,
+          "other": 249,
+          "properties": 288
         }
       },
       "sizeGate": "not gated"
