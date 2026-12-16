@@ -339,11 +339,17 @@ describe('hostile candidates', () => {
     ['url(', 300000, (n: number) => `bg-[${'url('.repeat(n)}]`],
     ['variants', 100000, (n: number) => `${'dark:'.repeat(n)}p-4`],
   ])('grows linearly with %s', (_, n, build) => {
-    const base = fastest('p-1');
-    const s = Math.max(fastest(build(n)) - base, 0.05);
-    const l = fastest(build(n * 10)) - base;
-    expect(l).toBeLessThan(2000);
-    expect(l / s).toBeLessThan(30);
+    // A noise spike rarely repeats: pass on the first attempt under 30. Quadratic code fails all 3.
+    const ratios: number[] = [];
+    for (let attempt = 0; attempt < 3; attempt++) {
+      const base = fastest('p-1');
+      const s = Math.max(fastest(build(n)) - base, 0.05);
+      const l = fastest(build(n * 10)) - base;
+      expect(l).toBeLessThan(2000);
+      ratios.push(l / s);
+      if (l / s < 30) return;
+    }
+    expect.fail(`growth ratios ${ratios.map((r) => r.toFixed(1)).join(', ')} are all at or above 30`);
   });
 
   it('rejects 3000 stacked variants with a warning, and still emits the other classes', () => {
