@@ -1,0 +1,33 @@
+import type { Declaration } from './registry.js';
+
+/** A rule or at-rule with a block: declarations, nested blocks, or both. */
+export interface Block {
+  head: string;
+  declarations?: Declaration[];
+  children?: Block[];
+}
+
+const empty = (b: Block): boolean => !b.declarations?.length && !(b.children ?? []).some((c) => !empty(c));
+
+function print(b: Block, minify: boolean, pad: string): string {
+  if (minify) {
+    const decls = (b.declarations ?? []).map(([p, v]) => `${p}:${v}`).join(';');
+    const kids = (b.children ?? []).filter((c) => !empty(c)).map((c) => print(c, true, ''));
+    return `${b.head.replace(/,\s+/g, ',')}{${decls}${decls && kids.length ? ';' : ''}${kids.join('')}}`;
+  }
+  const inner = `${pad}  `;
+  const lines = [
+    ...(b.declarations ?? []).map(([p, v]) => `${inner}${p}: ${v};`),
+    ...(b.children ?? []).filter((c) => !empty(c)).map((c) => print(c, false, inner)),
+  ];
+  return `${pad}${b.head} {\n${lines.join('\n')}\n${pad}}`;
+}
+
+/** Writes the layer order statement, then each non-empty block; `rest` follows unchanged. */
+export function emit(layers: Block[], rest: string[], minify: boolean): string {
+  const order = layers.map((l) => l.head.replace(/^@layer /, ''));
+  const out = [`@layer ${order.join(minify ? ',' : ', ')};`];
+  for (const l of layers) if (!empty(l)) out.push(print(l, minify, ''));
+  const css = [...out, ...rest].join(minify ? '' : '\n');
+  return minify ? css : `${css}\n`;
+}

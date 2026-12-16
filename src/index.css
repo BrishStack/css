@@ -1,0 +1,2 @@
+@layer bs.base, bs.theme, bs.components, bs.utilities;
+@import "./base.css" layer(bs.base);

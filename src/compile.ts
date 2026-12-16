@@ -1,0 +1,104 @@
+import { BASE } from './base.js';
+import { declarations, readConfig, scan } from './config.js';
+import { type Block, emit } from './emit.js';
+import { escapeClass } from './escape.js';
+import { parseClass } from './parse.js';
+import { AT_PROPERTIES, type Declaration } from './registry.js';
+import { compareRules, type SortKey } from './sort.js';
+import { defaultTheme } from './theme/defaults.js';
+import { Theme } from './theme/theme.js';
+import { createRegistry } from './utilities/index.js';
+import { createVariants, type Rule } from './variants.js';
+
+export interface CompileOptions {
+  candidates?: Iterable<string>;
+  minify?: boolean;
+}
+
+export interface CompileResult {
+  css: string;
+  classes: string[];
+  warnings: string[];
+}
+
+const registry = createRegistry();
+const variants = createVariants();
+const isRoot = (root: string) => registry.isRoot(root);
+const toBlocks = (css: string): Block[] =>
+  scan(css).map((s) => ({ head: s.prelude.replace(/\s+/g, ' '), declarations: declarations(s.block ?? '') }));
+const PREFLIGHT = toBlocks(BASE);
+// The theme variables the preflight reads.
+const BASE_THEME = ['--default-font-family', '--font-sans', '--default-mono-font-family', '--font-mono'];
+// Tailwind's test for engines whose @property is missing or ignores initial-value (older Safari and Firefox).
+const NO_PROPERTY =
+  '@supports ((-webkit-hyphens: none) and (not (margin-trim: block))) or ((-moz-orient: inline) and (not (color:rgb(from red r g b))))';
+
+interface Entry extends SortKey {
+  rule: Rule;
+}
+
+export function compile(css: string, options: CompileOptions = {}): CompileResult {
+  const config = readConfig(css);
+  if (!config.imported) return { css: config.rest.map((s) => `${s}\n`).join(''), classes: [], warnings: [] };
+  const theme = new Theme(defaultTheme).extend(config.theme);
+  for (const name of BASE_THEME) theme.markUsed(name);
+
+  const entries: Entry[] = [];
+  const warnings: string[] = [];
+  const atProperties = new Set<string>();
+  for (const raw of new Set(options.candidates ?? [])) {
+    if (!raw) continue;
+    const c = parseClass(raw, isRoot);
+    // Variants first, with no declarations yet: a class they reject must not mark theme variables used.
+    let rule: Rule | null = c && {
+      selector: `.${escapeClass(raw)}`,
+      atRules: [],
+      declarations: [],
+      layer: 'utilities',
+      order: [],
+    };
+    for (let i = (c?.variants.length ?? 0) - 1; rule && i >= 0; i--)
+      rule = variants.apply(c?.variants[i] as string, rule, theme);
+    const decls = c && rule && registry.compile(c, theme);
+    if (!c || !rule || !decls) {
+      warnings.push(`Unknown class "${raw}"`);
+      continue;
+    }
+    rule.declarations = [...rule.declarations, ...decls];
+    for (const text of registry.atProperties(c, theme)) atProperties.add(text);
+    for (const name of rule.atProperties ?? []) atProperties.add(AT_PROPERTIES[name] as string);
+    entries.push({ raw, variants: c.variants.map((v) => variants.order(v)), properties: decls.map(([p]) => p), rule });
+  }
+  entries.sort(compareRules);
+
+  const used = Object.values(AT_PROPERTIES).filter((t) => atProperties.has(t));
+  const registrations = used.flatMap(toBlocks);
+  const fallback: Declaration[] = registrations.map((b) => [
+    b.head.slice('@property '.length),
+    b.declarations?.find(([p]) => p === 'initial-value')?.[1] ?? 'initial',
+  ]);
+  const utilities = entries.map(({ rule }) =>
+    rule.atRules.reduceRight<Block>((inner, head) => ({ head, children: [inner] }), {
+      head: rule.selector,
+      declarations: rule.declarations,
+    }),
+  );
+  const layers: Block[] = [
+    {
+      head: '@layer bs.base',
+      children: [
+        ...PREFLIGHT,
+        ...registrations,
+        { head: NO_PROPERTY, children: [{ head: '*, ::before, ::after, ::backdrop', declarations: fallback }] },
+      ],
+    },
+    { head: '@layer bs.theme', children: [{ head: ':root, :host', declarations: theme.used() }] },
+    { head: '@layer bs.components' },
+    { head: '@layer bs.utilities', children: utilities },
+  ];
+  return {
+    css: emit(layers, config.rest, options.minify ?? false),
+    classes: entries.map((e) => e.raw),
+    warnings,
+  };
+}

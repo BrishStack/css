@@ -16,7 +16,8 @@
   },
   "files": [
     "dist",
-    "src/index.css"
+    "src/index.css",
+    "src/base.css"
   ],
   "scripts": {
     "test": "vitest run --project node --project dom",
