@@ -1,4 +1,6 @@
 import { readFileSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
+import { compile as twCompile } from 'tailwindcss';
 import { describe, expect, it } from 'vitest';
 import { BASE } from '../src/base.js';
 import { compile, escapeClass } from '../src/index.js';
@@ -131,6 +133,88 @@ describe('compile', () => {
 
   it('keeps src/base.css and the bundled string in step', () => {
     expect(BASE).toBe(readFileSync(new URL('../src/base.css', import.meta.url), 'utf8'));
+  });
+});
+
+const twRoot = resolve('node_modules/tailwindcss');
+const loadStylesheet = async (id: string, base: string) => {
+  const path = id === 'tailwindcss' ? join(twRoot, 'index.css') : resolve(base, id);
+  return { path, base: dirname(path), content: readFileSync(path, 'utf8') };
+};
+
+/** The classes, in the order their first rule appears in the css. */
+function ruleOrder(css: string, classes: string[]): string[] {
+  const at = (raw: string) => {
+    const sel = `.${escapeClass(raw)}`;
+    const hits = [' ', '{', ':', ','].map((end) => css.indexOf(sel + end)).filter((i) => i >= 0);
+    expect(hits.length, raw).toBeGreaterThan(0);
+    return Math.min(...hits);
+  };
+  return [...classes].sort((a, b) => at(a) - at(b));
+}
+
+describe('rule order matches Tailwind 4.3.5', () => {
+  it.each([
+    // Tailwind compares sorted property indexes, and puts more properties first
+    'rounded-t-lg rounded-tl-none',
+    'rounded-lg rounded-tl-sm rounded-t-md',
+    'w-4 size-8',
+    'h-full size-4',
+    'size-4 w-2 h-3',
+    // variants as a bitmask: a superset sorts after its subset
+    'dark:bg-white md:dark:bg-black',
+    'sm:dark:p-1 dark:p-2',
+    'hover:md:p-2 md:p-4',
+    // numbers in the class name compare as numbers
+    'p-10 p-4 p-2.5',
+    'p-4 px-2 pt-1',
+    'm-2 mx-auto',
+    'rounded rounded-t-lg',
+    'border border-2 border-t-4',
+    'text-sm font-bold leading-6',
+    'inset-0 top-2',
+    'w-full max-w-lg',
+    'flex flex-col',
+    'sm:p-1 md:p-2 lg:p-3 max-md:p-4 hover:p-5 dark:p-6',
+    'shadow-md p-1 before:p-1 before:m-1 opacity-50',
+  ])('%s', async (set) => {
+    const classes = set.split(' ');
+    const tw = (await twCompile('@import "tailwindcss";', { loadStylesheet, base: twRoot })).build(classes);
+    const { css, warnings } = run([...classes].reverse());
+    expect(warnings).toEqual([]);
+    expect(ruleOrder(css, classes)).toEqual(ruleOrder(tw, classes));
+  });
+
+  it('lets size-4 w-2 end with width 8px: w-2 comes last', () => {
+    const { css } = run(['w-2', 'size-4']);
+    expect(css.indexOf('.w-2 {')).toBeGreaterThan(css.indexOf('.size-4 {'));
+  });
+});
+
+describe('at-rule blocks', () => {
+  it('merges adjacent rules under the same at-rules', () => {
+    const { css } = run(['md:p-1', 'md:m-2', 'md:hover:p-1', 'md:hover:m-1', 'p-2'], IMPORT, true);
+    expect(css.split('@media (width >= 48rem)').length - 1).toBe(2);
+    expect(css).toContain('@media (width >= 48rem){.md\\:m-2{');
+    expect(css).toContain('@media (width >= 48rem){@media (hover: hover){.md\\:hover\\:m-1:hover{');
+    expect(nestedStyleRule(css)).toBeNull();
+  });
+
+  it('hoists @charset and other @imports above the layers, in their order', () => {
+    const { css } = run(['p-4'], `@charset "utf-8";\n${IMPORT}\n@import url(fonts.css);\n.a { color: red; }`);
+    expect(css.startsWith('@charset "utf-8";\n@import url(fonts.css);\n@layer bs.base, ')).toBe(true);
+    expect(css.endsWith('\n.a { color: red; }\n')).toBe(true);
+  });
+
+  it('warns on a @theme that is not at the top level, and drops it', () => {
+    const { css, warnings } = run(
+      ['p-4'],
+      `${IMPORT}\n@media print { .a { color: red; } @theme { --spacing: 1rem; } }`,
+    );
+    expect(warnings).toEqual(['@theme must be at the top level']);
+    expect(css).not.toContain('@theme');
+    expect(css).not.toContain('--spacing: 1rem');
+    expect(css).toContain('@media print { .a { color: red; }  }');
   });
 });
 

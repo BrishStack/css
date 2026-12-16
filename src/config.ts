@@ -5,13 +5,20 @@ export interface Statement {
   block: string | null;
   /** The statement as written. */
   text: string;
+  start: number;
+  end: number;
+  /** Index of the block's first character, or -1. */
+  open: number;
 }
 
 export interface Config {
   imported: boolean;
   theme: [string, string][];
+  /** `@charset` and other `@import` statements, which browsers only apply before every other rule. */
+  hoisted: string[];
   /** The input's other statements, unchanged. */
   rest: string[];
+  warnings: string[];
 }
 
 /** Index just past the string or comment starting at i, or i if there is none. */
@@ -65,7 +72,14 @@ export function scan(css: string): Statement[] {
     }
     const end = Math.min(i + 1, css.length);
     const prelude = css.slice(start, open < 0 ? i : open).trim();
-    out.push({ prelude, block: open < 0 ? null : css.slice(open + 1, i), text: css.slice(start, end).trim() });
+    out.push({
+      prelude,
+      block: open < 0 ? null : css.slice(open + 1, i),
+      text: css.slice(start, end).trim(),
+      start,
+      end,
+      open: open < 0 ? -1 : open + 1,
+    });
     i = end;
   }
   return out;
@@ -107,9 +121,29 @@ function isEntry(params: string): boolean {
   return p === ENTRY;
 }
 
+/** Removes every `@theme` block nested in `css`, with a warning for each. */
+function dropNestedTheme(css: string, warnings: string[]): string {
+  let out = '';
+  let at = 0;
+  for (const s of scan(css)) {
+    if (s.block === null) continue;
+    if (/^@theme\b/i.test(s.prelude)) {
+      warnings.push('@theme must be at the top level');
+      out += css.slice(at, s.start);
+      at = s.end;
+      continue;
+    }
+    const inner = dropNestedTheme(s.block, warnings);
+    if (inner === s.block) continue;
+    out += css.slice(at, s.open) + inner;
+    at = s.open + s.block.length;
+  }
+  return out + css.slice(at);
+}
+
 /** Reads `@import "@brishstack/css"` and `@theme { … }`; every other statement is kept as written. */
 export function readConfig(css: string): Config {
-  const config: Config = { imported: false, theme: [], rest: [] };
+  const config: Config = { imported: false, theme: [], hoisted: [], rest: [], warnings: [] };
   for (const s of scan(css)) {
     const name = /^@[\w-]+/.exec(s.prelude)?.[0].toLowerCase();
     if (name === '@import' && s.block === null && isEntry(s.prelude.slice(7))) config.imported = true;
@@ -118,7 +152,8 @@ export function readConfig(css: string): Config {
       for (const [k, v] of declarations(s.block)) {
         if (k.startsWith('--') && !v.includes('{')) config.theme.push([k, v]);
       }
-    else config.rest.push(s.text);
+    else if ((name === '@import' || name === '@charset') && s.block === null) config.hoisted.push(s.text);
+    else config.rest.push(s.block === null ? s.text : dropNestedTheme(s.text, config.warnings));
   }
   return config;
 }

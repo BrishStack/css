@@ -4,7 +4,7 @@ import { type Block, emit } from './emit.js';
 import { escapeClass } from './escape.js';
 import { parseClass } from './parse.js';
 import { AT_PROPERTIES, type Declaration } from './registry.js';
-import { compareRules, type SortKey } from './sort.js';
+import { compareRules, type SortKey, sortKey } from './sort.js';
 import { defaultTheme } from './theme/defaults.js';
 import { Theme } from './theme/theme.js';
 import { createRegistry } from './utilities/index.js';
@@ -39,12 +39,13 @@ interface Entry extends SortKey {
 
 export function compile(css: string, options: CompileOptions = {}): CompileResult {
   const config = readConfig(css);
-  if (!config.imported) return { css: config.rest.map((s) => `${s}\n`).join(''), classes: [], warnings: [] };
+  if (!config.imported)
+    return { css: config.rest.map((s) => `${s}\n`).join(''), classes: [], warnings: config.warnings };
   const theme = new Theme(defaultTheme).extend(config.theme);
   for (const name of BASE_THEME) theme.markUsed(name);
 
   const entries: Entry[] = [];
-  const warnings: string[] = [];
+  const warnings = [...config.warnings];
   const atProperties = new Set<string>();
   for (const raw of new Set(options.candidates ?? [])) {
     if (!raw) continue;
@@ -67,9 +68,11 @@ export function compile(css: string, options: CompileOptions = {}): CompileResul
     rule.declarations = [...rule.declarations, ...decls];
     for (const text of registry.atProperties(c, theme)) atProperties.add(text);
     for (const name of rule.atProperties ?? []) atProperties.add(AT_PROPERTIES[name] as string);
-    entries.push({ raw, variants: c.variants.map((v) => variants.order(v)), properties: decls.map(([p]) => p), rule });
+    let mask = 0n;
+    for (const v of c.variants) mask |= 1n << BigInt(variants.order(v));
+    entries.push({ raw, variants: mask, properties: rule.declarations.map(([p]) => p), rule });
   }
-  entries.sort(compareRules);
+  const sorted = entries.map(sortKey).sort(compareRules);
 
   const used = Object.values(AT_PROPERTIES).filter((t) => atProperties.has(t));
   const registrations = used.flatMap(toBlocks);
@@ -77,12 +80,21 @@ export function compile(css: string, options: CompileOptions = {}): CompileResul
     b.head.slice('@property '.length),
     b.declarations?.find(([p]) => p === 'initial-value')?.[1] ?? 'initial',
   ]);
-  const utilities = entries.map(({ rule }) =>
-    rule.atRules.reduceRight<Block>((inner, head) => ({ head, children: [inner] }), {
-      head: rule.selector,
-      declarations: rule.declarations,
-    }),
-  );
+  // Sorted already, so merging only adjacent rules under the same at-rules keeps their order.
+  const utilities: Block[] = [];
+  let lastKey = '';
+  let lastInner: Block[] = [];
+  for (const { rule } of sorted) {
+    const style: Block = { head: rule.selector, declarations: rule.declarations };
+    const key = rule.atRules.join('\0');
+    if (key && key === lastKey) {
+      lastInner.push(style);
+      continue;
+    }
+    lastKey = key;
+    lastInner = [style];
+    utilities.push(...rule.atRules.reduceRight((children, head) => [{ head, children }], lastInner));
+  }
   const layers: Block[] = [
     {
       head: '@layer bs.base',
@@ -97,8 +109,8 @@ export function compile(css: string, options: CompileOptions = {}): CompileResul
     { head: '@layer bs.utilities', children: utilities },
   ];
   return {
-    css: emit(layers, config.rest, options.minify ?? false),
-    classes: entries.map((e) => e.raw),
+    css: emit(config.hoisted, layers, config.rest, options.minify ?? false),
+    classes: sorted.map((e) => e.raw),
     warnings,
   };
 }

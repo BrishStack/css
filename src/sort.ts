@@ -1,6 +1,6 @@
 /**
- * Tailwind v4's property order, cut to the properties milestone 1 writes: shorthands before
- * their longhands, so `p-4 px-2` lets `px-2` win. A property not listed sorts last.
+ * Tailwind v4's property order, cut to the properties milestone 1 writes (its `--tw-*` names
+ * renamed): shorthands before their longhands, so `p-4 px-2` lets `px-2` win.
  */
 const PROPERTY_ORDER = [
   'visibility',
@@ -100,23 +100,66 @@ const PROPERTY_ORDER = [
   'text-decoration-line',
   'opacity',
   'box-shadow',
+  '--bs-shadow',
+  '--bs-shadow-color',
+  '--bs-ring-shadow',
+  '--bs-ring-color',
+  '--bs-inset-shadow',
+  '--bs-inset-shadow-color',
+  '--bs-inset-ring-shadow',
+  '--bs-inset-ring-color',
+  '--bs-ring-offset-width',
+  '--bs-ring-offset-color',
+  'content',
 ];
 const INDEX = new Map(PROPERTY_ORDER.map((p, i) => [p, i]));
 
 export interface SortKey {
   raw: string;
-  /** Variant orders, in the order the class writes them. */
-  variants: number[];
-  /** The utility's declared properties, custom properties included. */
+  /** OR of `1n << order(variant)` over the class's variants. */
+  variants: bigint;
+  /** Every declared property, custom properties and a variant's `content` included. */
   properties: string[];
 }
 
-export function compareRules(a: SortKey, b: SortKey): number {
-  const n = Math.min(a.variants.length, b.variants.length);
-  for (let i = 0; i < n; i++) if (a.variants[i] !== b.variants[i]) return (a.variants[i] ?? 0) - (b.variants[i] ?? 0);
-  if (a.variants.length !== b.variants.length) return a.variants.length - b.variants.length;
-  const pa = a.properties.filter((p) => !p.startsWith('--'));
-  const pb = b.properties.filter((p) => !p.startsWith('--'));
-  const first = (ps: string[]) => INDEX.get(ps[0] as string) ?? PROPERTY_ORDER.length;
-  return first(pa) - first(pb) || pa.length - pb.length || (a.raw < b.raw ? -1 : a.raw > b.raw ? 1 : 0);
+interface Key extends SortKey {
+  order: number[];
+}
+
+/** Tailwind's sort key: the sorted, distinct indexes of the listed properties. */
+export const sortKey = <T extends SortKey>(k: T): T & Key => {
+  const order = new Set<number>();
+  for (const p of k.properties) {
+    const i = INDEX.get(p);
+    if (i !== undefined) order.add(i);
+  }
+  return { ...k, order: [...order].sort((a, b) => a - b) };
+};
+
+/** Tailwind's name order: runs of digits compare as numbers. */
+function natural(a: string, b: string): number {
+  const n = Math.min(a.length, b.length);
+  for (let i = 0; i < n; i++) {
+    const ca = a.charCodeAt(i);
+    const cb = b.charCodeAt(i);
+    if (ca >= 48 && ca <= 57 && cb >= 48 && cb <= 57) {
+      const da = /^\d+/.exec(a.slice(i))?.[0] as string;
+      const db = /^\d+/.exec(b.slice(i))?.[0] as string;
+      const d = Number(da) - Number(db) || (da < db ? -1 : da > db ? 1 : 0);
+      if (d) return d;
+      i += da.length - 1; // equal runs have equal length
+      continue;
+    }
+    if (ca !== cb) return ca - cb;
+  }
+  return a.length - b.length;
+}
+
+/** Tailwind 4.3.5's rule order: variant bitmask, property indexes (missing = last), more properties first, name. */
+export function compareRules(a: Key, b: Key): number {
+  if (a.variants !== b.variants) return a.variants < b.variants ? -1 : 1;
+  let i = 0;
+  while (i < a.order.length && i < b.order.length && a.order[i] === b.order[i]) i++;
+  const d = (a.order[i] ?? Number.POSITIVE_INFINITY) - (b.order[i] ?? Number.POSITIVE_INFINITY);
+  return (Number.isNaN(d) ? 0 : d) || b.properties.length - a.properties.length || natural(a.raw, b.raw);
 }

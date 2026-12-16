@@ -45,6 +45,15 @@ describe('selectors match their element', () => {
     expect(getComputedStyle(el).width).toBe('37px');
     expect(getComputedStyle(el).marginTop).toBe('-8px');
   });
+
+  it('lets w-2 win over size-4, as Tailwind does', () => {
+    load(['w-2', 'size-4']);
+    const el = document.createElement('div');
+    el.className = 'size-4 w-2';
+    document.body.append(el);
+    expect(getComputedStyle(el).width).toBe('8px');
+    expect(getComputedStyle(el).height).toBe('16px');
+  });
 });
 
 describe('escapeClass equals CSS.escape', () => {

@@ -23,10 +23,10 @@ function print(b: Block, minify: boolean, pad: string): string {
   return `${pad}${b.head} {\n${lines.join('\n')}\n${pad}}`;
 }
 
-/** Writes the layer order statement, then each non-empty block; `rest` follows unchanged. */
-export function emit(layers: Block[], rest: string[], minify: boolean): string {
+/** Writes `hoisted`, the layer order statement, then each non-empty block; `rest` follows unchanged. */
+export function emit(hoisted: string[], layers: Block[], rest: string[], minify: boolean): string {
   const order = layers.map((l) => l.head.replace(/^@layer /, ''));
-  const out = [`@layer ${order.join(minify ? ',' : ', ')};`];
+  const out = [...hoisted, `@layer ${order.join(minify ? ',' : ', ')};`];
   for (const l of layers) if (!empty(l)) out.push(print(l, minify, ''));
   const css = [...out, ...rest].join(minify ? '' : '\n');
   return minify ? css : `${css}\n`;
