@@ -10,7 +10,7 @@ Reproduce: `npm ci && npm run build && npm run bench`. `npm run size` prints the
 - large: the registry times the variants `''`, `hover:`, `md:`, `dark:`, `md:hover:` (4,385).
 - unknown-heavy: large plus 5,000 seeded nonsense words. Both engines get the same list.
 
-## Timing (never gated)
+## Timing (reported, not gated)
 
 `performance.now()`. One pass is 3 warm-up runs, then 15 measured runs, and the median of those 15. The whole comparison is repeated in 5 passes. Every ratio is computed per pass, and results.json records, per ratio, the median of the 5 pass values plus the min and max across passes. This README quotes them as "median (min-max across 5 passes)". Every statement is about one cold full build of a fixed list of classes, unless it says otherwise. These are single-machine timings: indicative, not a claim about other machines.
 
@@ -19,7 +19,7 @@ Reproduce: `npm ci && npm run build && npm run bench`. `npm run size` prints the
 - `tailwindColdBuildOnly`: a fresh Tailwind compiler per run, its `compile` not timed, then a timed `.build(candidates)`. `buildRatioColdBuildOnly` is ours divided by this.
 - `incremental`: a warm Tailwind compiler that already built the list, then the list plus one new class (a different one each run), against our `compile` on the list plus that class. We rebuild everything each time and Tailwind reuses its cache, so we are not faster here: about even to slower, depending on the input (see the table). We make no incremental or watch-mode speed claim.
 
-Below 1 means we are faster on that machine. Timings vary by machine and load, so CI never gates on them. (Calling `.build` again on the same compiler with the same classes returns Tailwind's cache, so that is never used as a build time.)
+Below 1 means we are faster on that machine. Timings are reported; a regression gate against our own baseline is planned but not yet enforced, because the shared self-hosted runners make timings noisy. (Calling `.build` again on the same compiler with the same classes returns Tailwind's cache, so that is never used as a build time.)
 
 ## Size (gated on small and large)
 

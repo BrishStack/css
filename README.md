@@ -71,7 +71,7 @@ Where the difference comes from, on large (gzip, per layer):
 | properties fallback | none | 288 B |
 
 - Utilities are at parity.
-- The theme difference is the colour values: both emit the same 244 colour variables, ours at 4.77 B each (gzip, as a block) against 11.34 B.
+- The theme difference is the colour values: 244 colour variables each, ours at 4.77 B each (gzip, as a block) against 11.34 B.
 - The base layer is smaller because our preflight is incomplete. It will grow in milestone 2.
 
 ### Build time

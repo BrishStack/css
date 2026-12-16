@@ -96,7 +96,7 @@ jobs:
       - run: npm run coverage
 
   bench:
-    name: Speed gate (against Tailwind)
+    name: Benchmarks and output-size gate
     # On main: the benchmarks take long, and a pull request runs on one machine at a time.
     if: github.event_name == 'push'
     runs-on: ${{ fromJSON(vars.RUNS_ON || '"ubuntu-latest"') }}
@@ -112,7 +112,7 @@ jobs:
       - run: npm run bench
 
   size:
-    name: Size gate
+    name: Engine size (report)
     runs-on: ${{ fromJSON(vars.RUNS_ON || '"ubuntu-latest"') }}
     timeout-minutes: 15
     steps:
