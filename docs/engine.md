@@ -1,0 +1,47 @@
+# The engine
+
+`compile(css, { candidates })` reads a stylesheet, parses each candidate class, builds its rules and writes layered CSS.
+
+## Pipeline
+
+| Module | Job |
+|---|---|
+| `config.ts` | Reads the input: the entry `@import`, `@theme` blocks, other statements, kept as written |
+| `theme/*` | The default theme and palette, and the `Theme` that tracks which variables are used |
+| `parse.ts` | Splits a candidate into variants, root, value, modifier, `!` and `-` |
+| `registry.ts`, `utilities/*` | Maps a root and value to declarations; one file per utility family |
+| `variants.ts` | Wraps a rule in a selector or at-rule for each variant, and gives each variant an order |
+| `sort.ts` | Orders the rules |
+| `compile.ts` | Drives the steps above for each candidate, and collects `@property` rules and warnings |
+| `emit.ts` | Prints the blocks, minified or not |
+
+## Layers
+
+Output is in four layers, declared first: `bs.base, bs.theme, bs.components, bs.utilities`. Base holds the preflight, theme holds only the variables the classes used, and utilities holds the rules. `bs.components` is declared and empty, so your own CSS can sit there. `@property` rules sit in the base layer.
+
+## Sort order
+
+Tailwind 4.3.5's order, in `compareRules` in `src/sort.ts`:
+
+1. The variant bitmask (each variant has a bit, from its order in `variants.ts`).
+2. The property indexes: each declared property's position in `PROPERTY_ORDER`, compared in sorted order. A property not in the list sorts last.
+3. The number of properties, more first.
+4. The class name, with digit runs compared as numbers.
+
+The order of properties is why `p-4 px-2` lets `px-2` win: `padding` comes before `padding-inline`.
+
+## Add a utility
+
+1. Pick the family file in `src/utilities/` (or add one and list it in `createRegistry` in `utilities/index.ts`).
+2. Register it. A fixed class: `r.staticUtility('flex-wrap', [['flex-wrap', 'wrap']])`. A class with a value: `r.functionalUtility(root, (c, theme) => declarations | null, options)`. Return `null` for a value you do not accept. Read the value from the theme, not a literal. Options: `negative`, `modifier`, `atProperties`.
+3. Give `values` in the options, the example values for `registry.list()`. A static utility lists itself. This is what puts the class in the parity corpus, with no further work.
+4. Add every property it writes to `PROPERTY_ORDER` in `src/sort.ts`, in Tailwind's position: shorthands before their longhands. If you skip this, the class sorts last and the parity suite's order checks fail.
+5. If it writes a custom property, name it `--bs-*`. Do not reuse a name Bootstrap 5 defines.
+6. Add a case to `test/utilities.test.ts`.
+7. Run:
+
+| Command | What it proves |
+|---|---|
+| `npm test` | Unit tests, and `test/bootstrap-names.test.ts`: no `--bs-*` or `data-bs-*` name of ours is one Bootstrap 5 defines |
+| `npm run test:browser` | `test/browser/parity.test.ts`: the same computed style as Tailwind in Chromium, Firefox and WebKit. Any difference you must keep goes in `test/parity/known.ts`, with a reason |
+| `npm run coverage` | The coverage thresholds |
