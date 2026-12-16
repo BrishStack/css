@@ -21,13 +21,14 @@ export interface Config {
   warnings: string[];
 }
 
-/** Index just past the string or comment starting at i, or i if there is none. */
+/** Index just past the string, comment or escape starting at i, or i if there is none. */
 function skip(css: string, i: number): number {
   const c = css[i];
   if (c === '/' && css[i + 1] === '*') {
     const end = css.indexOf('*/', i + 2);
     return end < 0 ? css.length : end + 2;
   }
+  if (c === '\\') return Math.min(i + 2, css.length); // an escaped character is never structural
   if (c !== '"' && c !== "'") return i;
   for (let j = i + 1; j < css.length; j++) {
     if (css[j] === '\\') j++;

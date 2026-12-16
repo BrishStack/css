@@ -28,6 +28,7 @@ export function emit(hoisted: string[], layers: Block[], rest: string[], minify:
   const order = layers.map((l) => l.head.replace(/^@layer /, ''));
   const out = [...hoisted, `@layer ${order.join(minify ? ',' : ', ')};`];
   for (const l of layers) if (!empty(l)) out.push(print(l, minify, ''));
-  const css = [...out, ...rest].join(minify ? '' : '\n');
+  // `<\/style` means the same in CSS, and keeps the output safe to inline in a <style> element.
+  const css = [...out, ...rest].join(minify ? '' : '\n').replace(/<\/(style)/gi, '<\\/$1');
   return minify ? css : `${css}\n`;
 }

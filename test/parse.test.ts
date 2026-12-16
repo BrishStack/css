@@ -61,6 +61,11 @@ describe('parseClass', () => {
     expect(parse('w-[calc(var(--a,1px)/2)]')?.value).toEqual(arb('calc(var(--a,1px) / 2)'));
   });
 
+  it('keeps the underscores of url(, in any case', () => {
+    expect(parse('bg-[URL(a_b.png)]')?.value).toEqual(arb('URL(a_b.png)'));
+    expect(parse('bg-[url(a_b.png)_x]')?.value).toEqual(arb('url(a_b.png) x'));
+  });
+
   it('parses data types', () => {
     expect(parse('bg-[length:200px]')?.value).toEqual(arb('200px', 'length'));
     expect(parse('bg-[nope:200px]')?.value).toEqual(arb('nope:200px'));
@@ -133,6 +138,11 @@ describe('parseClass', () => {
     "bg-red-500/[url(x'()}body{x:y}')]",
     "[mask-image:url(x'()}body{display:none}')]",
     'hover:[a:b]c',
+    'text-[\0]',
+    'text-[a\tb]',
+    "content-['a\x01']",
+    'w-[a\\\x7f]',
+    '[color:\x1f]',
   ])('returns null for %j', (c) => {
     expect(parse(c)).toBeNull();
   });

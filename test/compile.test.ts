@@ -352,3 +352,24 @@ describe('hostile candidates', () => {
     expect(run([raw]).classes).toEqual([raw]);
   });
 });
+
+describe('hardening', () => {
+  it('reads a backslash escape in @theme as part of the value, so :root closes', () => {
+    const { css } = run(['bg-brand'], `${IMPORT}@theme{--color-brand:red\\}}`, true);
+    expect(css).toContain(':root,:host{');
+    expect(css).toContain('--color-brand:red\\}}');
+    // nothing left over: the `}` the escape kept in the value would otherwise pass through as a stray rule
+    expect(css.endsWith('@layer bs.utilities{.bg-brand{background-color:var(--color-brand)}}')).toBe(true);
+  });
+
+  it('writes </style as <\\/style, whatever its case', () => {
+    const { css } = run(
+      ['[color:\\</style]'],
+      `${IMPORT}\n@theme { --font-sans: "</STYLE>"; }\n.a { content: "</style>"; }`,
+    );
+    expect(css).not.toMatch(/<\/style/i);
+    expect(css).toContain('--font-sans: "<\\/STYLE>";');
+    expect(css).toContain('.a { content: "<\\/style>"; }');
+    expect(css).toContain('color: \\<\\/style;');
+  });
+});

@@ -23,7 +23,7 @@ const MAX_VARIANTS = 16;
 const MAX_ROOT = 64;
 
 /**
- * The name before the `(` at `open`, read backwards; null if it may hold an escape. A space or tab counts
+ * The name before the `(` at `open`, read backwards; null if it may hold an escape. A space counts
  * when a hex digit precedes it, as it can end a hex escape (`u\72 l(`): the name is then what follows it.
  */
 function functionName(value: string, open: number): string | null {
@@ -31,23 +31,23 @@ function functionName(value: string, open: number): string | null {
   for (; j > 0; j--) {
     const c = value[j - 1] as string;
     if (/[\w\\-]/.test(c)) continue;
-    if ((c === ' ' || c === '\t') && j > 1 && /[0-9a-fA-F]/.test(value[j - 2] as string)) continue;
+    if (c === ' ' && j > 1 && /[0-9a-fA-F]/.test(value[j - 2] as string)) continue;
     break;
   }
   const run = value.slice(j, open);
-  return run.includes('\\') ? null : (run.split(/[ \t]/).pop() as string);
+  return run.includes('\\') ? null : (run.split(' ').pop() as string);
 }
 
-/** True if the value is safe to place inside a declaration: balanced, no escape from it. */
+/** True if the value is safe to place inside a declaration: balanced, no escape from it, no control character. */
 export function validArbitrary(value: string): boolean {
-  if (!value) return false;
+  if (!value || [...value].some((ch) => ch < ' ' || ch === '\x7f')) return false;
   const stack: string[] = [];
   let quote = '';
   for (let i = 0; i < value.length; i++) {
     const c = value[i] as string;
-    if (c === '<' || c === '@' || c === '\n' || c === '\r' || c === '\f') return false;
+    if (c === '<' || c === '@') return false;
     if (c === '\\') {
-      if (i + 1 >= value.length || /[\n\r\f]/.test(value[i + 1] as string)) return false;
+      if (i + 1 >= value.length) return false;
       i++; // the escaped character is never structural
       continue;
     }
@@ -63,12 +63,12 @@ export function validArbitrary(value: string): boolean {
       stack.push(')');
       if (ident.toLowerCase() === 'url') {
         let j = i + 1;
-        while (value[j] === ' ' || value[j] === '\t') j++;
+        while (value[j] === ' ') j++;
         if (value[j] !== '"' && value[j] !== "'") {
           const end = value.indexOf(')', j);
           if (end < 0) return false;
-          const body = value.slice(j, end).replace(/[ \t]+$/, '');
-          if (/[\s'"(\\]/.test(body) || [...body].some((ch) => ch < ' ' || ch === '\x7f')) return false;
+          const body = value.slice(j, end).replace(/ +$/, '');
+          if (/[\s'"(\\]/.test(body)) return false;
           // no skip: the loop still checks the body and pops the stack at ')'
         }
       }
@@ -125,8 +125,8 @@ function decode(s: string): string {
     i = k + 1;
   }
   out += s.slice(i);
-  // `_` is a space, `\_` a literal underscore; url() keeps its underscores
-  return out.replace(/(url\([^)]*\))|\\_|_/g, (m, url) => url ?? (m === '_' ? ' ' : '_'));
+  // `_` is a space, `\_` a literal underscore; url(), in any case, keeps its underscores
+  return out.replace(/(url\([^)]*\))|\\_|_/gi, (m, url) => url ?? (m === '_' ? ' ' : '_'));
 }
 
 function parseValue(s: string): Value | null {
