@@ -321,7 +321,10 @@ function rulesByClass(sheet: CSSStyleSheet, fallbacks: boolean): Map<string, Rul
 const written = (ss: CSSStyleDeclaration[]) =>
   ss.flatMap((s) => s.cssText.split(';').map((d) => d.trim())).filter(Boolean);
 const property = (d: string) => d.slice(0, d.indexOf(':'));
-/** Our declarations as written; Tailwind's with the last value of each property, as its fallback comes first. */
+/**
+ * Our declarations as written; Tailwind's with the last value of each property, as its fallback comes first.
+ * cssText already collapses a property written twice, so test/declarations.test.ts checks that in Node.
+ */
 const declarations = (ss: CSSStyleDeclaration[], system: System) =>
   system === 'ours' ? written(ss) : [...new Map(written(ss).map((d) => [property(d), d])).values()];
 const sorted = (xs: Iterable<string>) => [...new Set(xs)].sort();
@@ -402,10 +405,6 @@ describe('parity with Tailwind', () => {
       const m = variant.exec(cls);
       if (!m) continue;
       const [o, t] = [rulesFor('ours', cls), rulesFor('tailwind', cls)];
-      for (const r of o) {
-        const props = written(r.styles).map(property);
-        if (new Set(props).size !== props.length) problems.push(`${cls} (ours): a property declared twice`);
-      }
       const shape = (rs: typeof o) => rs.map((r) => [...r.conditions, r.selector].join(' | '));
       if (JSON.stringify(shape(o)) !== JSON.stringify(shape(t)))
         problems.push(`${cls}: ours ${shape(o).join(', ') || '(none)'}, tailwind ${shape(t).join(', ') || '(none)'}`);

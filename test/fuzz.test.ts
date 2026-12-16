@@ -112,7 +112,7 @@ const SHAPES: ((p: string) => string)[] = [
   (p) => `bg-conic-[${p}]`,
   (p) => `bg-radial/[${p}]`,
   (p) => `bg-linear-45/[${p}]`,
-  (p) => `bg-linear/[${p}]`,
+  (p) => `bg-linear-to-r/[${p}]`,
   (p) => `shadow/[${p}]`,
   (p) => `from-[${p}]`,
   (p) => `via-[length:${p}]`,
