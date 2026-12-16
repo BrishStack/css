@@ -3,7 +3,7 @@ import { dirname, join, resolve } from 'node:path';
 import { compile as twCompile } from 'tailwindcss';
 import { expect, it } from 'vitest';
 import { compile, escapeClass } from '../src/index.js';
-import { createRegistry } from '../src/utilities/index.js';
+import { base as classes } from './parity/corpus.js';
 
 const twRoot = resolve('node_modules/tailwindcss');
 const loadStylesheet = async (id: string, base: string) => {
@@ -14,11 +14,7 @@ const loadStylesheet = async (id: string, base: string) => {
 const VARIANTS = ['', 'hover:', 'md:', 'dark:', 'md:hover:', 'sm:', 'max-md:', 'first:', 'focus:', 'before:'];
 
 it('orders the whole corpus as Tailwind 4.3.5 does', async () => {
-  const all = VARIANTS.flatMap((v) =>
-    createRegistry()
-      .list()
-      .map((c) => v + c),
-  );
+  const all = VARIANTS.flatMap((v) => classes.map((c) => v + c));
   const ours = compile('@import "@brishstack/css";', { candidates: all }).classes;
   const tw = (await twCompile('@import "tailwindcss";', { loadStylesheet, base: twRoot })).build(all);
   // Tailwind's order: each class at its first selector in the utilities layer.

@@ -1,15 +1,16 @@
 /**
  * Computed-style parity with Tailwind v4, in Chromium, Firefox and WebKit.
  *
- * `test/parity/setup.ts` compiles the corpus (every registry class, plus its `hover:`, `md:`,
- * `dark:` and `before:` forms) with our engine and with Tailwind, in Node. Here each stylesheet
+ * `test/parity/setup.ts` compiles the corpus (Tailwind's own classes in the enabled families of
+ * `test/parity/families.ts`, plus their `hover:`, `md:`, `dark:` and `before:` forms) with our
+ * engine and with Tailwind, in Node. Here each stylesheet
  * is adopted by its own shadow root inside an iframe of a known width, so the two never touch
  * and media queries see a viewport we control.
  *
  * For each class, a probe with the class and a probe without it sit in fixed-size parents; the
  * computed properties that differ between them are that class's effect. A second pair repeats
  * this over non-initial styles (ALT), so a class that sets an initial value shows an effect too;
- * every class except `hover:` and `dark:` forms must show one. Both systems must have the same
+ * every class must show one. Both systems must have the same
  * effect, and each class must declare the same properties in both sheets, except:
  * - colour-valued properties, where only the property set must match (our palette is our own),
  *   unless the class's colour is `current`, `inherit`, `transparent`, `black` or `white`;
@@ -22,14 +23,13 @@
  * - `md:` is checked by computation: its effect must match at 768px (inside `width >= 48rem`)
  *   and at 767px (outside it, where both effects must be empty);
  * - `before:` is checked by computation on the `::before` pseudo-element;
- * - `hover:` and `dark:` cannot be triggered from a unit test without extra machinery, so their
- *   effect is empty in both systems here. All four variants are also checked structurally: the
+ * - `hover:` and `dark:` cannot be triggered from a unit test without extra machinery, so the
+ *   computed check leaves them out. All four variants are also checked structurally: the
  *   class's rules sit under the same at-rule conditions with the same selector in both sheets,
  *   and they carry exactly the base class's declarations (`before:` may add `content`), whose
  *   effect the computed check covers.
  */
 import { describe, expect, inject, it } from 'vitest';
-import { createRegistry } from '../../src/utilities/index.js';
 import { known } from '../parity/known.js';
 
 const { ours, tailwind, classes } = inject('parity');
@@ -186,15 +186,11 @@ function compare(cls: string, o: Effect, t: Effect): string[] {
   return lines;
 }
 
-// hover: and dark: cannot be triggered here, so they have no effect; the structural test covers them.
-const untriggered = /^(?:hover|dark):/;
-
 function mismatches(list: string[], width: number, expectEffect: boolean): string[] {
   const e = effects(list, width);
   return list.flatMap((cls, i) => {
     const [o, t] = [e.ours[i] as Effect, e.tailwind[i] as Effect];
-    const none =
-      expectEffect && !untriggered.test(cls) && !(cls in known) && !Object.keys(o).length && !Object.keys(t).length;
+    const none = expectEffect && !(cls in known) && !Object.keys(o).length && !Object.keys(t).length;
     return [...(none ? [`${cls}: no effect in either system against either baseline`] : []), ...compare(cls, o, t)];
   });
 }
@@ -244,7 +240,7 @@ describe('parity with Tailwind', () => {
   const variant = /^(\w+):(.+)$/;
 
   it('the corpus has every class and its variant forms', () => {
-    expect(classes.length).toBe(5 * createRegistry().list().length);
+    expect(classes.length).toBe(5 * classes.filter((c) => !variant.test(c)).length);
   });
 
   it('sees each system apply a class', () => {
@@ -257,8 +253,14 @@ describe('parity with Tailwind', () => {
     }
   });
 
-  it('matches computed styles at 768px', () => {
-    expect(mismatches(classes, 768, true)).toEqual([]);
+  // hover: and dark: forms cannot be triggered here; the structural test below checks them.
+  it.each([
+    ['base classes', ''],
+    ['md: forms', 'md:'],
+    ['before: forms', 'before:'],
+  ])('matches computed styles at 768px: %s', (_, form) => {
+    const forms = classes.filter((c) => (form ? c.startsWith(form) : !variant.test(c)));
+    expect(mismatches(forms, 768, true)).toEqual([]);
   });
 
   it('matches md: forms at 767px, below the breakpoint', () => {

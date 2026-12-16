@@ -34,14 +34,15 @@ The order of properties is why `p-4 px-2` lets `px-2` win: `padding` comes befor
 
 1. Pick the family file in `src/utilities/` (or add one and list it in `createRegistry` in `utilities/index.ts`).
 2. Register it. A fixed class: `r.staticUtility('flex-wrap', [['flex-wrap', 'wrap']])`. A class with a value: `r.functionalUtility(root, (c, theme) => declarations | null, options)`. Return `null` for a value you do not accept. Read the value from the theme, not a literal. Options: `negative`, `modifier`, `atProperties`.
-3. Give `values` in the options, the example values for `registry.list()`. A static utility lists itself. This is what puts the class in the parity corpus, with no further work.
-4. Add every property it writes to `PROPERTY_ORDER` in `src/sort.ts`, in Tailwind's position: shorthands before their longhands. If you skip this, the class sorts last and `test/order.test.ts` fails: it compiles the whole corpus, under ten variants, with ours and with Tailwind, and allows no order inversion.
-5. If it writes a custom property, name it `--bs-*`. Do not reuse a name Bootstrap 5 defines.
-6. Add a case to `test/utilities.test.ts`.
-7. Run:
+3. Give `values` in the options, the example values for `registry.list()`. A static utility lists itself.
+4. Switch its family on in `ENABLED` (`test/parity/families.ts`), if it is not on yet. The parity and order corpora are Tailwind's own classes in the enabled families, and `test/vocabulary.test.ts` fails until every one of them compiles. A class we leave out goes in `uncompiled` in `test/parity/known.ts`, with a reason. `npm run build && npm run vocabulary` prints the coverage of Tailwind's class list, per family.
+5. Add every property it writes to `PROPERTY_ORDER` in `src/sort.ts`, in Tailwind's position: shorthands before their longhands. If you skip this, the class sorts last and `test/order.test.ts` fails: it compiles the whole corpus, under ten variants, with ours and with Tailwind, and allows no order inversion.
+6. If it writes a custom property, name it `--bs-*`. Do not reuse a name Bootstrap 5 defines.
+7. Add a case to `test/utilities.test.ts`.
+8. Run:
 
 | Command | What it proves |
 |---|---|
-| `npm test` | Unit tests; `test/order.test.ts`: the whole corpus in Tailwind's rule order; and `test/bootstrap-names.test.ts`: no `--bs-*` or `data-bs-*` name of ours is one Bootstrap 5 defines |
+| `npm test` | Unit tests; `test/vocabulary.test.ts`: every Tailwind class of each enabled family compiles; `test/order.test.ts`: the whole corpus in Tailwind's rule order; and `test/bootstrap-names.test.ts`: no `--bs-*` or `data-bs-*` name of ours is one Bootstrap 5 defines |
 | `npm run test:browser` | `test/browser/parity.test.ts`: the same computed style as Tailwind in Chromium, Firefox and WebKit. Any difference you must keep goes in `test/parity/known.ts`, with a reason |
 | `npm run coverage` | The coverage thresholds |

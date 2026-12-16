@@ -28,6 +28,7 @@
     "build": "\"${TSC:-tsc}\" -b tsconfig.build.json",
     "bench": "node bench/build.mjs",
     "size": "node scripts/size.mjs",
+    "vocabulary": "node scripts/vocabulary.mjs",
     "lint": "biome lint .",
     "format": "biome format --write .",
     "check": "biome check --error-on-warnings .",
