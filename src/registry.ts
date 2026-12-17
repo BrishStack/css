@@ -29,8 +29,8 @@ export interface UtilityOptions {
 export const SORT = '--bs-sort';
 
 /**
- * A declaration whose property starts with `@` is an at-rule: the declarations after it go in a copy of
- * the rule inside it, as Tailwind nests `@media (forced-colors: active)` in `outline-hidden`.
+ * A declaration whose property starts with `@` is an at-rule: the declarations after it, up to the next one,
+ * go in a copy of the rule inside it, as Tailwind nests `@media (forced-colors: active)` in `outline-hidden`.
  * User text cannot make one: an arbitrary property's name starts with a letter or a dash.
  */
 export const isAtRule = (p: string): boolean => p.startsWith('@');
@@ -79,6 +79,7 @@ export const AT_PROPERTIES: Record<string, string> = {
   '--bs-gradient-from-position': none('--bs-gradient-from-position', '<length-percentage>', '0%'),
   '--bs-gradient-via-position': none('--bs-gradient-via-position', '<length-percentage>', '50%'),
   '--bs-gradient-to-position': none('--bs-gradient-to-position', '<length-percentage>', '100%'),
+  '--bs-scroll-snap-strictness': none('--bs-scroll-snap-strictness', '*', 'proximity'),
 };
 
 export class Registry {

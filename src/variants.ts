@@ -13,8 +13,8 @@ export interface Rule {
   atProperties?: string[];
   /** The part of `selector` after the class and the variants' selectors: a pseudo-element, or the children's. */
   suffix?: string;
-  /** Declarations in a copy of the rule inside one more at-rule, written right after the rule. */
-  nested?: { atRule: string; declarations: Declaration[] };
+  /** Declarations in copies of the rule, each inside one more at-rule, written right after the rule in order. */
+  nested?: { atRule: string; declarations: Declaration[] }[];
 }
 
 const PSEUDO: Record<string, string> = {

@@ -71,13 +71,17 @@ export function compile(css: string, options: CompileOptions = {}): CompileResul
       warnings.push(`Unknown class "${raw}"`);
       continue;
     }
-    const at = decls.findIndex(([p]) => isAtRule(p));
-    if (at >= 0) rule.nested = { atRule: decls[at]?.[0] as string, declarations: decls.slice(at + 1) };
-    rule.declarations = [...rule.declarations, ...(at >= 0 ? decls.slice(0, at) : decls)];
+    // each at-rule marker opens a copy of the rule holding the declarations up to the next marker
+    const ats = decls.flatMap(([p], i) => (isAtRule(p) ? [i] : []));
+    rule.nested = ats.map((at, k) => ({
+      atRule: decls[at]?.[0] as string,
+      declarations: decls.slice(at + 1, ats[k + 1]),
+    }));
+    rule.declarations = [...rule.declarations, ...decls.slice(0, ats[0])];
     // only a utility's output carries the marker: an arbitrary [--bs-sort:x] is a plain custom property
     const marker = (p: string) => p === SORT && !c.property;
     let sortedBy = false;
-    const properties = [...rule.declarations, ...(rule.nested?.declarations ?? [])].map(([p, v]) => {
+    const properties = [...rule.declarations, ...rule.nested.flatMap((n) => n.declarations)].map(([p, v]) => {
       if (sortedBy) return '';
       sortedBy = marker(p);
       return sortedBy ? v : p;
@@ -103,12 +107,9 @@ export function compile(css: string, options: CompileOptions = {}): CompileResul
   let lastInner: Block[] = [];
   for (const { rule } of sorted) {
     const blocks: Block[] = [{ head: rule.selector, declarations: rule.declarations }];
-    // the nested copy follows its rule, under the same at-rules, as Tailwind writes it
-    if (rule.nested)
-      blocks.push({
-        head: rule.nested.atRule,
-        children: [{ head: rule.selector, declarations: rule.nested.declarations }],
-      });
+    // the nested copies follow their rule, under the same at-rules, as Tailwind writes them
+    for (const n of rule.nested ?? [])
+      blocks.push({ head: n.atRule, children: [{ head: rule.selector, declarations: n.declarations }] });
     const key = rule.atRules.join('\0');
     if (key && key === lastKey) {
       lastInner.push(...blocks);
