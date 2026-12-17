@@ -151,4 +151,9 @@ export const ENABLED: readonly string[] = [
   'float',
   'clear',
   'table',
+  // M2 Task 5: grid.
+  'col',
+  'row',
+  'auto',
+  'place',
 ];

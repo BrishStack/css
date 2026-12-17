@@ -143,6 +143,16 @@ const SHAPES: ((p: string) => string)[] = [
   (p) => `max-inline-[${p}]`,
   (p) => `-inset-be-[${p}]`,
   (p) => `md:container${p}`,
+  // grid
+  (p) => `grid-cols-[${p}]`,
+  (p) => `grid-rows-[${p}]`,
+  (p) => `-col-[${p}]`,
+  (p) => `row-[${p}]`,
+  (p) => `auto-cols-[${p}]`,
+  (p) => `auto-rows-[${p}]`,
+  (p) => `col-span-[${p}]`,
+  (p) => `-col-start-[${p}]`,
+  (p) => `grid-cols-${p}`,
 ];
 
 it('never lets a hostile class escape its declaration (20,000 seeded cases)', () => {

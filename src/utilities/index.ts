@@ -5,6 +5,7 @@ import { colors } from './color.js';
 import { edges } from './edges.js';
 import { effects } from './effects.js';
 import { flexbox } from './flexbox.js';
+import { grid } from './grid.js';
 import { layout } from './layout.js';
 import { sizing } from './sizing.js';
 import { spacing } from './spacing.js';
@@ -13,7 +14,19 @@ import { typography } from './typography.js';
 /** A registry with every utility. */
 export function createRegistry(): Registry {
   const r = new Registry();
-  for (const family of [layout, flexbox, spacing, sizing, typography, colors, backgrounds, borders, edges, effects])
+  for (const family of [
+    layout,
+    flexbox,
+    grid,
+    spacing,
+    sizing,
+    typography,
+    colors,
+    backgrounds,
+    borders,
+    edges,
+    effects,
+  ])
     family(r);
   return r;
 }

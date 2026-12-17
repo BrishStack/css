@@ -7,6 +7,9 @@ export const known: Record<string, string[]> = {
   // Tailwind writes justify-content: baseline, which no browser accepts: no effect in either system.
   'justify-baseline': [],
   'md:justify-baseline': [],
+  // WebKit does not accept place-content: baseline: no effect in either system there.
+  'place-content-baseline': [],
+  'md:place-content-baseline': [],
   // No browser accepts break-before/after: all, and Firefox neither avoid-page nor column there: both systems
   // write the same declaration, which has no effect where it is not accepted.
   ...Object.fromEntries(
@@ -32,7 +35,6 @@ export const uncompiled: [pattern: RegExp, reason: string][] = [
   [/-(?:mauve|mist|olive|taupe)-\d+$/, "our palette is our own: it has none of Tailwind 4.3's added scales"],
   [/^decoration-(?:\d+|auto|from-font|solid|double|dotted|dashed|wavy)$/, 'M2 Task 6: decoration style and thickness'],
   [/^bg-blend-/, 'M2 Task 8: blend modes'],
-  [/^(?:grid-(?:cols|rows|flow)-|justify-(?:items|self)-)/, 'M2 Task 5: grid'],
   [
     /^(?:text-(?:balance|clip|ellipsis|nowrap|pretty|wrap)|-?underline-offset-.+|normal-nums|content-none)$/,
     'M2 Task 6: typography extras',

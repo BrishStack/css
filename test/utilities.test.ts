@@ -126,9 +126,13 @@ const edges =
   scroll-m-auto scroll-p-[3px] -scroll-p-1 scroll-pbs-1/2 -scroll-mbe-px inline-[3px] max-inline-[3px] block-1/2
   block-prose inline-prose inline-lh block-dvw max-inline-auto max-block-auto min-inline-none inset-s-[3px]
   -inset-s-[3px] -inset-bs-1/2 inset-be-auto -inset-e-auto mbs-[3px] -mbs-[3px] -mbe-auto pbs-[3px] -pbs-1 snap-foo
-  -snap-x snap-x/50 snap-constructor break-words box-decoration-[x] float-[left] container/50 container-foo`.split(
-    /\s+/,
-  );
+  -snap-x snap-x/50 snap-constructor break-words box-decoration-[x] float-[left] container/50 container-foo
+  grid-cols-0 grid-cols-01 grid-cols-13 grid-cols-1.5 -grid-cols-2 grid-cols-[1fr_2fr] grid-cols-[repeat(2,1fr)]
+  grid-cols-(--x) grid-rows-[length:10px] grid-cols-constructor col-0 -col-0 -col-3 -col-auto col-[2] -col-[2]
+  -col-(--x) col-1.5 col-span-0 col-span-13 -col-span-2 col-span-[2] col-span-(--x) -col-span-full col-start-0
+  col-start-14 -col-end-13 -col-start-auto col-start-[3] row-[1/3] row-1/3 -row-4 row-span-[2] row-end-toString
+  auto-cols-0 auto-cols-1 auto-cols-1.5 auto-cols-0.3 auto-rows-px -auto-cols-2 auto-cols-[10px] auto-cols-(--y)
+  auto-rows-constructor grid-flow-foo place-self-foo justify-items-baseline`.split(/\s+/);
 
 describe('parity with Tailwind 4.3.5', () => {
   const classes = [...new Set([...registry.list(), ...edges])];
