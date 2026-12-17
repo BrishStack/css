@@ -449,3 +449,45 @@ describe('hardening', () => {
     expect(md.match(/@media \(width >= 48rem\)/g)).toHaveLength(1);
   });
 });
+
+/**
+ * Each style rule of a layer, in source order, as `conditions | selector | declarations`. A rule nested in another
+ * (Tailwind's `@media` inside `.container`) reads as its own rule, under its parent's selector and one more condition.
+ */
+function flatRules(css: string, layer: string): string[] {
+  const out: (string | null)[] = [];
+  const stack: { head: string; slot: number; decls: string[] }[] = [];
+  const body = css.slice(css.indexOf(`@layer ${layer} {`));
+  for (const [, open, decl] of body.matchAll(/([^{};]+)\{|([^{};]+);|\}/g)) {
+    if (open !== undefined) {
+      stack.push({ head: open.trim().replace(/\s+/g, ' '), slot: out.length, decls: [] });
+      out.push(null);
+    } else if (decl !== undefined) stack.at(-1)?.decls.push(decl.trim());
+    else {
+      const frame = stack.pop();
+      if (!frame || !stack.length) break; // the layer itself closed
+      const heads = [...stack.slice(1), frame].map((f) => f.head);
+      const selector = heads.filter((h) => !h.startsWith('@')).at(-1);
+      if (frame.decls.length)
+        out[frame.slot] = [...heads.filter((h) => h.startsWith('@')), selector, frame.decls.join('; ')].join(' | ');
+    }
+  }
+  return out.filter((r) => r !== null);
+}
+
+describe('container', () => {
+  const classes = ['container', 'md:container', 'hover:container', 'before:container'];
+  it.each([
+    ['the default breakpoints', '', 24],
+    [
+      'overridden and added breakpoints, in other units',
+      '@theme { --breakpoint-md: 70rem; --breakpoint-xs: 500px; --breakpoint-c1: calc(9rem); --breakpoint-c2: calc(8rem); }',
+      36,
+    ],
+  ])("writes Tailwind's rules, a max-width per breakpoint in Tailwind's order: %s", async (_, theme, count) => {
+    const ours = flatRules(run(classes, `${IMPORT}\n${theme}`).css, 'bs.utilities');
+    const tw = (await twCompile(`@import "tailwindcss";${theme}`, { loadStylesheet, base: twRoot })).build(classes);
+    expect(ours).toEqual(flatRules(tw.replaceAll('--tw-', '--bs-'), 'utilities'));
+    expect(ours).toHaveLength(count);
+  });
+});

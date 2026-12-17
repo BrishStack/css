@@ -112,6 +112,7 @@ const scales: [string, string][] = [
   ['--blur-xl', '24px'],
   ['--blur-2xl', '40px'],
   ['--blur-3xl', '64px'],
+  ['--aspect-video', '16 / 9'],
   ['--default-transition-duration', '150ms'],
   ['--default-transition-timing-function', 'cubic-bezier(0.4, 0, 0.2, 1)'],
   ['--default-font-family', 'var(--font-sans)'],

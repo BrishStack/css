@@ -7,6 +7,14 @@ export const known: Record<string, string[]> = {
   // Tailwind writes justify-content: baseline, which no browser accepts: no effect in either system.
   'justify-baseline': [],
   'md:justify-baseline': [],
+  // No browser accepts break-before/after: all, and Firefox neither avoid-page nor column there: both systems
+  // write the same declaration, which has no effect where it is not accepted.
+  ...Object.fromEntries(
+    ['all', 'avoid-page', 'column']
+      .flatMap((v) => [`break-before-${v}`, `break-after-${v}`])
+      .flatMap((c) => [c, `md:${c}`])
+      .map((c) => [c, []]),
+  ),
 };
 
 /**
@@ -24,9 +32,6 @@ export const uncompiled: [pattern: RegExp, reason: string][] = [
   [/-(?:mauve|mist|olive|taupe)-\d+$/, "our palette is our own: it has none of Tailwind 4.3's added scales"],
   [/^decoration-(?:\d+|auto|from-font|solid|double|dotted|dashed|wavy)$/, 'M2 Task 6: decoration style and thickness'],
   [/^bg-blend-/, 'M2 Task 8: blend modes'],
-  [/^-?inset-(?:s|e|bs|be)-/, 'M2 Task 4: logical insets'],
-  [/^(?:(?:min|max)-)?(?:block|inline)-(?!(?:table|block|flex|grid)$)/, 'M2 Task 4: logical sizes'],
-  [/^(?:inline-table|box-decoration-.+|not-sr-only)$/, 'M2 Task 4: layout extras'],
   [/^(?:grid-(?:cols|rows|flow)-|justify-(?:items|self)-)/, 'M2 Task 5: grid'],
   [
     /^(?:text-(?:balance|clip|ellipsis|nowrap|pretty|wrap)|-?underline-offset-.+|normal-nums|content-none)$/,

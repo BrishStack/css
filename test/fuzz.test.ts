@@ -132,6 +132,17 @@ const SHAPES: ((p: string) => string)[] = [
   (p) => `-space-y-[${p}]!`,
   (p) => `border-s-[${p}]`,
   (p) => `border-bs-[${p}]`,
+  // layout and spacing extras
+  (p) => `aspect-[${p}]`,
+  (p) => `aspect-${p}/${p}`,
+  (p) => `columns-[${p}]`,
+  (p) => `object-[${p}]`,
+  (p) => `-scroll-m-[${p}]`,
+  (p) => `scroll-pbs-[${p}]`,
+  (p) => `-order-[${p}]`,
+  (p) => `max-inline-[${p}]`,
+  (p) => `-inset-be-[${p}]`,
+  (p) => `md:container${p}`,
 ];
 
 it('never lets a hostile class escape its declaration (20,000 seeded cases)', () => {

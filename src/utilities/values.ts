@@ -19,6 +19,7 @@ export const own = <T>(map: Record<string, T>, key: string): T | undefined =>
 const NUMBER = /^(?:0|[1-9]\d*)(?:\.\d+)?$/;
 /** A named number Tailwind accepts as a multiplier: a multiple of 0.25. */
 export const isMultiple = (v: string) => NUMBER.test(v) && Number.isInteger(Number(v) * 4);
+export const isNumber = (v: string) => NUMBER.test(v);
 export const isInteger = (v: string) => /^(?:0|[1-9]\d*)$/.test(v);
 
 /** `calc(var(--spacing) * n)`, folded at 0 and 1 as Tailwind does unless `unfolded`. */

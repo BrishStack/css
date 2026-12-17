@@ -120,7 +120,15 @@ const edges =
   outline-[thin] outline-[length:var(--x)] outline-[50%] outline-[number:2] outline-2/50 outline/50 outline-1.5
   outline-offset-[3px] -outline-offset-[3px] -outline-offset-0 outline-offset-px outline-offset-[color:red]
   -outline-hidden outline-hidden! space-x-4! border-bs-[thin] border-be-[3px] border-s-red-500/50 border-be-[red]
-  -border-bs-2 border-bs-2/50`.split(/\s+/);
+  -border-bs-2 border-bs-2/50 order-[3] -order-[3] order-(--x) order-13 -order-first order-0 order-1.5 columns-[3]
+  columns-13 columns-(--x) columns-0 -columns-2 aspect-[4/3] aspect-4/3 aspect-(--x) aspect-0/1 aspect-1.5/2 aspect-3 aspect-01/2 aspect-1/2.5 aspect-video/2 aspect-[4/3]/2 aspect-16/9/2
+  aspect-video/50 object-[3px_4px] object-(--x) object-foo scroll-m-[3px] -scroll-m-[3px] scroll-mx-(--x) scroll-m-1/2
+  scroll-m-auto scroll-p-[3px] -scroll-p-1 scroll-pbs-1/2 -scroll-mbe-px inline-[3px] max-inline-[3px] block-1/2
+  block-prose inline-prose inline-lh block-dvw max-inline-auto max-block-auto min-inline-none inset-s-[3px]
+  -inset-s-[3px] -inset-bs-1/2 inset-be-auto -inset-e-auto mbs-[3px] -mbs-[3px] -mbe-auto pbs-[3px] -pbs-1 snap-foo
+  -snap-x snap-x/50 snap-constructor break-words box-decoration-[x] float-[left] container/50 container-foo`.split(
+    /\s+/,
+  );
 
 describe('parity with Tailwind 4.3.5', () => {
   const classes = [...new Set([...registry.list(), ...edges])];
@@ -130,7 +138,9 @@ describe('parity with Tailwind 4.3.5', () => {
   }, 60_000);
 
   it('gives the same declarations as Tailwind for every listed and edge class', () => {
+    // container writes a max-width per breakpoint, which this flat reading collapses: its own test checks it
     const diffs = classes
+      .filter((cls) => cls !== 'container')
       .map((cls) => ({ cls, ours: ours(cls), tailwind: expected.get(cls)?.decls }))
       .filter((d) => JSON.stringify(d.ours) !== JSON.stringify(d.tailwind));
     expect(diffs).toEqual([]);

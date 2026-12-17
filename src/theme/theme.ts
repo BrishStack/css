@@ -19,6 +19,11 @@ export class Theme {
     return name === undefined ? undefined : this.#entries.get(name);
   }
 
+  /** The values of a namespace's keys (`--breakpoint` gives each `--breakpoint-*`), nested keys left out. */
+  namespace(ns: string): string[] {
+    return [...this.#entries].filter(([k]) => k.startsWith(`${ns}-`) && !k.includes('--', 2)).map(([, v]) => v);
+  }
+
   /** The entries `css` reads through var(), and those their values read in turn, in theme order. */
   used(css: string): [string, string][] {
     const used = new Set<string>();

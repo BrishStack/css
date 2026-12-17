@@ -110,6 +110,19 @@ const ALT = [
   'fill:rgb(7, 8, 9)',
   'stroke:rgb(7, 8, 9)',
   'stroke-width:3',
+  'isolation:isolate',
+  'aspect-ratio:2',
+  'table-layout:fixed',
+  'scroll-margin:3px',
+  'scroll-snap-align:start',
+  'scroll-snap-stop:always',
+  'overscroll-behavior:contain',
+  '-webkit-box-decoration-break:clone',
+  'box-decoration-break:clone',
+  'object-fit:contain',
+  'object-position:left top',
+  'overflow-wrap:anywhere',
+  'word-break:break-all',
   // Composition variables, read below, so a class that sets only one has an effect. `--P-` is each system's prefix.
   '--P-gradient-position:to right',
   '--P-gradient-from:rgb(7, 8, 9)',
@@ -146,10 +159,37 @@ const ALT_CHILD = [
   }),
 ].join(';');
 const prefix: Record<System, string> = { ours: '--bs-', tailwind: '--tw-' };
-const altSheet = (layer: string, system: System) =>
-  `@layer ${layer} { .alt, .alt::before { ${ALT.replaceAll('--P-', prefix[system])} } .alt.stops, .alt.stops::before { background-image: linear-gradient(var(${prefix[system]}gradient-stops)) } .alt-child { ${ALT_CHILD.replaceAll('--P-', prefix[system])} } }`;
-// Only gradient-stop (and bg-none) probes get a gradient: a gradient on every ALT probe makes Chromium's computed style very slow.
-const stops = /(?:^|:)(?:(?:from|via|to)-|bg-none$)/;
+/**
+ * More ALT styles, each only on the probes of the classes it matches, with a plain probe of its own as their baseline.
+ * - a gradient on every ALT probe makes Chromium's computed style very slow;
+ * - a float blockifies `display`, so `block` would show no effect;
+ * - multi-column and snap containers on every probe make WebKit very slow;
+ * - snap-proximity needs a strictness other than the initial proximity.
+ */
+const TARGETED: [test: RegExp, name: string, styles: string][] = [
+  [/(?:^|:)(?:(?:from|via|to)-|bg-none$)/, 'stops', 'background-image: linear-gradient(var(--P-gradient-stops))'],
+  [/(?:^|:)(?:float|clear)-/, 'floats', 'float: left; clear: both'],
+  [
+    /(?:^|:)(?:columns|break-(?:before|after|inside))-/,
+    'multicol',
+    'columns: 2; break-before: page; break-after: page; break-inside: avoid',
+  ],
+  [/(?:^|:)snap-(?!proximity$)/, 'snap', 'scroll-snap-type: x var(--P-scroll-snap-strictness)'],
+  [
+    /(?:^|:)snap-proximity$/,
+    'snap strict',
+    'scroll-snap-type: x var(--P-scroll-snap-strictness); --P-scroll-snap-strictness: mandatory',
+  ],
+];
+const targeted = (c: string) => TARGETED.find(([re]) => re.test(c));
+const altSheet = (layer: string, system: System) => {
+  const p = (css: string) => css.replaceAll('--P-', prefix[system]);
+  const extra = TARGETED.map(([, name, css]) => {
+    const sel = `.alt.${name.replace(' ', '.')}`;
+    return `${sel}, ${sel}::before { ${p(css)} }`;
+  }).join(' ');
+  return `@layer ${layer} { .alt, .alt::before { ${p(ALT)} } ${extra} .alt-child { ${p(ALT_CHILD)} } }`;
+};
 const layers: Record<System, string> = { ours: 'bs.components', tailwind: 'components' };
 
 const placeholder = /(?:^|:)placeholder-/;
@@ -231,16 +271,13 @@ function effects(list: string[], width: number): Record<System, Effect[]> {
           probe('alt'),
           probe('', 'input'),
           probe('alt', 'input'),
-          probe('alt stops'),
           probe('', 'div', ''),
           probe('alt', 'div', 'alt-child'),
+          ...TARGETED.map(([, name]) => probe(`alt ${name}`)),
         ],
         probes: list.map((c) => {
           const kids = (k: string) => (hasChildren(c) ? k : undefined);
-          return [
-            probe(c, tag(c), kids('')),
-            probe(`alt ${stops.test(c) ? 'stops ' : ''}${c}`, tag(c), kids('alt-child')),
-          ];
+          return [probe(c, tag(c), kids('')), probe(`alt ${targeted(c)?.[1] ?? ''} ${c}`, tag(c), kids('alt-child'))];
         }),
       };
     }
@@ -254,8 +291,8 @@ function effects(list: string[], width: number): Record<System, Effect[]> {
         return props.map((p) => s.getPropertyValue(p));
       };
       const bases = plain.map((el) => [read(el), read(el, '::before'), read(el, '::placeholder')]);
-      const [, , input, altInput, altStops] = bases;
-      const childBases = plain.slice(5).map((el) => [...el.children].map((kid) => read(kid)));
+      const [, , input, altInput] = bases;
+      const childBases = plain.slice(4, 6).map((el) => [...el.children].map((kid) => read(kid)));
       out[system] = probes.map((els, i) => {
         const effect: Effect = {};
         const diff = (now: string[], was: string[], prefix: string) => {
@@ -263,7 +300,8 @@ function effects(list: string[], width: number): Record<System, Effect[]> {
         };
         els.forEach((el, k) => {
           const cls = list[i] as string;
-          const [base, baseBefore] = (k && stops.test(cls) ? altStops : bases[k]) as string[][];
+          const t = k ? TARGETED.indexOf(targeted(cls) as (typeof TARGETED)[number]) : -1;
+          const [base, baseBefore] = bases[t >= 0 ? 6 + t : k] as string[][];
           const prefix = k ? 'alt ' : '';
           if (readsPlaceholder && placeholder.test(cls)) {
             const [inputBase, , inputPlaceholder] = (k ? altInput : input) as string[][];
