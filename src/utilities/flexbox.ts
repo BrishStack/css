@@ -72,5 +72,22 @@ export function flexbox(r: Registry): void {
     'normal start end center between around evenly baseline stretch center-safe end-safe',
   );
 
+  // `content-*` is also the `content` property: arbitrary values and `none`, through Tailwind's --tw-content.
+  r.staticUtility('content-none', [
+    ['--bs-content', 'none'],
+    ['content', 'none'],
+  ]);
+  r.functionalUtility(
+    'content',
+    (c) =>
+      c.value?.kind === 'arbitrary'
+        ? [
+            ['--bs-content', c.value.value],
+            ['content', 'var(--bs-content)'],
+          ]
+        : null,
+    { atProperties: ['--bs-content'] },
+  );
+
   lengths(r, { gap: ['gap'], 'gap-x': ['column-gap'], 'gap-y': ['row-gap'] }, { keywords: { px: '1px' } }, SAMPLE);
 }

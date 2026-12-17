@@ -19,7 +19,7 @@ export function colors(r: Registry): void {
       const out = color(c, theme);
       return out ? [['color', out]] : null;
     },
-    { modifier: true, values: [...keys('--text'), ...sample] },
+    { modifier: true, values: [...keys('--text').filter((k) => !k.startsWith('shadow-')), ...sample] },
   );
 
   // Colour only: any arbitrary value is a colour, as in Tailwind.
@@ -45,25 +45,25 @@ export function colors(r: Registry): void {
   r.staticUtility('fill-none', [['fill', 'none']]);
   r.staticUtility('stroke-none', [['stroke', 'none']]);
 
-  // A colour, or another value Tailwind gives elsewhere: only `stroke` widths are here yet.
+  // A colour or a width: stroke widths are numbers, decoration thicknesses pixels.
   // outline, ring and ring-offset are in edges.ts.
-  const either: Record<string, string> = {
-    stroke: 'stroke',
-    decoration: 'text-decoration-color',
+  const either: Record<string, [color: string, width: string, unit: string]> = {
+    stroke: ['stroke', 'stroke-width', ''],
+    decoration: ['text-decoration-color', 'text-decoration-thickness', 'px'],
   };
-  for (const [root, prop] of Object.entries(either))
+  for (const [root, [prop, width, unit]] of Object.entries(either))
     r.functionalUtility(
       root,
       (c, theme) => {
         const v = c.value;
         if (!v) return null;
         if (v.kind === 'arbitrary' ? !isColor(v) : isInteger(v.value)) {
-          if (root !== 'stroke' || c.modifier) return null; // shortcut: decoration thickness is M2 Task 6
-          return [['stroke-width', v.value]];
+          if (c.modifier) return null;
+          return [[width, v.kind === 'arbitrary' ? v.value : `${v.value}${unit}`]];
         }
         const out = color(c, theme);
         return out ? [[prop, out]] : null;
       },
-      { modifier: true, values: root === 'stroke' ? [...sample, '0', '1', '2'] : sample },
+      { modifier: true, values: [...sample, '0', '1', '2'] },
     );
 }

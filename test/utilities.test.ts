@@ -132,7 +132,20 @@ const edges =
   -col-(--x) col-1.5 col-span-0 col-span-13 -col-span-2 col-span-[2] col-span-(--x) -col-span-full col-start-0
   col-start-14 -col-end-13 -col-start-auto col-start-[3] row-[1/3] row-1/3 -row-4 row-span-[2] row-end-toString
   auto-cols-0 auto-cols-1 auto-cols-1.5 auto-cols-0.3 auto-rows-px -auto-cols-2 auto-cols-[10px] auto-cols-(--y)
-  auto-rows-constructor grid-flow-foo place-self-foo justify-items-baseline`.split(/\s+/);
+  auto-rows-constructor grid-flow-foo place-self-foo justify-items-baseline
+  indent-[3px] -indent-[3px] -indent-0 -indent-px indent-1.3 indent-(--x) indent-1/2 line-clamp-0 line-clamp-[7]
+  line-clamp-(--x) line-clamp-1.5 -line-clamp-2 list-[upper-roman] list-(--x) list-image-[url(x.png)] list-image-(--x)
+  list-image-foo list-foo align-[4px] align-(--x) align-foo tab-3 tab-0 tab-[13] tab-(--x) tab-1.5 -tab-2
+  underline-offset-3 -underline-offset-0 -underline-offset-auto underline-offset-[3px] -underline-offset-[3px]
+  underline-offset-1.5 underline-offset-(--x) decoration-3 decoration-1.5 decoration-[3px]
+  decoration-[length:var(--x)] decoration-(--x) decoration-[wavy] decoration-2/50 -decoration-2 content-[x]
+  content-["a;b}"] content-['x'] content-(--x) content-[attr(x)] content-foo content-none/50 text-shadow
+  text-shadow-[0_0_2px_red] text-shadow-[0_0_2px_red,0_1px_red] text-shadow-[2px_2px] text-shadow-[inherit]
+  text-shadow-[none] text-shadow-[var(--x)] text-shadow-(--x)
+  text-shadow-[red] text-shadow-sm/50 text-shadow-sm/[0.3] text-shadow-2xs/7.5 text-shadow-[0_0_2px_red]/50
+  text-shadow-[0_0_2px_currentcolor]/50 text-shadow-red-500/50 text-shadow-black/50 text-shadow-none/50
+  text-shadow-inherit/50 text-shadow-sm/foo -text-shadow-sm tabular-nums/50 -ordinal ordinal-x shadow-[inherit]
+  shadow-[2px_2px]`.split(/\s+/);
 
 describe('parity with Tailwind 4.3.5', () => {
   const classes = [...new Set([...registry.list(), ...edges])];

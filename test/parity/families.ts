@@ -156,4 +156,16 @@ export const ENABLED: readonly string[] = [
   'row',
   'auto',
   'place',
+  // M2 Task 6: typography extras.
+  'indent',
+  'line-clamp',
+  'list',
+  'font-variant',
+  'antialiased',
+  'subpixel',
+  'hyphens',
+  'tab',
+  'align',
+  'wrap',
+  'text-shadow',
 ];

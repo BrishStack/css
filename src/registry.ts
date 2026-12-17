@@ -80,6 +80,13 @@ export const AT_PROPERTIES: Record<string, string> = {
   '--bs-gradient-via-position': none('--bs-gradient-via-position', '<length-percentage>', '50%'),
   '--bs-gradient-to-position': none('--bs-gradient-to-position', '<length-percentage>', '100%'),
   '--bs-scroll-snap-strictness': none('--bs-scroll-snap-strictness', '*', 'proximity'),
+  '--bs-ordinal': none('--bs-ordinal'),
+  '--bs-slashed-zero': none('--bs-slashed-zero'),
+  '--bs-numeric-figure': none('--bs-numeric-figure'),
+  '--bs-numeric-spacing': none('--bs-numeric-spacing'),
+  '--bs-numeric-fraction': none('--bs-numeric-fraction'),
+  '--bs-text-shadow-color': none('--bs-text-shadow-color'),
+  '--bs-text-shadow-alpha': none('--bs-text-shadow-alpha', '<percentage>', '100%'),
 };
 
 export class Registry {

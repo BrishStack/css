@@ -86,7 +86,10 @@ export function compile(css: string, options: CompileOptions = {}): CompileResul
       sortedBy = marker(p);
       return sortedBy ? v : p;
     });
-    rule.declarations = rule.declarations.filter(([p]) => !marker(p));
+    // before: writes content first; a utility's own (content-none) overrides it, as Tailwind's second one does:
+    // only the last is written, though both count in the sort key above, as in Tailwind
+    const content = rule.declarations.map(([p]) => p).lastIndexOf('content');
+    rule.declarations = rule.declarations.filter(([p], i) => !marker(p) && (p !== 'content' || i === content));
     for (const text of registry.atProperties(c, theme)) atProperties.add(text);
     for (const name of rule.atProperties ?? []) atProperties.add(AT_PROPERTIES[name] as string);
     let mask = 0n;

@@ -132,6 +132,17 @@ const ALT = [
   'grid-auto-flow:column',
   'justify-items:center',
   'justify-self:center',
+  'text-indent:3px',
+  'vertical-align:top',
+  'text-decoration-style:dotted',
+  'text-decoration-thickness:3px',
+  'text-underline-offset:3px',
+  '-webkit-hyphens:none',
+  'hyphens:none',
+  'tab-size:3',
+  'font-variant-numeric:tabular-nums',
+  '-webkit-font-smoothing:antialiased',
+  '-moz-osx-font-smoothing:grayscale',
   // Composition variables, read below, so a class that sets only one has an effect. `--P-` is each system's prefix.
   '--P-gradient-position:to right',
   '--P-gradient-from:rgb(7, 8, 9)',
@@ -143,6 +154,8 @@ const ALT = [
   '--P-gradient-via-stops:var(--P-gradient-position), var(--P-gradient-from) var(--P-gradient-from-position), var(--P-gradient-via) var(--P-gradient-via-position), var(--P-gradient-to) var(--P-gradient-to-position)',
   '--P-gradient-stops:var(--P-gradient-via-stops)',
   '--P-shadow-color:rgb(7, 8, 9)',
+  '--P-text-shadow-color:rgb(7, 8, 9)',
+  'text-shadow:3px 3px 3px var(--P-text-shadow-color, rgb(4, 5, 6))',
   '--P-ring-color:rgb(7, 8, 9)',
   '--P-ring-offset-color:rgb(7, 8, 9)',
   '--P-inset-ring-color:rgb(7, 8, 9)',
@@ -173,7 +186,8 @@ const prefix: Record<System, string> = { ours: '--bs-', tailwind: '--tw-' };
  * - a gradient on every ALT probe makes Chromium's computed style very slow;
  * - a float blockifies `display`, so `block` would show no effect;
  * - multi-column and snap containers on every probe make WebKit very slow;
- * - snap-proximity needs a strictness other than the initial proximity.
+ * - snap-proximity needs a strictness other than the initial proximity;
+ * - list styles (an image) and content on every probe and its ::before cost the browsers too much memory.
  */
 const TARGETED: [test: RegExp, name: string, styles: string][] = [
   [/(?:^|:)(?:(?:from|via|to)-|bg-none$)/, 'stops', 'background-image: linear-gradient(var(--P-gradient-stops))'],
@@ -183,6 +197,8 @@ const TARGETED: [test: RegExp, name: string, styles: string][] = [
     'multicol',
     'columns: 2; break-before: page; break-after: page; break-inside: avoid',
   ],
+  [/(?:^|:)list-/, 'lists', 'list-style: inside square linear-gradient(red, red)'],
+  [/(?:^|:)content-none$/, 'content', 'content: "x"'],
   [/(?:^|:)snap-(?!proximity$)/, 'snap', 'scroll-snap-type: x var(--P-scroll-snap-strictness)'],
   [
     /(?:^|:)snap-proximity$/,
@@ -522,11 +538,11 @@ describe('parity with Tailwind', () => {
         ['tailwind', t],
       ] as const) {
         const base = sorted(rulesFor(system, m[2] as string).flatMap((r) => declarations(r.styles, system)));
-        // before: adds only `content`, so the pseudo-element exists
+        // before: adds only `content`, so the pseudo-element exists; a class's own content (content-none) stays
         const has = sorted(
           rules
             .flatMap((r) => declarations(r.styles, system))
-            .filter((d) => m[1] !== 'before' || !d.startsWith('content:')),
+            .filter((d) => m[1] !== 'before' || !d.startsWith('content:') || base.includes(d)),
         );
         if (JSON.stringify(base) !== JSON.stringify(has))
           problems.push(`${cls} (${system}): ${has.join('; ')} instead of ${base.join('; ')}`);

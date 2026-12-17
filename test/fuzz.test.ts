@@ -153,6 +153,17 @@ const SHAPES: ((p: string) => string)[] = [
   (p) => `col-span-[${p}]`,
   (p) => `-col-start-[${p}]`,
   (p) => `grid-cols-${p}`,
+  // typography extras; content-[…] is above
+  (p) => `-indent-[${p}]`,
+  (p) => `line-clamp-[${p}]`,
+  (p) => `list-[${p}]`,
+  (p) => `list-image-[${p}]`,
+  (p) => `before:content-['${p}']`,
+  (p) => `-underline-offset-[${p}]`,
+  (p) => `decoration-[${p}]`,
+  (p) => `text-shadow-[${p}]/[${p}]`,
+  (p) => `tab-[${p}]`,
+  (p) => `align-[${p}]`,
 ];
 
 it('never lets a hostile class escape its declaration (20,000 seeded cases)', () => {
