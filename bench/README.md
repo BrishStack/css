@@ -6,8 +6,8 @@ Reproduce: `npm ci && npm run build && npm run bench`. `npm run size` prints the
 
 ## Inputs
 
-- small: every class in the registry (877).
-- large: the registry times the variants `''`, `hover:`, `md:`, `dark:`, `md:hover:` (4,385).
+- small: every class in the registry (2,421).
+- large: the registry times the variants `''`, `hover:`, `md:`, `dark:`, `md:hover:` (12,105).
 - unknown-heavy: large plus 5,000 seeded nonsense words. Both engines get the same list.
 
 ## Timing (reported, not gated)
@@ -25,15 +25,16 @@ Below 1 means we are faster on that machine. Timings are reported; a regression 
 
 Both outputs are minified with esbuild (our `compile` gets `minify: false`), then gzipped at level 9. The gate passes when ours is at most Tailwind's on small and on large. Also recorded, not gated: our own `minify: true` output, and Tailwind's raw output.
 
-`layerGzip` in results.json splits each output into buckets, each esbuild-minified and gzipped on its own: `theme`, `base`, `utilities`, `properties` (every `@property` rule, taken out of whatever layer holds it), and `propertiesFallback` (Tailwind's `@layer properties` block of `initial` fallbacks, which we do not emit). `layerNotes` records the `@property` count (18 in each engine), the contents of any `other` bucket (empty for both), and the colour-variable measurement below.
+`layerGzip` in results.json splits each output into buckets, each esbuild-minified and gzipped on its own: `theme`, `base`, `utilities`, `properties` (every `@property` rule, taken out of whatever layer holds it), `propertiesFallback` (Tailwind's `@layer properties` block of `initial` fallbacks, which we do not emit), and `other` (`@keyframes` rules). `layerNotes` records the `@property` count (77 in each engine), the `@keyframes` in `other` (189 B in each), and the colour-variable measurement below.
 
 What the numbers on large show:
 
-- `properties`: parity. Both emit the same 18 `@property` rules (251 B ours, 249 B Tailwind).
-- `utilities`: parity, ours about 61 B bigger.
-- `theme`: ours is 1,950 B against 3,558 B. 244 colour variables each. Their gzip as a block of their own is 4.77 B per variable for ours against 11.34 B for Tailwind's, and the rest of the theme layer is the same size (755 B against 753 B). So the theme difference is the colour values, measured; the likely reason is our palette's shorter notation, which this benchmark does not isolate further.
-- `base`: ours is 784 B against 1,289 B. Our preflight is smaller, partly because it is incomplete. Preflight rules Tailwind has that ours lacks today: `hr`, `abbr[title]`, `small`, `sub`/`sup`, `progress`, `summary`, the WebKit date/time and search fixes, the button appearance reset, the placeholder `color-mix` fallback, `:-moz-focusring`, `:-moz-ui-invalid`, and the spin buttons. They are planned for milestone 2, and the base layer will grow when they land.
-- `propertiesFallback`: Tailwind only, 288 B that ours does not have.
+- `properties`: parity (77 `@property` rules: 632 B ours, 614 B Tailwind).
+- `utilities`: parity (105,072 B ours, 106,753 B Tailwind).
+- `theme`: ours is 2,261 B against 3,871 B. 244 colour variables each. Their gzip as a block of their own is 4.77 B per variable for ours against 11.34 B for Tailwind's, and the rest of the theme layer is the same size (1,057 B against 1,055 B).
+- `base`: ours is 1,120 B against 1,289 B. Our preflight is smaller, partly because it is incomplete. Preflight rules Tailwind has that ours lacks today are planned for milestone 3, and the base layer will grow when they land.
+- `propertiesFallback`: Tailwind only, 617 B that ours does not have.
+- `other`: parity (189 B each for `@keyframes`).
 
 ### Results
 
@@ -41,10 +42,10 @@ Apple M1, Node 26, tailwindcss 4.3.5, median (min-max across 5 passes); the sour
 
 | input | classes | ours / Tailwind, setup included | ours / Tailwind, cold build only | incremental, ours / warm Tailwind |
 |---|---|---|---|---|
-| small | 877 | 0.38x (0.26-0.41) | 0.52x (0.40-0.71) | 1.47x (1.08-2.11) |
-| large | 4,385 | 0.41x (0.40-0.44) | 0.42x (0.41-0.46) | 1.33x (1.28-1.39) |
-| unknown-heavy | 9,385 | 0.42x (0.40-0.45) | 0.43x (0.41-0.48) | 1.39x (1.32-1.50) |
+| small | 2,421 | 0.61x (0.56-0.64) | 0.69x (0.64-0.75) | 2.80x (2.60-2.98) |
+| large | 12,105 | 0.54x (0.52-0.56) | 0.53x (0.52-0.58) | 1.34x (1.32-1.38) |
+| unknown-heavy | 17,105 | 0.53x (0.45-0.54) | 0.52x (0.47-0.59) | 1.39x (1.37-1.47) |
 
-Incremental, in words: about 1.3x on large (up to 1.39x), 1.5x on small, 1.4x on unknown-heavy. We are slower there today.
+Incremental, in words: about 1.34x on large (up to 1.38x), 2.80x on small, 1.39x on unknown-heavy. We are slower there today.
 
-Size, gzip level 9 after esbuild minify (gated): small 9,310 B ours against 11,519 B Tailwind; large 35,178 B against 37,402 B.
+Size, gzip level 9 after esbuild minify (gated): small 24,739 B ours against 27,177 B Tailwind; large 109,100 B against 113,007 B.

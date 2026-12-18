@@ -17,7 +17,7 @@
 
 ## Layers
 
-Output is in four layers, declared first: `bs.base, bs.theme, bs.components, bs.utilities`. Base holds the preflight, theme holds only the variables the classes used, and utilities holds the rules. `bs.components` is declared and empty, so your own CSS can sit there. `@property` rules sit in the base layer.
+Output is in four layers, declared first: `bs.base, bs.theme, bs.components, bs.utilities`. Base holds the preflight, theme holds only the variables the classes used, and utilities holds the rules. `bs.components` is declared and empty, so your own CSS can sit there. `@property` rules sit in the base layer; used `@keyframes` (from `KEYFRAMES` in `src/utilities/motion.ts`) are emitted once each at the top level after the layers.
 
 ## Sort order
 

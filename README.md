@@ -4,13 +4,13 @@ Tailwind's vocabulary, in one small TypeScript engine with zero dependencies: cl
 
 ## Status
 
-Milestone 1 of 6. Not published.
+Milestone 2 of 10. Not published.
 
 | Works today | Not yet |
 |---|---|
-| The core utility families: layout, flexbox, spacing, sizing, typography, colour, borders, effects (877 classes) | The full Tailwind vocabulary |
-| The core variants: state and structural pseudo-classes, `before`, `after`, `placeholder`, `sm` to `2xl`, `max-*`, `dark` | Arbitrary and bracketed variants (milestone 2) |
-| `@theme` overrides, with only the used variables emitted | The build command |
+| The common Tailwind 4.3.5 vocabulary: layout, flexbox, grid, spacing, sizing, typography, colour, backgrounds & gradients, borders & logical edges, effects & shadows, transforms, transitions, animations, filters, backdrop filters, and blend modes (14,669 / 23,286 classes, 63.0%) | The remaining rare families (masks, scrollbars, etc.) |
+| The core variants: state and structural pseudo-classes, `before`, `after`, `placeholder`, `sm` to `2xl`, `max-*`, `dark` | Full variant set and arbitrary variants (milestone 3) |
+| `@theme` overrides and `@keyframes` emission, with only used variables and animations emitted | The full preflight, `@utility`, and build command |
 | The programmatic `compile()` | The Vite plugin, the browser runtime, class merging |
 
 ## Quick example
@@ -48,9 +48,9 @@ const { css, classes, warnings } = compile('@import "@brishstack/css";\n@theme {
 
 ### Parity
 
-`test/browser/parity.test.ts` compiles every class in the registry (877), plus its `hover:`, `md:`, `dark:` and `before:` forms (4,385 classes), with our engine and with Tailwind 4.3.5. It loads both sheets in Chromium, Firefox and WebKit and compares computed styles. Each class must declare the same properties and have the same computed effect.
+`test/browser/parity.test.ts` compiles every Tailwind 4.3.5 class in the enabled families (14,669 base classes), plus its `hover:`, `md:`, `dark:` and `before:` forms (72,691 classes), with our engine and with Tailwind 4.3.5. It loads both sheets in Chromium, Firefox and WebKit and compares computed styles. Each class must declare the same properties and have the same computed effect.
 
-The exception is colour values: our palette is our own, so for colour-valued properties only the property set must match (except `current`, `inherit`, `transparent`, `black` and `white`, which must match exactly). Shadows are compared without their colours. Custom property names differ by design (`--bs-*` against `--tw-*`). The list of other known differences, `test/parity/known.ts`, is empty.
+The exception is colour values: our palette is our own, so for colour-valued properties only the property set must match (except `current`, `inherit`, `transparent`, `black` and `white`, which must match exactly). Shadows, gradients and filters are compared without their colours. Custom property names differ by design (`--bs-*` against `--tw-*`). Unavoidable engine/browser differences are listed with reasons in `test/parity/known.ts`.
 
 ### Size
 
@@ -58,21 +58,23 @@ Both outputs minified with esbuild, then gzipped at level 9. The size gate passe
 
 | input | ours | Tailwind |
 |---|---|---|
-| small (877 classes) | 9,310 B | 11,519 B |
-| large (4,385 classes) | 35,178 B | 37,402 B |
+| small (2,421 classes) | 24,739 B | 27,177 B |
+| large (12,105 classes) | 109,100 B | 113,007 B |
 
 Where the difference comes from, on large (gzip, per layer):
 
 | layer | ours | Tailwind |
 |---|---|---|
-| utilities | 32,205 B | 32,144 B |
-| theme | 1,950 B | 3,558 B |
-| base | 784 B | 1,289 B |
-| properties fallback | none | 288 B |
+| utilities | 105,072 B | 106,753 B |
+| theme | 2,261 B | 3,871 B |
+| base | 1,120 B | 1,289 B |
+| properties | 632 B | 614 B |
+| properties fallback | none | 617 B |
+| other (`@keyframes`) | 189 B | 189 B |
 
-- Utilities are at parity.
+- Utilities, `@property` rules (77 each) and `@keyframes` are at parity.
 - The theme difference is the colour values: 244 colour variables each, ours at 4.77 B each (gzip, as a block) against 11.34 B.
-- The base layer is smaller because our preflight is incomplete. It will grow in milestone 2.
+- The base layer is smaller because our preflight is incomplete. It will grow in milestone 3.
 
 ### Build time
 
@@ -80,10 +82,10 @@ One cold full build of a fixed list of classes, on one machine (Apple M1, Node 2
 
 | input | classes | setup included | cold build only |
 |---|---|---|---|
-| small | 877 | 0.38x (0.26-0.41) | 0.52x (0.40-0.71) |
-| large | 4,385 | 0.41x (0.40-0.44) | 0.42x (0.41-0.46) |
+| small | 2,421 | 0.61x (0.56-0.64) | 0.69x (0.64-0.75) |
+| large | 12,105 | 0.54x (0.52-0.56) | 0.53x (0.52-0.58) |
 
-**Incremental rebuilds are slower than Tailwind today.** We rebuild everything each time and Tailwind reuses its cache: 1.47x (1.08-2.11) on small and 1.33x (1.28-1.39) on large. We make no incremental or watch-mode speed claim.
+**Incremental rebuilds are slower than Tailwind today.** We rebuild everything each time and Tailwind reuses its cache: 2.80x (2.60-2.98) on small and 1.34x (1.32-1.38) on large. We make no incremental or watch-mode speed claim.
 
 ### A note on speed
 
