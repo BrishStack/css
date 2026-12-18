@@ -366,14 +366,33 @@ function compare(cls: string, o: Effect, t: Effect): string[] {
   return lines;
 }
 
+const CHUNK = 3000;
+const heapMB = () => {
+  const m = (performance as { memory?: { usedJSHeapSize: number } }).memory;
+  return m ? `${(m.usedJSHeapSize / 1048576).toFixed(1)} MB` : 'n/a';
+};
+
 function mismatches(list: string[], width: number, expectEffect: boolean): string[] {
-  const e = effects(list, width);
-  return list.flatMap((cls, i) => {
-    const [o, t] = [e.ours[i] as Effect, e.tailwind[i] as Effect];
-    const exempt = cls in known || (!readsPlaceholder && placeholder.test(cls));
-    const none = expectEffect && !exempt && !Object.keys(o).length && !Object.keys(t).length;
-    return [...(none ? [`${cls}: no effect in either system against either baseline`] : []), ...compare(cls, o, t)];
-  });
+  const before = heapMB();
+  const out: string[] = [];
+  let chunks = 0;
+  for (let start = 0; start < list.length; start += CHUNK) {
+    chunks++;
+    const chunk = list.slice(start, start + CHUNK);
+    const e = effects(chunk, width);
+    for (let i = 0; i < chunk.length; i++) {
+      const cls = chunk[i] as string;
+      const [o, t] = [e.ours[i] as Effect, e.tailwind[i] as Effect];
+      const exempt = cls in known || (!readsPlaceholder && placeholder.test(cls));
+      const none = expectEffect && !exempt && !Object.keys(o).length && !Object.keys(t).length;
+      if (none) out.push(`${cls}: no effect in either system against either baseline`);
+      out.push(...compare(cls, o, t));
+    }
+  }
+  console.info(
+    `[parity:${server.browser}] width=${width} classes=${list.length} chunks=${chunks} heap: ${before} -> ${heapMB()}`,
+  );
+  return out;
 }
 
 type Rule = { conditions: string[]; selector: string; styles: CSSStyleDeclaration[] };

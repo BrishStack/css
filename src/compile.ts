@@ -87,7 +87,8 @@ export function compile(css: string, options: CompileOptions = {}): CompileResul
       return sortedBy ? v : p;
     });
     // before: writes content first; a utility's own (content-none) overrides it, as Tailwind's second one does:
-    // only the last is written, though both count in the sort key above, as in Tailwind
+    // only the last is written, though both count in the sort key above, as in Tailwind. Deliberately applied to
+    // every rule: a utility writes content at most once, so only a before:/after: rule can hold two today.
     const content = rule.declarations.map(([p]) => p).lastIndexOf('content');
     rule.declarations = rule.declarations.filter(([p], i) => !marker(p) && (p !== 'content' || i === content));
     for (const text of registry.atProperties(c, theme)) atProperties.add(text);

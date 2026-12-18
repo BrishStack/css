@@ -28,21 +28,41 @@ function withAlpha(c: string, alpha: string): string {
   return a === '100%' ? c : `color-mix(in oklab, ${c} ${a}, transparent)`;
 }
 
+const KEYWORDS = new Set(['inset', 'inherit', 'initial', 'revert', 'unset']);
+const MATH = new Set(['calc', 'clamp', 'max', 'min', '--spacing']);
+const COLOR_FNS = new Set(
+  'color color-mix contrast-color device-cmyk hsl hsla hwb lab lch light-dark oklab oklch rgb rgba --alpha'.split(' '),
+);
+
 /**
- * Wrap each layer's colour in var(--bs-shadow-color, …), as Tailwind does; currentcolor when a layer has
- * none. With an alpha, the fallback colour takes it.
+ * Wrap each layer's colour in var(--bs-shadow-color, …), as Tailwind's shadow colour rule does. With an alpha,
+ * the fallback colour takes it. In order: keywords are skipped; numbers and math are offsets; the first colour is
+ * wrapped; with no colour, fewer than 2 offsets leave the layer as written, no other word appends currentcolor,
+ * and exactly one other word (a var()) is wrapped; more are left as written.
  */
 function colorable(shadow: string, alpha?: string, variable = '--bs-shadow-color'): string {
   const wrap = (c: string) => `var(${variable}, ${alpha ? withAlpha(c, alpha) : c})`;
   return split(shadow, ',')
     .map((layer) => {
       const parts = split(layer, ' ');
-      // a layer without offsets (`var(--x)`, `inherit`) is left as written, as Tailwind does
-      if (!parts.some((p) => /^[-+.\d]|^calc\(/.test(p))) return layer;
-      let i = parts.length - 1;
-      while (i >= 0 && (parts[i] === 'inset' || /^[-+.\d]|^calc\(/.test(parts[i] as string))) i--;
-      if (i < 0) return `${layer} ${wrap('currentcolor')}`;
-      parts[i] = wrap(parts[i] as string);
+      let offsets = 0;
+      const others: number[] = [];
+      for (const [i, part] of parts.entries()) {
+        const p = part.toLowerCase();
+        if (KEYWORDS.has(p)) continue;
+        const fn = /^([\w-]+)\(/.exec(p)?.[1];
+        // shortcut: a plain word but none is a colour where Tailwind checks the named colours; fine for valid shadows
+        if (fn ? COLOR_FNS.has(fn) : p[0] === '#' || (/^[a-z]+$/.test(p) && p !== 'none')) {
+          parts[i] = wrap(part);
+          return parts.join(' ');
+        }
+        if (fn ? MATH.has(fn) : /^-?(?:\d+|\.\d+)/.test(p)) offsets++;
+        else others.push(i);
+      }
+      if (offsets < 2) return layer;
+      if (!others.length) return `${layer} ${wrap('currentcolor')}`;
+      if (others.length > 1) return layer;
+      parts[others[0] as number] = wrap(parts[others[0] as number] as string);
       return parts.join(' ');
     })
     .join(', ');

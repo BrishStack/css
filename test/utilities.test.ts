@@ -145,7 +145,11 @@ const edges =
   text-shadow-[red] text-shadow-sm/50 text-shadow-sm/[0.3] text-shadow-2xs/7.5 text-shadow-[0_0_2px_red]/50
   text-shadow-[0_0_2px_currentcolor]/50 text-shadow-red-500/50 text-shadow-black/50 text-shadow-none/50
   text-shadow-inherit/50 text-shadow-sm/foo -text-shadow-sm tabular-nums/50 -ordinal ordinal-x shadow-[inherit]
-  shadow-[2px_2px]`.split(/\s+/);
+  shadow-[2px_2px] shadow-[var(--a)_var(--b)_red] shadow-[inset_var(--x)_red] shadow-[var(--a)_var(--b)_#000]
+  shadow-[1px_var(--x)] shadow-[0_0_var(--a)_var(--b)] shadow-[var(--x),inherit] shadow-[var(--x)]
+  text-shadow-[var(--a)_var(--b)_red] text-shadow-[inset_var(--x)_red] text-shadow-[var(--a)_var(--b)_#000]
+  text-shadow-[1px_var(--x)] text-shadow-[0_0_var(--a)_var(--b)] text-shadow-[var(--x),inherit] text-shadow-[var(--x)]
+  text-shadow-[inherit]`.split(/\s+/);
 
 describe('parity with Tailwind 4.3.5', () => {
   const classes = [...new Set([...registry.list(), ...edges])];
