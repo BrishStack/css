@@ -23,11 +23,12 @@ function print(b: Block, minify: boolean, pad: string): string {
   return `${pad}${b.head} {\n${lines.join('\n')}\n${pad}}`;
 }
 
-/** Writes `hoisted`, the layer order statement, then each non-empty block; `rest` follows unchanged. */
-export function emit(hoisted: string[], layers: Block[], rest: string[], minify: boolean): string {
+/** Writes `hoisted`, the layer order statement, then each non-empty block; `after` and `rest` follow. */
+export function emit(hoisted: string[], layers: Block[], rest: string[], minify: boolean, after: Block[] = []): string {
   const order = layers.map((l) => l.head.replace(/^@layer /, ''));
   const out = [...hoisted, `@layer ${order.join(minify ? ',' : ', ')};`];
   for (const l of layers) if (!empty(l)) out.push(print(l, minify, ''));
+  for (const b of after) if (!empty(b)) out.push(print(b, minify, ''));
   // `<\/style` means the same in CSS, and keeps the output safe to inline in a <style> element.
   const css = [...out, ...rest].join(minify ? '' : '\n').replace(/<\/(style)/gi, '<\\/$1');
   return minify ? css : `${css}\n`;

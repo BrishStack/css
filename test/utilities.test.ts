@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { compile as twCompile } from 'tailwindcss';
 import { beforeAll, describe, expect, it } from 'vitest';
+import { compile } from '../src/compile.js';
 import { parseClass } from '../src/parse.js';
 import { type Declaration, isAtRule, SORT } from '../src/registry.js';
 import { defaultTheme } from '../src/theme/defaults.js';
@@ -149,7 +150,14 @@ const edges =
   shadow-[1px_var(--x)] shadow-[0_0_var(--a)_var(--b)] shadow-[var(--x),inherit] shadow-[var(--x)]
   text-shadow-[var(--a)_var(--b)_red] text-shadow-[inset_var(--x)_red] text-shadow-[var(--a)_var(--b)_#000]
   text-shadow-[1px_var(--x)] text-shadow-[0_0_var(--a)_var(--b)] text-shadow-[var(--x),inherit] text-shadow-[var(--x)]
-  text-shadow-[inherit]`.split(/\s+/);
+  text-shadow-[inherit] translate-[10px] -translate-[10px] translate-x-[10px] translate-z-[10px] rotate-[30deg]
+  -rotate-[30deg] rotate-x-[30deg] -rotate-x-[30deg] scale-[1.5] -scale-[1.5] scale-x-[1.5] skew-[10deg]
+  -skew-[10deg] skew-x-[10deg] transform transform-[scale(1.5)] origin-[50%_50%] perspective-[500px]
+  perspective-origin-[50%_50%] transition transition-[width,height] duration-[250ms] delay-[250ms]
+  ease-[cubic-bezier(0.1,0.7,1.0,0.1)] animate-[wiggle_1s_ease-in-out_infinite] will-change-[top,left]
+  translate-3d-4 scale-3d-4 rotate-foo rotate-x-foo scale-foo scale-x-foo skew-foo transform-foo origin-foo
+  perspective-foo duration-foo duration-initial-4 delay-foo ease-foo ease-initial-4 ease-linear-4 animate-foo
+  will-change-foo transition-foo`.split(/\s+/);
 
 describe('parity with Tailwind 4.3.5', () => {
   const classes = [...new Set([...registry.list(), ...edges])];
@@ -210,5 +218,16 @@ describe('Registry', () => {
     const theme = new Theme(defaultTheme).extend([['--color-brand', '#f00']]);
     expect(ours('bg-brand', theme)).toEqual([['background-color', 'var(--color-brand)']]);
     expect(ours('bg-brand')).toBeNull();
+  });
+
+  it('emits @keyframes once per used animation at the top level after layers', () => {
+    const spin = compile('@import "@brishstack/css";', { candidates: ['animate-spin', 'hover:animate-spin'] }).css;
+    expect(spin.match(/@keyframes spin/g)).toHaveLength(1);
+    expect(spin.indexOf('@keyframes spin')).toBeGreaterThan(spin.indexOf('@layer bs.utilities'));
+    expect(spin).not.toContain('@keyframes bounce');
+    expect(compile('@import "@brishstack/css";', { candidates: ['animate-none'] }).css).not.toContain('@keyframes');
+    expect(compile('@import "@brishstack/css";', { candidates: ['animate-[spin_2s_linear_infinite]'] }).css).toContain(
+      '@keyframes spin',
+    );
   });
 });

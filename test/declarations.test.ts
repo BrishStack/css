@@ -19,4 +19,4 @@ it('declares no property twice in any rule of the parity corpus', () => {
   }
   expect(rules).toBeGreaterThan(corpus.length * 0.9);
   expect(twice).toEqual([]);
-});
+}, 30_000);

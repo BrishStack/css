@@ -87,6 +87,19 @@ export const AT_PROPERTIES: Record<string, string> = {
   '--bs-numeric-fraction': none('--bs-numeric-fraction'),
   '--bs-text-shadow-color': none('--bs-text-shadow-color'),
   '--bs-text-shadow-alpha': none('--bs-text-shadow-alpha', '<percentage>', '100%'),
+  '--bs-translate-x': none('--bs-translate-x', '*', '0'),
+  '--bs-translate-y': none('--bs-translate-y', '*', '0'),
+  '--bs-translate-z': none('--bs-translate-z', '*', '0'),
+  '--bs-scale-x': none('--bs-scale-x', '*', '1'),
+  '--bs-scale-y': none('--bs-scale-y', '*', '1'),
+  '--bs-scale-z': none('--bs-scale-z', '*', '1'),
+  '--bs-rotate-x': none('--bs-rotate-x'),
+  '--bs-rotate-y': none('--bs-rotate-y'),
+  '--bs-rotate-z': none('--bs-rotate-z'),
+  '--bs-skew-x': none('--bs-skew-x'),
+  '--bs-skew-y': none('--bs-skew-y'),
+  '--bs-duration': none('--bs-duration'),
+  '--bs-ease': none('--bs-ease'),
 };
 
 export class Registry {

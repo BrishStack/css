@@ -143,6 +143,23 @@ const ALT = [
   'font-variant-numeric:tabular-nums',
   '-webkit-font-smoothing:antialiased',
   '-moz-osx-font-smoothing:grayscale',
+  'transform-origin:10px 10px',
+  'perspective:300px',
+  'perspective-origin:10px 10px',
+  'translate:10px',
+  'scale:2',
+  'rotate:10deg',
+  'transform:translateX(10px)',
+  '--P-rotate-x:rotateX(45deg)',
+  'transform-style:preserve-3d',
+  'transform-box:border-box',
+  'backface-visibility:hidden',
+  'transition-behavior:allow-discrete',
+  '--P-duration:500ms',
+  'transition-duration:var(--P-duration, 150ms)',
+  '--P-ease:linear',
+  'transition-timing-function:var(--P-ease, ease-in)',
+  'will-change:transform',
   // Composition variables, read below, so a class that sets only one has an effect. `--P-` is each system's prefix.
   '--P-gradient-position:to right',
   '--P-gradient-from:rgb(7, 8, 9)',
@@ -198,6 +215,7 @@ const TARGETED: [test: RegExp, name: string, styles: string][] = [
     'columns: 2; break-before: page; break-after: page; break-inside: avoid',
   ],
   [/(?:^|:)list-/, 'lists', 'list-style: inside square linear-gradient(red, red)'],
+  [/(?:^|:)animate-/, 'animate', 'animation: bounce 1s infinite'],
   [/(?:^|:)content-none$/, 'content', 'content: "x"'],
   [/(?:^|:)snap-(?!proximity$)/, 'snap', 'scroll-snap-type: x var(--P-scroll-snap-strictness)'],
   [
@@ -258,6 +276,7 @@ function effects(list: string[], width: number): Record<System, Effect[]> {
   const frame = document.createElement('iframe');
   frame.style.cssText = `border:0;width:${width}px;height:600px`;
   document.body.append(frame);
+  frame.getBoundingClientRect();
   const win = frame.contentWindow as Window & typeof globalThis;
   const doc = frame.contentDocument as Document;
   const out = {} as Record<System, Effect[]>;
@@ -360,7 +379,13 @@ function compare(cls: string, o: Effect, t: Effect): string[] {
     if (!(p in o) || !(p in t))
       lines.push(`${cls} ${p}: ours ${o[p] ?? '(unchanged)'}, tailwind ${t[p] ?? '(unchanged)'}`);
     else if (isColour(prop) && !plainColour.test(cls)) continue;
-    else if (isShadow(prop) ? withoutColours(o[p] as string) !== withoutColours(t[p] as string) : o[p] !== t[p])
+    else if (
+      prop === 'transition-property'
+        ? o[p]?.replaceAll('--bs-', '--P-') !== t[p]?.replaceAll('--tw-', '--P-')
+        : isShadow(prop)
+          ? withoutColours(o[p] as string) !== withoutColours(t[p] as string)
+          : o[p] !== t[p]
+    )
       lines.push(`${cls} ${p}: ours ${o[p]}, tailwind ${t[p]}`);
   }
   return lines;
