@@ -40,7 +40,7 @@ const COLOR_FNS = new Set(
  * wrapped; with no colour, fewer than 2 offsets leave the layer as written, no other word appends currentcolor,
  * and exactly one other word (a var()) is wrapped; more are left as written.
  */
-function colorable(shadow: string, alpha?: string, variable = '--bs-shadow-color'): string {
+export function colorable(shadow: string, alpha?: string, variable = '--bs-shadow-color'): string {
   const wrap = (c: string) => `var(${variable}, ${alpha ? withAlpha(c, alpha) : c})`;
   return split(shadow, ',')
     .map((layer) => {
@@ -69,7 +69,7 @@ function colorable(shadow: string, alpha?: string, variable = '--bs-shadow-color
 }
 
 /** Is an arbitrary shadow value a colour (`shadow-[red]`) rather than a shadow? */
-function isShadowColour(v: Value & { kind: 'arbitrary' }): boolean {
+export function isShadowColour(v: Value & { kind: 'arbitrary' }): boolean {
   if (v.dataType) return v.dataType === 'color';
   // shortcut: a bare word but `none` or a CSS-wide keyword is a named colour, as Tailwind's colour test finds
   const word = /^[a-z]+$/i.test(v.value) && !/^(?:none|inherit|initial|unset|revert)$/.test(v.value);
@@ -77,7 +77,7 @@ function isShadowColour(v: Value & { kind: 'arbitrary' }): boolean {
 }
 
 /** An alpha modifier as Tailwind writes it: `/50` is 50%, `/[0.3]` as given; undefined when not one. */
-const alphaOf = (m: Value | null) =>
+export const alphaOf = (m: Value | null) =>
   m ? (m.kind === 'arbitrary' ? m.value : isMultiple(m.value) ? `${m.value}%` : undefined) : null;
 
 export function effects(r: Registry): void {

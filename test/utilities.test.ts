@@ -17,8 +17,12 @@ const ours = (cls: string, theme = new Theme(defaultTheme)) => {
   return (c && registry.compile(c, theme)?.filter(([p]) => p !== SORT && !isAtRule(p))) ?? null;
 };
 
-// Tailwind's names, renamed to ours. Bootstrap 5 defines --bs-border-style, so ours differs.
-const rename = (s: string) => s.replaceAll('--tw-border-style', '--bs-border-line-style').replaceAll('--tw-', '--bs-');
+// Tailwind's names, renamed to ours. Bootstrap 5 defines --bs-border-style and --bs-backdrop-opacity, so ours differ.
+const rename = (s: string) =>
+  s
+    .replaceAll('--tw-border-style', '--bs-border-line-style')
+    .replaceAll('--tw-backdrop-opacity', '--bs-backdrop-alpha')
+    .replaceAll('--tw-', '--bs-');
 
 const twRoot = resolve('node_modules/tailwindcss');
 const loadStylesheet = async (id: string, base: string) => {
@@ -157,7 +161,13 @@ const edges =
   ease-[cubic-bezier(0.1,0.7,1.0,0.1)] animate-[wiggle_1s_ease-in-out_infinite] will-change-[top,left]
   translate-3d-4 scale-3d-4 rotate-foo rotate-x-foo scale-foo scale-x-foo skew-foo transform-foo origin-foo
   perspective-foo duration-foo duration-initial-4 delay-foo ease-foo ease-initial-4 ease-linear-4 animate-foo
-  will-change-foo transition-foo`.split(/\s+/);
+  will-change-foo transition-foo blur-[2px] blur-foo brightness-[1.2] brightness-foo grayscale-[0.5]
+  grayscale-foo hue-rotate-[45deg] -hue-rotate-[45deg] hue-rotate-foo backdrop-blur-[2px] backdrop-opacity-[0.5]
+  drop-shadow-[0_1px_1px_red] drop-shadow-[0_1px_1px_red]/50 drop-shadow-red-500/50 drop-shadow-inherit/50
+  drop-shadow-sm/foo drop-shadow-foo filter filter-none filter-[blur(2px)] filter-foo backdrop-filter
+  backdrop-filter-none backdrop-filter-[blur(2px)] backdrop-filter-foo backdrop-opacity-foo contrast-[1.2]
+  contrast-foo saturate-foo invert-foo sepia-foo backdrop-blur-foo drop-shadow-none/50 drop-shadow-sm/25
+  drop-shadow-[var(--x)] blur hue-rotate drop-shadow drop-shadow-(--x) drop-shadow-red-500/foo`.split(/\s+/);
 
 describe('parity with Tailwind 4.3.5', () => {
   const classes = [...new Set([...registry.list(), ...edges])];

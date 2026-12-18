@@ -13,6 +13,9 @@ export const known: Record<string, string[]> = {
   // Firefox does not accept text-wrap: pretty: no effect in either system there.
   'text-pretty': [],
   'md:text-pretty': [],
+  // Chromium and Firefox do not accept mix-blend-mode: plus-darker: no effect in either system there.
+  'mix-blend-plus-darker': [],
+  'md:mix-blend-plus-darker': [],
   // No browser accepts break-before/after: all, and Firefox neither avoid-page nor column there: both systems
   // write the same declaration, which has no effect where it is not accepted.
   ...Object.fromEntries(
@@ -36,5 +39,4 @@ export const noBefore = /^-?(?:placeholder|space|divide)-/;
  */
 export const uncompiled: [pattern: RegExp, reason: string][] = [
   [/-(?:mauve|mist|olive|taupe)-\d+$/, "our palette is our own: it has none of Tailwind 4.3's added scales"],
-  [/^bg-blend-/, 'M2 Task 8: blend modes'],
 ];

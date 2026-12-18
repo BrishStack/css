@@ -183,4 +183,16 @@ export const ENABLED: readonly string[] = [
   'ease',
   'animate',
   'will',
+  // M2 Task 8: filters and blend.
+  'blur',
+  'brightness',
+  'contrast',
+  'drop-shadow',
+  'grayscale',
+  'hue',
+  'invert',
+  'saturate',
+  'sepia',
+  'backdrop',
+  'mix',
 ];

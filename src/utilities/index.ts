@@ -4,6 +4,7 @@ import { borders } from './borders.js';
 import { colors } from './color.js';
 import { edges } from './edges.js';
 import { effects } from './effects.js';
+import { filters } from './filters.js';
 import { flexbox } from './flexbox.js';
 import { grid } from './grid.js';
 import { layout } from './layout.js';
@@ -27,6 +28,7 @@ export function createRegistry(): Registry {
     borders,
     edges,
     effects,
+    filters,
     motion,
   ])
     family(r);

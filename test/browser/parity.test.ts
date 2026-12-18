@@ -160,6 +160,16 @@ const ALT = [
   '--P-ease:linear',
   'transition-timing-function:var(--P-ease, ease-in)',
   'will-change:transform',
+  'background-blend-mode:multiply',
+  'mix-blend-mode:multiply',
+  '--P-blur:blur(4px)',
+  '--P-drop-shadow-color:rgb(7, 8, 9)',
+  '--P-drop-shadow-size:drop-shadow(3px 3px 3px var(--P-drop-shadow-color, rgb(4, 5, 6)))',
+  '--P-drop-shadow:var(--P-drop-shadow-size)',
+  'filter:var(--P-blur, ) var(--P-drop-shadow, )',
+  '--P-backdrop-blur:blur(4px)',
+  '-webkit-backdrop-filter:var(--P-backdrop-blur, )',
+  'backdrop-filter:var(--P-backdrop-blur, )',
   // Composition variables, read below, so a class that sets only one has an effect. `--P-` is each system's prefix.
   '--P-gradient-position:to right',
   '--P-gradient-from:rgb(7, 8, 9)',
@@ -255,7 +265,10 @@ const readsPlaceholder = (() => {
 const plainColour = /-(?:current|inherit|transparent|black|white)$/;
 const isColour = (p: string) => /(^|-)color$/.test(p) || p === 'fill' || p === 'stroke';
 // Shadows and gradients: compared with their colours removed.
-const isShadow = (p: string) => /^(?:box-shadow|text-shadow|background-image|text-decoration)$/.test(p);
+const isShadow = (p: string) =>
+  /^(?:box-shadow|text-shadow|background-image|text-decoration|filter|-webkit-backdrop-filter|backdrop-filter)$/.test(
+    p,
+  );
 const withoutColours = (v: string) =>
   v
     .replace(/\b(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch|color)\([^)]*\)/g, 'C')
