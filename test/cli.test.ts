@@ -58,4 +58,19 @@ describe('bscss CLI', () => {
     const missingContent = runCli(['build', 'input.css', '--content', 'nope.html'], dir);
     expect(missingContent.exitCode).toBe(0);
   });
+
+  it('prints config warnings to stderr on invalid @components rules', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'bscss-cli-warn-'));
+    dirs.push(dir);
+    writeFileSync(
+      join(dir, 'input.css'),
+      '@import "@brishstack/css";\n@components {\n  .a, .b { color: red; }\n  .card:hover { color: blue; }\n}\n',
+    );
+    writeFileSync(join(dir, 'index.html'), '<div class="a card"></div>');
+
+    const res = runCli(['build', 'input.css'], dir);
+    expect(res.exitCode).toBe(0);
+    expect(res.stderr).toContain('Warning: Invalid @components rule ".a, .b"');
+    expect(res.stderr).toContain('Warning: Invalid @components rule ".card:hover"');
+  });
 });

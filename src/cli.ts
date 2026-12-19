@@ -130,7 +130,8 @@ export function runCli(argv: string[], cwd = process.cwd()): CliResult {
       }
     }
     /* v8 ignore stop */
-    return { exitCode: 0, stdout: output, stderr: '' };
+    const warnings = cfg.warnings.map((w) => `Warning: ${w}\n`).join('');
+    return { exitCode: 0, stdout: output, stderr: warnings };
   }
 
   return { exitCode: 1, stdout: '', stderr: `Error: unknown command "${cmd}".\n` };
