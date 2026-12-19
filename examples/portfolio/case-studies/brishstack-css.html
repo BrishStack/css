@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@brishstack/css — Case Study</title>
+    <link rel="stylesheet" href="../dist/main.css" />
+  </head>
+  <body class="bg-bg text-fg antialiased">
+    <header class="ab-header">
+      <div class="ab-container">
+        <div class="flex items-center justify-between gap-x-4 py-3 md:border-x md:border-dashed md:border-line md:px-3">
+          <a href="../index.html" class="ab-logo" aria-label="Amin Babu Home">./ab</a>
+          <a href="./index.html" class="ab-nav-link">← All Case Studies</a>
+          <button id="theme-toggle" type="button" class="ab-btn-icon" aria-label="Toggle theme">
+            <svg aria-hidden="true" id="icon-moon" viewBox="0 0 24 24" class="size-4 fill-none stroke-current" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+            <svg aria-hidden="true" id="icon-sun" viewBox="0 0 24 24" class="hidden size-4 fill-none stroke-current" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4m11.4-11.4 1.4-1.4"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <article class="overflow-hidden">
+        <div class="ab-container">
+          <div class="border-line pt-28 pb-16 md:border-x md:border-dashed md:px-3">
+            <p class="mb-3 font-mono text-xs font-semibold tracking-wider text-muted sm:text-sm md:text-right">
+              ./case-studies/brishstack-css
+            </p>
+            <div class="ab-decorator mb-8">
+              <h1 class="max-w-3xl text-4xl font-bold tracking-tight sm:text-5xl">@brishstack/css</h1>
+            </div>
+            <div class="ab-hatch mb-10 flex h-56 items-end rounded-lg border border-dashed border-line bg-mauve-100 p-6 dark:bg-mauve-950">
+              <span class="ab-badge">Zero dependencies · 23,286 / 23,286 classes</span>
+            </div>
+            <div class="grid gap-8 lg:grid-cols-12">
+              <div class="flex flex-col gap-4 text-muted lg:col-span-8">
+                <h2 class="text-2xl font-semibold text-fg">Overview</h2>
+                <p>
+                  Built a standalone pure-TypeScript utility CSS engine matching 100% of Tailwind CSS 4.3.5's
+                  vocabulary across 171 families and 88 variants — with zero runtime dependencies and zero native
+                  binaries.
+                </p>
+                <h2 class="mt-4 text-2xl font-semibold text-fg">Results</h2>
+                <ul class="list-disc space-y-2 pl-5">
+                  <li><strong>23,286 / 23,286 (100.0%)</strong> Tailwind 4.3.5 classes verified across Chromium, Firefox, and WebKit.</li>
+                  <li><strong>33.8 KB gzip</strong> safe browser runtime (vs 75 KB for Tailwind's dev browser build).</li>
+                  <li><strong>0.58x</strong> cold build ratio and <strong>0.57x</strong> cached incremental rebuild ratio on large workloads.</li>
+                  <li><strong>20,000</strong> fuzzed hostile inputs with zero CSS declaration breakouts.</li>
+                </ul>
+              </div>
+              <aside class="flex flex-col gap-4 lg:col-span-4">
+                <div class="ab-card border-dashed p-5">
+                  <span class="ab-badge mb-3 w-fit">Role</span>
+                  <p class="text-sm font-medium">Architecture &amp; Implementation</p>
+                </div>
+                <div class="ab-card border-dashed p-5">
+                  <span class="ab-badge mb-3 w-fit">Year</span>
+                  <p class="font-mono text-sm font-medium">2026</p>
+                </div>
+                <a href="./field-notes.html" class="ab-btn-outline">Next: Field Notes Reader →</a>
+              </aside>
+            </div>
+          </div>
+        </div>
+      </article>
+    </main>
+
+    <footer class="overflow-hidden">
+      <div class="ab-container">
+        <div class="ab-decorator-hatch flex flex-col items-center justify-between gap-2 py-5 sm:flex-row md:border-x md:border-dashed md:border-line md:px-3">
+          <p class="text-sm text-muted">© <span id="current-year">2026</span> Design &amp; Developed by <span class="font-medium text-fg">Amin Babu</span></p>
+          <a href="./index.html" class="ab-nav-link">← All Case Studies</a>
+        </div>
+      </div>
+    </footer>
+    <script type="module" src="../scripts/main.js"></script>
+  </body>
+</html>

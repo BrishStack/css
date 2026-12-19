@@ -4,9 +4,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "node ../../dist/cli.js build src/app.css -o dist/app.css --minify",
-    "build:dev": "node ../../dist/cli.js build src/app.css -o dist/app.css",
-    "watch": "node ../../dist/cli.js build src/app.css -o dist/app.css --watch",
+    "build": "node ../../dist/cli.js build styles/main.css -o dist/main.css --minify",
+    "build:dev": "node ../../dist/cli.js build styles/main.css -o dist/main.css",
+    "watch": "node ../../dist/cli.js build styles/main.css -o dist/main.css --watch",
     "start": "node serve.mjs"
   }
 }
