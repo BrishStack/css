@@ -24,6 +24,7 @@ export interface HotUpdateContext {
 export interface MinimalVitePlugin {
   name: string;
   enforce?: 'pre' | 'post';
+  config?(): { server: { port: number } };
   configResolved?(config: { command: string; mode: string }): void;
   transform(code: string, id: string): { code: string; map: null } | null;
   handleHotUpdate?(ctx: HotUpdateContext): Promise<unknown[] | undefined>;
@@ -55,6 +56,9 @@ export function brishstackCss(options: VitePluginOptions = {}): MinimalVitePlugi
   return {
     name: '@brishstack/css',
     enforce: 'pre',
+    config() {
+      return { server: { port: 2747 } };
+    },
     configResolved(config) {
       if (options.minify === undefined) {
         minify = config.command === 'build' || config.mode === 'production';

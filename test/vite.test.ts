@@ -5,6 +5,7 @@ describe('brishstackCss() Vite plugin', () => {
   it('collects classes from transformed modules and compiles @brishstack/css stylesheets', () => {
     const plugin = brishstackCss();
     expect(plugin.name).toBe('@brishstack/css');
+    expect(plugin.config?.()).toEqual({ server: { port: 2747 } });
     plugin.configResolved?.({ command: 'serve', mode: 'development' });
 
     expect(plugin.transform('<div class="flex p-4 bg-blue-500"></div>', '/app/src/App.tsx')).toBeNull();
