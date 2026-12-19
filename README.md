@@ -4,14 +4,15 @@ Tailwind's vocabulary, in one small TypeScript engine with zero dependencies: cl
 
 ## Status
 
-Milestone 7 of 10. Not published.
+Milestone 8 of 10. Not published.
 
 | Works today | Not yet |
 |---|---|
-| All 171 Tailwind 4.3.5 utility families: layout, flexbox, grid, spacing, sizing, typography, colour, backgrounds & gradients, borders & logical edges, effects & shadows, transforms, transitions, animations, filters, backdrop filters, blend modes, masks, scrollbars, interactivity, and rare utilities (21,042 / 23,286 classes, 90.4% — only the 4 skipped `mauve`/`mist`/`olive`/`taupe` palette scales are absent) | Safe browser runtime (milestone 8) |
-| All 88 Tailwind variants, including `group-*`/`peer-*` (named), `not-*`, `in-*`, `has-*`, `aria-*`, `data-*`, `nth-*`, `supports-*`, `@container` queries, arbitrary variants, and validation/fuzzing | Editor tooling (milestone 9) |
-| Built-in component classes (`.btn`, `.card`, `.badge`, `.alert`, `.input`, etc.) in `bs.components`, `@component`, `bx()` class merging, and typed `variants()` (exported from `@brishstack/css` and `@brishstack/css/merge`) | Launch readiness & benchmarks (milestone 10) |
+| All 171 Tailwind 4.3.5 utility families: layout, flexbox, grid, spacing, sizing, typography, colour, backgrounds & gradients, borders & logical edges, effects & shadows, transforms, transitions, animations, filters, backdrop filters, blend modes, masks, scrollbars, interactivity, and rare utilities (21,042 / 23,286 classes, 90.4% — only the 4 skipped `mauve`/`mist`/`olive`/`taupe` palette scales are absent) | Editor tooling (milestone 9) |
+| All 88 Tailwind variants, including `group-*`/`peer-*` (named), `not-*`, `in-*`, `has-*`, `aria-*`, `data-*`, `nth-*`, `supports-*`, `@container` queries, arbitrary variants, and validation/fuzzing | Launch readiness & benchmarks (milestone 10) |
+| Built-in component classes (`.btn`, `.card`, `.badge`, `.alert`, `.input`, etc.) in `bs.components`, `@component`, `bx()` class merging, and typed `variants()` (exported from `@brishstack/css` and `@brishstack/css/merge`) | |
 | Build tools: `bscss` CLI (`build`/`list`/`--watch`/`--minify`), `scanText()`/`scanTexts()`, `@source`, incremental `createEngine()`, and `@brishstack/css/vite` plugin | |
+| Safe browser runtime (`@brishstack/css/runtime`): `adoptedStyleSheets`, synchronous initial pass, `MutationObserver`, server warm-up (`initialClasses`), `url()` blocked by default with `allowedUrls`, bounded `maxClasses`/`maxClassLength` (33.8 KB gzip vs Tailwind browser's 75 KB gzip) | |
 | Typed theme tokens (`src/theme/tokens.d.ts`, `generateTokensDts()`, `tokenNames()`, `tokenVar()`), complete preflight, `@theme` overrides, `@keyframes`, `@utility`, `@custom-variant`/`@variant`, `@prefix`, and "did you mean" warnings | |
 
 ## Quick example
