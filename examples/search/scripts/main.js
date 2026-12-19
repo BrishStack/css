@@ -173,10 +173,22 @@ function applyTheme(pref) {
   const theme = pref === 'dark' || pref === 'light' ? pref : prefersDark ? 'dark' : 'light';
   document.documentElement.classList.toggle('dark', theme === 'dark');
   document.documentElement.setAttribute('data-theme', theme);
-  document.body.classList.toggle('bg-neutral-950', theme === 'dark');
-  document.body.classList.toggle('text-neutral-100', theme === 'dark');
-  document.body.classList.toggle('bg-white', theme !== 'dark');
-  document.body.classList.toggle('text-neutral-900', theme !== 'dark');
+  document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
+    btn.textContent = theme === 'dark' ? 'Light' : 'Dark';
+    btn.setAttribute('aria-pressed', String(theme === 'dark'));
+  });
+}
+
+function initThemeToggle() {
+  document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const settings = getSettings();
+      const isDark = document.documentElement.classList.contains('dark');
+      settings.theme = isDark ? 'light' : 'dark';
+      saveSettings(settings);
+      applyTheme(settings.theme);
+    });
+  });
 }
 
 function initKeyboardShortcut() {
@@ -230,7 +242,9 @@ function initResultsPage() {
         const active = tab === activeTab;
         const href = `results.html?q=${encodeURIComponent(query)}&tab=${encodeURIComponent(tab)}`;
         return `<a href="${href}" class="border-b-2 pb-2 text-sm font-medium capitalize ${
-          active ? 'border-blue-600 text-blue-600' : 'border-transparent text-neutral-500 hover:text-neutral-900'
+          active
+            ? 'border-blue-600 text-blue-600 dark:border-blue-400 dark:text-blue-400'
+            : 'border-transparent text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100'
         }">${escapeHtml(tab)} <span class="font-mono text-xs opacity-70">(${count})</span></a>`;
       })
       .join('');
@@ -260,10 +274,10 @@ function initResultsPage() {
               <span>·</span>
               <span>${escapeHtml(item.updated)}</span>
             </div>
-            <h2 class="text-lg font-semibold text-blue-700 hover:underline">
+            <h2 class="text-lg font-semibold text-blue-700 hover:underline dark:text-blue-400">
               <a href="${escapeHtml(item.url)}"${targetAttr}>${escapeHtml(item.title)}</a>
             </h2>
-            <p class="max-w-2xl text-sm leading-relaxed text-neutral-600">${escapeHtml(item.snippet)}</p>
+            <p class="max-w-2xl text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">${escapeHtml(item.snippet)}</p>
           </article>`,
         )
         .join('')
@@ -322,6 +336,7 @@ function initSettingsPage() {
 
 document.addEventListener('DOMContentLoaded', () => {
   applyTheme(getSettings().theme);
+  initThemeToggle();
   initKeyboardShortcut();
   initResultsPage();
   initSettingsPage();
