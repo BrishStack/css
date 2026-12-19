@@ -7,6 +7,9 @@
   "engines": {
     "node": ">=22"
   },
+  "bin": {
+    "bscss": "./dist/cli.js"
+  },
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
@@ -19,6 +22,10 @@
     "./tokens": {
       "types": "./dist/tokens.d.ts",
       "default": "./dist/tokens.js"
+    },
+    "./vite": {
+      "types": "./dist/vite.d.ts",
+      "default": "./dist/vite.js"
     },
     "./index.css": "./src/index.css"
   },
@@ -33,7 +40,7 @@
     "test:browser": "vitest run --project browser",
     "coverage": "vitest run --coverage --project node",
     "typecheck": "\"${TSC:-tsc}\" --noEmit",
-    "build": "\"${TSC:-tsc}\" -b tsconfig.build.json",
+    "build": "\"${TSC:-tsc}\" -b tsconfig.build.json && \"${TSC:-tsc}\" -p tsconfig.cli.json",
     "bench": "node bench/build.mjs",
     "size": "node scripts/size.mjs",
     "tokens": "node scripts/generate-tokens.mjs",

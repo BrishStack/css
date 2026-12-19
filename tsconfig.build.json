@@ -7,5 +7,6 @@
     "noEmit": false,
     "tsBuildInfoFile": "dist/.tsbuildinfo"
   },
-  "include": ["src"]
+  "include": ["src"],
+  "exclude": ["src/cli.ts"]
 }

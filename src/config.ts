@@ -14,6 +14,7 @@ export interface Statement {
 export interface Config {
   imported: boolean;
   prefix: string | null;
+  sources: string[];
   theme: [string, string][];
   utilities: [string, [string, string][]][];
   components: [string, [string, string][]][];
@@ -160,6 +161,7 @@ export function readConfig(css: string): Config {
   const config: Config = {
     imported: false,
     prefix: null,
+    sources: [],
     theme: [],
     utilities: [],
     components: [],
@@ -181,6 +183,11 @@ export function readConfig(css: string): Config {
       const p = s.prelude.slice(7).trim();
       if (PREFIX_NAME.test(p)) config.prefix = p;
       else config.warnings.push(`Invalid @prefix "${p}"`);
+    } else if (name === '@source' && s.block === null) {
+      const raw = s.prelude.slice(7).trim();
+      const unquoted = (raw[0] === '"' || raw[0] === "'") && raw.at(-1) === raw[0] ? raw.slice(1, -1) : raw;
+      if (unquoted) config.sources.push(unquoted);
+      else config.warnings.push('Invalid @source path');
     } else if (name === '@utility' && s.block !== null) {
       const u = s.prelude.slice(8).trim();
       if (CUSTOM_NAME.test(u)) config.utilities.push([u, declarations(s.block)]);

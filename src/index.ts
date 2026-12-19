@@ -1,6 +1,8 @@
 export { type CompileOptions, type CompileResult, compile } from './compile.js';
 export { COMPONENTS, type ComponentDef, type ComponentRule, componentNames } from './components.js';
+export { createEngine, type Engine, type EngineBuildOptions } from './engine.js';
 export { escapeClass } from './escape.js';
+export { scanText, scanTexts } from './scan.js';
 export {
   bx,
   type ClassDictionary,
