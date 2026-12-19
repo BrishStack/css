@@ -127,7 +127,10 @@ export function compile(css: string, options: CompileOptions = {}): CompileResul
   // The theme variables the output reads: through the preflight, the accepted rules, and the theme values themselves.
   const reads = [...PREFLIGHT, ...sorted.map((e) => e.rule)].flatMap((b) => (b.declarations ?? []).map(([, v]) => v));
   const usedTheme = theme.used(reads.join('\n'));
-  const animText = [...reads, ...usedTheme.filter(([p]) => p.startsWith('--animate-')).map(([, v]) => v)].join('\n');
+  const animText = [
+    ...sorted.flatMap((e) => e.rule.declarations.filter(([p]) => p === 'animation').map(([, v]) => v)),
+    ...usedTheme.filter(([p]) => p.startsWith('--animate-')).map(([, v]) => v),
+  ].join('\n');
   const keyframes = Object.entries(KEYFRAMES)
     .filter(([name]) => new RegExp(`\\b${name}\\b`).test(animText))
     .map(([, block]) => block);

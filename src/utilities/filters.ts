@@ -2,7 +2,7 @@ import type { Candidate } from '../parse.js';
 import type { Declaration, Registry } from '../registry.js';
 import type { Theme } from '../theme/theme.js';
 import { alphaOf, colorable, isShadowColour } from './effects.js';
-import { color, isNumber, keys } from './values.js';
+import { color, isNumber, keys, split } from './values.js';
 
 const FILTER_PROPS = [
   '--bs-blur',
@@ -198,9 +198,8 @@ export function filters(r: Registry): void {
           : null;
       }
       if (!shadow || (m && !alpha)) return null;
-      const wrapped = shadow
-        .split(',')
-        .map((layer) => `drop-shadow(${colorable(layer.trim(), alpha ?? undefined, '--bs-drop-shadow-color')})`)
+      const wrapped = split(shadow, ',')
+        .map((layer) => `drop-shadow(${colorable(layer, alpha ?? undefined, '--bs-drop-shadow-color')})`)
         .join(' ');
       return [
         ...(alpha ? [['--bs-drop-shadow-alpha', alpha] as Declaration] : []),

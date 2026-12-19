@@ -167,7 +167,9 @@ const edges =
   drop-shadow-sm/foo drop-shadow-foo filter filter-none filter-[blur(2px)] filter-foo backdrop-filter
   backdrop-filter-none backdrop-filter-[blur(2px)] backdrop-filter-foo backdrop-opacity-foo contrast-[1.2]
   contrast-foo saturate-foo invert-foo sepia-foo backdrop-blur-foo drop-shadow-none/50 drop-shadow-sm/25
-  drop-shadow-[var(--x)] blur hue-rotate drop-shadow drop-shadow-(--x) drop-shadow-red-500/foo`.split(/\s+/);
+  drop-shadow-[var(--x)] blur hue-rotate drop-shadow drop-shadow-(--x) drop-shadow-red-500/foo
+  drop-shadow-[0_1px_1px_rgba(0,0,0,0.5)] drop-shadow-[0_1px_1px_rgb(255,0,0)]
+  drop-shadow-[0_1px_1px_rgba(0,0,0,0.5),0_2px_2px_rgb(1,2,3)]`.split(/\s+/);
 
 describe('parity with Tailwind 4.3.5', () => {
   const classes = [...new Set([...registry.list(), ...edges])];
@@ -236,6 +238,9 @@ describe('Registry', () => {
     expect(spin.indexOf('@keyframes spin')).toBeGreaterThan(spin.indexOf('@layer bs.utilities'));
     expect(spin).not.toContain('@keyframes bounce');
     expect(compile('@import "@brishstack/css";', { candidates: ['animate-none'] }).css).not.toContain('@keyframes');
+    expect(
+      compile('@import "@brishstack/css";', { candidates: ['content-["spin"]', 'content-["bounce"]'] }).css,
+    ).not.toContain('@keyframes');
     expect(compile('@import "@brishstack/css";', { candidates: ['animate-[spin_2s_linear_infinite]'] }).css).toContain(
       '@keyframes spin',
     );
