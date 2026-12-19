@@ -1,47 +1,38 @@
 # Examples
 
-Each folder is a standalone website built with `@brishstack/css`, mixing build-time (`bscss` CLI), Vite plugin (`@brishstack/css/vite`), and no-build browser runtime (`@brishstack/css/runtime`) setups.
+Every folder is a **standalone, zero-dependency** multi-page website built with `@brishstack/css`. Each example ships its own `serve.mjs` and requires no `npm install`.
 
 All examples default to port **`2747`** (`PORT=xxxx` to override).
 
-| Example | Category | Mode | Description |
+| Example | Category | Mode | Pages |
 | --- | --- | --- | --- |
-| [portfolio](portfolio/) | Portfolio | `bscss` CLI | `abious`-inspired personal portfolio with `@theme`, `@base`, `@components`, `@utilities`, `@variants`, and light/dark OKLCH tokens |
-| [ecommerce](ecommerce/) | E-commerce | `bscss` CLI | **Looma** minimal home goods store with category filter and interactive cart drawer |
-| [social](social/) | Social media | `bscss` CLI | **Pulse** 3-column social feed with live post composer, like buttons, and dark mode |
-| [business](business/) | Business | `bscss` CLI | **Northwind Advisory** corporate consulting site with services, case outcomes, and leadership |
-| [news](news/) | News / Editorial | `bscss` CLI | **The Meridian** editorial newsroom layout with front-page lead, briefs, and sections |
-| [wedding](wedding/) | Wedding | `bscss` CLI | **Aarav & Maya** wedding invitation, schedule, venue details, and RSVP form |
-| [landing](landing/) | Marketing landing | Vite plugin | **Relay** SaaS landing page with features, testimonials, and monthly/annual billing toggle |
-| [startup](startup/) | Startup | Vite plugin | **Kestrel** dark-first developer startup site with product preview and waitlist form |
-| [wiki](wiki/) | Wiki / Docs | No-build runtime | **Field Manual** documentation and wiki shell with sidebar navigation and callouts |
-| [directory](directory/) | Directory | No-build runtime | **Indie Index** curated tool directory with live search and category chips |
-| [search](search/) | Search engine | No-build runtime | **Findr** minimal search engine with instant filtering and keyboard-friendly input |
+| [portfolio](portfolio/) | Portfolio | `bscss` CLI | `index`, `about`, `case-studies/*`, `blogs/*` |
+| [ecommerce](ecommerce/) | E-commerce (**Looma**) | `bscss` CLI | `index`, `shop`, `product`, `cart`, `about` |
+| [social](social/) | Social media (**Pulse**) | `bscss` CLI | `index`, `explore`, `notifications`, `messages`, `profile` |
+| [business](business/) | Business (**Northwind Advisory**) | `bscss` CLI | `index`, `services`, `case-studies`, `about`, `contact` |
+| [news](news/) | News / Editorial (**The Meridian**) | `bscss` CLI | `index`, `article`, `section`, `opinion`, `subscribe` |
+| [wedding](wedding/) | Wedding (**Aarav & Maya**) | `bscss` CLI | `index`, `story`, `schedule`, `travel`, `rsvp`, `registry` |
+| [landing](landing/) | Marketing landing (**Relay**) | `bscss` CLI | `index`, `features`, `pricing`, `customers`, `contact` |
+| [startup](startup/) | Startup (**Kestrel**) | `bscss` CLI | `index`, `product`, `docs`, `changelog`, `pricing` |
+| [wiki](wiki/) | Wiki / Docs (**Field Manual**) | No-build runtime | `index`, `getting-started`, `guides`, `reference`, `faq` |
+| [directory](directory/) | Directory (**Indie Index**) | No-build runtime | `index`, `tool`, `categories`, `submit` |
+| [search](search/) | Search engine (**Findr**) | No-build runtime | `index`, `results`, `settings`, `about` |
 
 ## Running an example
 
-Until `@brishstack/css` is published on npm, build the root package first:
+Build the root package once first (until `@brishstack/css` is published on npm):
 
 ```sh
 cd css && npm run build
 ```
 
-### `bscss` CLI examples (`portfolio`, `ecommerce`, `social`, `business`, `news`, `wedding`)
+### `bscss` CLI examples (`portfolio`, `ecommerce`, `social`, `business`, `news`, `wedding`, `landing`, `startup`)
 
 ```sh
 cd css/examples/ecommerce
 npm run build   # compiles styles/main.css -> dist/main.css via bscss
 npm start       # serves http://localhost:2747/
-npm run watch   # rebuilds whenever files change (where configured)
-```
-
-### Vite plugin examples (`landing`, `startup`)
-
-```sh
-cd css/examples/landing
-npm install     # installs vite
-npm run dev     # starts dev server at http://localhost:2747/
-npm run build   # produces a production bundle
+npm run watch   # rebuilds whenever files change
 ```
 
 ### No-build runtime examples (`wiki`, `directory`, `search`)

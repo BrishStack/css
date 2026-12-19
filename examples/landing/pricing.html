@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pricing — Relay</title>
+    <link rel="stylesheet" href="dist/main.css" />
+  </head>
+  <body>
+    <header class="relay-header">
+      <div class="relay-container relay-header-inner">
+        <a href="index.html" class="relay-logo">
+          <span class="relay-logo-mark" aria-hidden="true">R</span>
+          <span>Relay</span>
+        </a>
+        <nav class="relay-nav" aria-label="Main navigation">
+          <a href="features.html" class="relay-nav-link">Features</a>
+          <a href="pricing.html" class="relay-nav-link is-active" aria-current="page">Pricing</a>
+          <a href="customers.html" class="relay-nav-link">Customers</a>
+          <a href="contact.html" class="relay-nav-link">Contact</a>
+        </nav>
+        <div class="relay-header-actions">
+          <button id="theme-toggle" type="button" class="theme-toggle" aria-label="Switch to dark mode">
+            <span data-icon="moon" aria-hidden="true">☾</span>
+            <span data-icon="sun" class="is-hidden" aria-hidden="true">☀</span>
+          </button>
+          <a href="contact.html" class="btn-relay btn-relay-primary btn-relay-sm">Talk to sales</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="relay-page-hero">
+        <div class="relay-container">
+          <p class="relay-eyebrow">Pricing</p>
+          <h1 class="relay-page-title">Predictable plans that grow with your team.</h1>
+          <p class="relay-page-subtitle">Start free for 14 days. Upgrade, downgrade, or cancel anytime.</p>
+          <div class="billing-toggle-wrap">
+            <button type="button" class="billing-btn" data-billing-btn="monthly" aria-pressed="false">Monthly</button>
+            <button type="button" class="billing-btn is-active" data-billing-btn="annual" aria-pressed="true">Annual</button>
+          </div>
+          <p id="annual-savings-badge" class="mt-2 text-brand" style="font-size: 0.85rem; font-weight: 600">Saving 20% with annual billing</p>
+        </div>
+      </section>
+
+      <section class="relay-section">
+        <div class="relay-container relay-grid-3">
+          <article class="relay-card pricing-card">
+            <div>
+              <h3>Starter</h3>
+              <p class="text-muted mt-1">For small teams shipping their first automations.</p>
+              <div class="mt-3">
+                <span class="price-amount" data-price-monthly="$24" data-price-annual="$19">$19</span>
+                <p class="text-muted mt-1" style="font-size: 0.82rem" data-billing-suffix>/ seat / mo · billed annually</p>
+              </div>
+              <ul class="relay-check-list">
+                <li><span class="check-icon" aria-hidden="true">✓</span><span>50,000 workflow runs / mo</span></li>
+                <li><span class="check-icon" aria-hidden="true">✓</span><span>14-day run log retention</span></li>
+                <li><span class="check-icon" aria-hidden="true">✓</span><span>Standard integrations</span></li>
+              </ul>
+            </div>
+            <a href="contact.html" class="btn-relay btn-relay-secondary">Start free trial</a>
+          </article>
+
+          <article class="relay-card relay-card-highlight pricing-card">
+            <div>
+              <div class="flex-between">
+                <h3>Pro</h3>
+                <span class="relay-badge">Most popular</span>
+              </div>
+              <p class="text-muted mt-1">For scaling product and operations teams.</p>
+              <div class="mt-3">
+                <span class="price-amount" data-price-monthly="$59" data-price-annual="$47">$47</span>
+                <p class="text-muted mt-1" style="font-size: 0.82rem" data-billing-suffix>/ seat / mo · billed annually</p>
+              </div>
+              <ul class="relay-check-list">
+                <li><span class="check-icon" aria-hidden="true">✓</span><span>500,000 workflow runs / mo</span></li>
+                <li><span class="check-icon" aria-hidden="true">✓</span><span>90-day log retention &amp; replay</span></li>
+                <li><span class="check-icon" aria-hidden="true">✓</span><span>Human approvals &amp; RBAC</span></li>
+                <li><span class="check-icon" aria-hidden="true">✓</span><span>Priority email &amp; Slack support</span></li>
+              </ul>
+            </div>
+            <a href="contact.html" class="btn-relay btn-relay-primary">Start 14-day trial</a>
+          </article>
+
+          <article class="relay-card pricing-card">
+            <div>
+              <h3>Enterprise</h3>
+              <p class="text-muted mt-1">For regulated orgs needing custom SLAs.</p>
+              <div class="mt-3">
+                <span class="price-amount">Custom</span>
+                <p class="text-muted mt-1" style="font-size: 0.82rem">Annual contract · volume pricing</p>
+              </div>
+              <ul class="relay-check-list">
+                <li><span class="check-icon" aria-hidden="true">✓</span><span>Unlimited workflow runs</span></li>
+                <li><span class="check-icon" aria-hidden="true">✓</span><span>SSO/SAML, SCIM, EU residency</span></li>
+                <li><span class="check-icon" aria-hidden="true">✓</span><span>Dedicated solutions engineer</span></li>
+              </ul>
+            </div>
+            <a href="contact.html" class="btn-relay btn-relay-secondary">Contact sales</a>
+          </article>
+        </div>
+      </section>
+
+      <section class="relay-section relay-section-alt">
+        <div class="relay-container">
+          <h2 class="relay-section-title text-center mb-3">Compare plans</h2>
+          <div class="compare-table-wrap">
+            <table class="compare-table">
+              <thead>
+                <tr>
+                  <th>Capability</th>
+                  <th>Starter</th>
+                  <th>Pro</th>
+                  <th>Enterprise</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>Monthly workflow runs</td><td>50,000</td><td>500,000</td><td>Unlimited</td></tr>
+                <tr><td>Log retention</td><td>14 days</td><td>90 days</td><td>Custom (up to 7 yrs)</td></tr>
+                <tr><td>Dead-letter replay</td><td>Manual</td><td>Bulk &amp; automated</td><td>Bulk &amp; automated</td></tr>
+                <tr><td>SSO / SAML &amp; SCIM</td><td>—</td><td>Add-on</td><td>Included</td></tr>
+                <tr><td>Uptime SLA</td><td>99.9%</td><td>99.95%</td><td>99.99%</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="faq" class="relay-section">
+        <div class="relay-container-narrow">
+          <h2 class="relay-section-title text-center mb-3">Frequently asked questions</h2>
+          <div class="relay-accordion">
+            <div class="relay-accordion-item">
+              <button type="button" class="relay-accordion-trigger" aria-expanded="false" aria-controls="faq-1">
+                <span>What counts as a workflow run?</span>
+                <span class="relay-accordion-icon" aria-hidden="true">▾</span>
+              </button>
+              <div id="faq-1" class="relay-accordion-panel is-hidden">Each triggered execution of a workflow counts as one run, regardless of how many steps or branches execute inside it.</div>
+            </div>
+            <div class="relay-accordion-item">
+              <button type="button" class="relay-accordion-trigger" aria-expanded="false" aria-controls="faq-2">
+                <span>Can we switch from monthly to annual later?</span>
+                <span class="relay-accordion-icon" aria-hidden="true">▾</span>
+              </button>
+              <div id="faq-2" class="relay-accordion-panel is-hidden">Yes. Any remaining balance on your monthly cycle is automatically prorated toward your annual invoice.</div>
+            </div>
+            <div class="relay-accordion-item">
+              <button type="button" class="relay-accordion-trigger" aria-expanded="false" aria-controls="faq-3">
+                <span>Do you offer startup or open-source discounts?</span>
+                <span class="relay-accordion-icon" aria-hidden="true">▾</span>
+              </button>
+              <div id="faq-3" class="relay-accordion-panel is-hidden">Yes — verified open-source maintainers receive Pro free, and seed-stage startups qualify for 50% off year one.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="relay-footer">
+      <div class="relay-container">
+        <div class="relay-footer-bottom" style="border-top: 0; padding-top: 0">
+          <span>&copy; 2026 Relay Software Inc.</span>
+          <div class="flex-row">
+            <a href="features.html">Features</a>
+            <a href="customers.html">Customers</a>
+            <a href="contact.html">Contact</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="scripts/main.js"></script>
+  </body>
+</html>

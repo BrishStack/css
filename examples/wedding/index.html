@@ -1,41 +1,151 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Aarav &amp; Maya — Wedding Invitation (@brishstack/css)</title>
-    <link rel="stylesheet" href="./dist/main.css" />
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Aarav &amp; Maya — May 15, 2027 · Napa Valley</title>
+    <link rel="stylesheet" href="dist/main.css">
+    <script src="scripts/main.js" defer></script>
   </head>
-  <body class="antialiased">
-    <main class="mx-auto max-w-3xl px-6 py-20 text-center">
-      <p class="font-mono text-xs uppercase tracking-widest text-sage">Together with their families</p>
-      <h1 class="font-display mt-4 text-5xl font-normal tracking-tight md:text-7xl">Aarav &amp; Maya</h1>
-      <p class="mt-4 text-sm uppercase tracking-widest text-neutral-500">March 14, 2027 · The Botanical Pavilion</p>
-
-      <div class="my-12 border-y border-ivory py-10">
-        <h2 class="font-display text-2xl">Schedule</h2>
-        <div class="mt-6 grid gap-6 text-sm sm:grid-cols-3">
-          <div><div class="font-mono text-xs text-sage">4:00 PM</div><div class="mt-1 font-semibold">Ceremony</div><div class="text-neutral-500">Garden Terrace</div></div>
-          <div><div class="font-mono text-xs text-sage">5:30 PM</div><div class="mt-1 font-semibold">Cocktail Hour</div><div class="text-neutral-500">Glass Conservatory</div></div>
-          <div><div class="font-mono text-xs text-sage">7:00 PM</div><div class="mt-1 font-semibold">Dinner &amp; Toast</div><div class="text-neutral-500">Main Pavilion</div></div>
-        </div>
+  <body>
+    <header class="wedding-header">
+      <div class="wedding-container wedding-header-inner">
+        <a href="index.html" class="wedding-monogram">
+          <span>Aarav</span>
+          <span class="wedding-monogram-amp">&amp;</span>
+          <span>Maya</span>
+        </a>
+        <nav class="wedding-nav" aria-label="Primary navigation">
+          <a href="index.html" class="wedding-nav-link is-active" aria-current="page">Home</a>
+          <a href="story.html" class="wedding-nav-link">Our Story</a>
+          <a href="schedule.html" class="wedding-nav-link">Schedule</a>
+          <a href="travel.html" class="wedding-nav-link">Travel</a>
+          <a href="registry.html" class="wedding-nav-link">Registry</a>
+          <a href="rsvp.html" class="btn-wedding btn-wedding-primary btn-wedding-sm">RSVP</a>
+        </nav>
       </div>
+    </header>
 
-      <section class="mx-auto max-w-md rounded-2xl border border-ivory bg-white/70 p-8 text-left">
-        <h2 class="font-display text-center text-2xl">RSVP</h2>
-        <p class="mt-1 text-center text-xs text-neutral-500">Kindly respond by February 1, 2027</p>
-        <form id="rsvp-form" class="mt-6 space-y-4">
-          <input type="text" required placeholder="Your full name" class="w-full rounded-lg border border-ivory bg-white px-4 py-2.5 text-sm outline-none" />
-          <select class="w-full rounded-lg border border-ivory bg-white px-4 py-2.5 text-sm outline-none">
-            <option>Joyfully accepts</option>
-            <option>Regretfully declines</option>
-          </select>
-          <button type="submit" class="w-full rounded-full bg-sage py-2.5 text-sm font-medium text-white">Send RSVP</button>
-          <p id="rsvp-msg" class="hidden text-center font-mono text-xs text-sage">Thank you — RSVP received (demo mode).</p>
-        </form>
+    <main>
+      <section class="wedding-hero">
+        <div class="wedding-container">
+          <div class="wedding-hero-frame">
+            <p class="wedding-eyebrow">Together with their families</p>
+            <h1 class="wedding-hero-title">Aarav <em>&amp;</em> Maya</h1>
+            <p class="wedding-hero-meta">invite you to celebrate their marriage</p>
+
+            <div class="wedding-divider" aria-hidden="true">
+              <span class="wedding-divider-line"></span>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+                <path d="M12 3C9.5 7 6.5 9.5 3 12c3.5 2.5 6.5 5 9 9 2.5-4 5.5-6.5 9-9-3.5-2.5-6.5-5-9-9Z"></path>
+              </svg>
+              <span class="wedding-divider-line"></span>
+            </div>
+
+            <p class="wedding-hero-meta"><strong>Saturday, May 15, 2027</strong> &nbsp;·&nbsp; Meadowbrook Estate, St. Helena, California</p>
+
+            <div class="wedding-countdown" role="timer" aria-live="off" aria-label="Countdown to the wedding">
+              <div class="countdown-box">
+                <div class="countdown-value" data-countdown="days">0</div>
+                <div class="countdown-label">Days</div>
+              </div>
+              <div class="countdown-box">
+                <div class="countdown-value" data-countdown="hours">00</div>
+                <div class="countdown-label">Hours</div>
+              </div>
+              <div class="countdown-box">
+                <div class="countdown-value" data-countdown="minutes">00</div>
+                <div class="countdown-label">Minutes</div>
+              </div>
+              <div class="countdown-box">
+                <div class="countdown-value" data-countdown="seconds">00</div>
+                <div class="countdown-label">Seconds</div>
+              </div>
+            </div>
+
+            <div class="flex-center flex-wrap mt-4">
+              <a href="rsvp.html" class="btn-wedding btn-wedding-primary">RSVP Now</a>
+              <a href="schedule.html" class="btn-wedding btn-wedding-outline">View Weekend Schedule</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="wedding-section">
+        <div class="wedding-container">
+          <div class="wedding-section-head">
+            <p class="wedding-eyebrow">The Celebration</p>
+            <h2 class="wedding-section-title">A Weekend in the Vineyard</h2>
+            <p class="text-muted mb-0">Three relaxed days of good wine, warm company, and shared meals beneath the olive trees of St. Helena.</p>
+          </div>
+
+          <div class="wedding-grid-3">
+            <article class="wedding-card">
+              <span class="pill-tag">Friday · May 14</span>
+              <h3 class="mt-2 mb-1" style="font-size: 1.65rem;">Welcome Drinks</h3>
+              <p class="text-muted mt-0 mb-2">6:30 PM – 9:30 PM at The Courtyard Terrace</p>
+              <p class="mb-0">Kick off the weekend with California sparkling wine, wood-fired flatbreads, and acoustic guitar under the string lights. Garden cocktail attire.</p>
+            </article>
+
+            <article class="wedding-card wedding-card-sage">
+              <span class="pill-tag">Saturday · May 15</span>
+              <h3 class="mt-2 mb-1" style="font-size: 1.65rem;">Ceremony &amp; Reception</h3>
+              <p class="text-muted mt-0 mb-2">4:30 PM – 11:30 PM at Meadowbrook Estate</p>
+              <p class="mb-0">Our vows take place in the Olive Grove, followed by golden-hour cocktails on the lawn, a candlelit family-style dinner, and dancing into the night.</p>
+            </article>
+
+            <article class="wedding-card">
+              <span class="pill-tag">Sunday · May 16</span>
+              <h3 class="mt-2 mb-1" style="font-size: 1.65rem;">Farewell Brunch</h3>
+              <p class="text-muted mt-0 mb-2">10:30 AM – 1:00 PM at The Conservatory</p>
+              <p class="mb-0">Stop by before heading home for espresso, cardamom pastries, seasonal fruit, and one last hug with the newlyweds. Casual resort attire.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="wedding-section wedding-section-alt">
+        <div class="wedding-container-narrow">
+          <div class="wedding-quote">
+            <p class="wedding-eyebrow mb-2">A Note From Us</p>
+            <blockquote>
+              &ldquo;We feel endlessly lucky to have a circle of friends and family who have cheered us on from San Francisco to Mumbai and everywhere in between. Having you gathered in one place is the greatest gift we could imagine.&rdquo;
+            </blockquote>
+            <p class="font-display text-sage mb-0" style="font-size: 1.35rem;">— Aarav &amp; Maya</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="wedding-section">
+        <div class="wedding-container">
+          <div class="wedding-card text-center" style="padding: 3rem 2rem; background: linear-gradient(180deg, var(--color-surface), var(--color-cream));">
+            <p class="wedding-eyebrow">Kindly Respond</p>
+            <h2 class="wedding-section-title">We Would Love to See You There</h2>
+            <p class="text-muted" style="max-width: 34rem; margin: 0 auto 1.75rem;">
+              Please let us know if you can join us by <strong>April 1, 2027</strong> so we can reserve your seat, dinner selection, and shuttle pass.
+            </p>
+            <div class="flex-center flex-wrap">
+              <a href="rsvp.html" class="btn-wedding btn-wedding-primary">Complete Your RSVP</a>
+              <a href="travel.html" class="btn-wedding btn-wedding-outline">Travel &amp; Hotel Blocks</a>
+            </div>
+          </div>
+        </div>
       </section>
     </main>
-    <footer class="py-8 text-center font-mono text-xs text-neutral-400">With love · Built with @brishstack/css</footer>
-    <script type="module" src="./scripts/main.js"></script>
+
+    <footer class="wedding-footer">
+      <div class="wedding-container">
+        <p class="wedding-footer-names">Aarav &amp; Maya</p>
+        <p class="wedding-footer-meta">May 15, 2027 &nbsp;·&nbsp; Meadowbrook Estate &nbsp;·&nbsp; St. Helena, Napa Valley</p>
+        <div class="wedding-footer-links">
+          <a href="index.html">Home</a>
+          <a href="story.html">Our Story</a>
+          <a href="schedule.html">Schedule</a>
+          <a href="travel.html">Travel</a>
+          <a href="registry.html">Registry</a>
+          <a href="rsvp.html">RSVP</a>
+        </div>
+      </div>
+    </footer>
   </body>
 </html>

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Opinion — The Meridian</title>
+    <link rel="stylesheet" href="dist/main.css" />
+  </head>
+  <body>
+    <header class="news-masthead">
+      <div class="mx-auto max-w-6xl px-5">
+        <div class="flex items-center justify-between py-3">
+          <a href="index.html" class="font-serif text-2xl font-bold">The Meridian</a>
+          <div class="flex items-center gap-3">
+            <a href="section.html" class="text-sm hover:underline">Sections</a>
+            <button type="button" class="news-btn-outline py-1 text-xs" data-theme-toggle>Dark</button>
+            <a href="subscribe.html" class="news-btn news-btn-accent py-1 text-xs">Subscribe</a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="mx-auto max-w-5xl px-5 py-10">
+      <div class="news-kicker">Opinion &amp; Commentary</div>
+      <h1 class="mt-2 font-serif text-4xl font-bold">Essays, Columns &amp; Letters</h1>
+
+      <article class="news-card mt-6">
+        <div class="news-kicker">Editorial Board</div>
+        <h2 class="mt-2 font-serif text-3xl font-bold leading-snug">
+          <a href="article.html?id=case-for-slow-news" class="hover:underline">The case for publishing fewer, better-verified stories every day</a>
+        </h2>
+        <p class="mt-2 text-news-muted">Constant alerts exhaust readers. Depth, context, and transparent corrections are what earn lasting trust.</p>
+      </article>
+
+      <section class="mt-8 grid gap-5 md:grid-cols-3">
+        <article class="news-card">
+          <div class="news-kicker">Urbanism</div>
+          <h3 class="mt-1 font-serif text-xl font-bold">Why walkable blocks age better than highways</h3>
+          <p class="mt-2 text-xs text-news-muted">Claire Sato · Dec 14, 2026</p>
+        </article>
+        <article class="news-card">
+          <div class="news-kicker">Technology</div>
+          <h3 class="mt-1 font-serif text-xl font-bold">Software longevity is an underrated engineering virtue</h3>
+          <p class="mt-2 text-xs text-news-muted">Marcus Grant · Dec 12, 2026</p>
+        </article>
+        <article class="news-card">
+          <div class="news-kicker">Economy</div>
+          <h3 class="mt-1 font-serif text-xl font-bold">What regional rail tells us about patient capital</h3>
+          <p class="mt-2 text-xs text-news-muted">Elena Novak · Dec 10, 2026</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="border-t border-news py-8">
+      <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-5 text-xs text-news-muted">
+        <a href="index.html" class="hover:underline">&larr; Front Page</a>
+        <span>&copy; 2026 The Meridian Media</span>
+      </div>
+    </footer>
+
+    <script type="module" src="scripts/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Profile — Pulse</title>
+    <link rel="stylesheet" href="dist/main.css" />
+  </head>
+  <body>
+    <div class="pulse-shell">
+      <aside class="pulse-sidebar" aria-label="Primary navigation">
+        <a href="index.html" class="mb-3 flex items-center gap-2 px-3 py-1 text-xl font-bold tracking-tight">
+          <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-pulse-card border border-pulse text-pulse-brand">P</span>
+          <span>Pulse</span>
+        </a>
+        <a href="index.html" class="pulse-nav-link">Home</a>
+        <a href="explore.html" class="pulse-nav-link">Explore</a>
+        <a href="notifications.html" class="pulse-nav-link justify-between">
+          <span>Notifications</span>
+          <span class="pulse-badge hidden" data-unread-badge>0</span>
+        </a>
+        <a href="messages.html" class="pulse-nav-link">Messages</a>
+        <a href="profile.html" class="pulse-nav-link pulse-nav-link-active" aria-current="page">Profile</a>
+        <button type="button" class="pulse-btn-outline mt-auto justify-center" data-theme-toggle>
+          <span data-theme-label>Dark mode</span>
+        </button>
+      </aside>
+
+      <main class="pulse-main">
+        <header class="pulse-topbar">
+          <h1 class="text-lg font-bold tracking-tight">Profile</h1>
+        </header>
+
+        <section class="border-b border-pulse">
+          <div class="h-28 bg-pulse-surface"></div>
+          <div class="px-4 pb-4">
+            <div class="-mt-7 flex items-end justify-between gap-3">
+              <span class="pulse-avatar h-16 w-16 text-lg border-2 border-pulse" style="background-color: #2563eb">AR</span>
+              <button id="edit-profile-btn" type="button" class="pulse-btn-outline">Edit profile</button>
+            </div>
+            <h2 id="profile-name" class="mt-3 text-xl font-bold">Amin Rahman</h2>
+            <p id="profile-handle" class="text-sm text-pulse-muted">@amin</p>
+            <p id="profile-bio" class="mt-2 text-sm leading-relaxed"></p>
+            <div class="mt-2 flex flex-wrap gap-4 text-xs text-pulse-muted">
+              <span id="profile-location">Dhaka, BD</span>
+              <span>Joined March 2023</span>
+            </div>
+            <div class="mt-3 flex gap-4 text-sm">
+              <span><strong id="profile-following-count">18</strong> <span class="text-pulse-muted">Following</span></span>
+              <span><strong id="profile-followers-count">1,420</strong> <span class="text-pulse-muted">Followers</span></span>
+            </div>
+          </div>
+        </section>
+
+        <div class="flex border-b border-pulse" role="tablist" aria-label="Profile tabs">
+          <button type="button" role="tab" aria-selected="true" class="pulse-tab pulse-tab-active" data-profile-tab="posts">Posts</button>
+          <button type="button" role="tab" aria-selected="false" class="pulse-tab" data-profile-tab="likes">Likes</button>
+          <button type="button" role="tab" aria-selected="false" class="pulse-tab" data-profile-tab="bookmarks">Bookmarks</button>
+        </div>
+
+        <section id="profile-feed" aria-label="Profile posts"></section>
+      </main>
+
+      <aside class="pulse-rightbar" aria-label="Discovery sidebar">
+        <section class="pulse-card">
+          <h2 class="mb-2 text-sm font-bold">Trending topics</h2>
+          <div id="trends-list" class="flex flex-col gap-1"></div>
+        </section>
+        <section class="pulse-card">
+          <h2 class="mb-3 text-sm font-bold">Who to follow</h2>
+          <div id="who-to-follow" class="flex flex-col gap-3"></div>
+        </section>
+      </aside>
+    </div>
+
+    <div id="edit-profile-modal" class="pulse-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="edit-profile-title">
+      <div class="pulse-modal">
+        <div class="mb-4 flex items-center justify-between">
+          <h2 id="edit-profile-title" class="text-lg font-bold">Edit profile</h2>
+          <button id="close-profile-modal" type="button" class="pulse-btn-outline">Close</button>
+        </div>
+        <form id="edit-profile-form" class="flex flex-col gap-3">
+          <label class="flex flex-col gap-1 text-sm">
+            <span class="font-medium">Display name</span>
+            <input type="text" name="name" class="pulse-input" required />
+          </label>
+          <label class="flex flex-col gap-1 text-sm">
+            <span class="font-medium">Bio</span>
+            <textarea name="bio" rows="3" class="pulse-input"></textarea>
+          </label>
+          <label class="flex flex-col gap-1 text-sm">
+            <span class="font-medium">Location</span>
+            <input type="text" name="location" class="pulse-input" />
+          </label>
+          <button type="submit" class="pulse-btn mt-1 justify-center">Save changes</button>
+        </form>
+      </div>
+    </div>
+
+    <nav class="pulse-bottomnav" aria-label="Mobile navigation">
+      <a href="index.html" class="text-xs text-pulse-muted">Home</a>
+      <a href="explore.html" class="text-xs text-pulse-muted">Explore</a>
+      <a href="notifications.html" class="text-xs text-pulse-muted">Alerts</a>
+      <a href="messages.html" class="text-xs text-pulse-muted">DMs</a>
+      <a href="profile.html" class="text-xs font-semibold text-pulse-brand" aria-current="page">Profile</a>
+    </nav>
+
+    <script type="module" src="scripts/main.js"></script>
+  </body>
+</html>

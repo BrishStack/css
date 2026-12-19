@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Services — Northwind Advisory</title>
+    <link rel="stylesheet" href="dist/main.css" />
+  </head>
+  <body class="bg-nw-bg text-nw-ink antialiased">
+    <header class="nw-header">
+      <div class="max-w-nw mx-auto px-6 h-16 flex items-center justify-between gap-4">
+        <a href="index.html" class="flex items-center gap-2.5 text-nw-ink font-semibold tracking-tight text-base whitespace-nowrap">
+          <svg aria-hidden="true" width="26" height="26" viewBox="0 0 28 28" fill="none">
+            <rect width="28" height="28" rx="6" fill="currentColor" class="text-nw-accent" />
+            <path d="M8 20V8l12 12V8" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>Northwind Advisory</span>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-1" aria-label="Primary navigation">
+          <a href="index.html" class="nw-nav-link">Home</a>
+          <a href="services.html" class="nw-nav-link" aria-current="page">Services</a>
+          <a href="case-studies.html" class="nw-nav-link">Case Studies</a>
+          <a href="about.html" class="nw-nav-link">About</a>
+        </nav>
+
+        <div class="flex items-center gap-2">
+          <button type="button" id="theme-toggle" class="nw-btn nw-btn-ghost" aria-label="Toggle color theme">
+            <svg id="icon-moon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+            </svg>
+            <svg id="icon-sun" class="hidden" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+            </svg>
+          </button>
+          <a href="contact.html" class="nw-btn nw-btn-primary hidden sm:inline-flex">Contact</a>
+          <button type="button" id="menu-toggle" class="nw-btn nw-btn-ghost md:hidden" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-nav">
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <nav id="mobile-nav" class="hidden md:hidden border-t border-nw bg-nw-surface px-6 py-4 space-y-1" aria-label="Mobile navigation">
+        <a href="index.html" class="block nw-nav-link">Home</a>
+        <a href="services.html" class="block nw-nav-link" aria-current="page">Services</a>
+        <a href="case-studies.html" class="block nw-nav-link">Case Studies</a>
+        <a href="about.html" class="block nw-nav-link">About</a>
+        <div class="pt-2">
+          <a href="contact.html" class="nw-btn nw-btn-primary w-full">Contact Us</a>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section class="border-b border-nw bg-nw-surface-alt">
+        <div class="max-w-nw mx-auto px-6 py-16 lg:py-20">
+          <p class="nw-eyebrow mb-3">Advisory Capabilities</p>
+          <h1 class="font-display text-4xl sm:text-5xl font-bold tracking-tight text-nw-ink max-w-3xl mb-5">
+            Deep functional rigor paired with execution discipline.
+          </h1>
+          <p class="text-lg text-nw-muted max-w-2xl leading-relaxed">
+            Our four integrated practices support C-suite leaders from early strategic framing through measurable balance-sheet results.
+          </p>
+        </div>
+      </section>
+
+      <section class="max-w-nw mx-auto px-6 py-20 space-y-8">
+        <article id="strategy" class="nw-card p-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <div class="lg:col-span-5">
+            <span class="nw-badge mb-3">Practice 01</span>
+            <h2 class="text-2xl font-bold text-nw-ink mb-3">Strategy &amp; Growth</h2>
+            <p class="text-sm text-nw-muted leading-relaxed">
+              We sharpen competitive advantage by pairing rigorous market diagnostics with pragmatic capital allocation choices.
+            </p>
+          </div>
+          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+            <div class="p-4 rounded-md bg-nw-surface-alt border border-nw">
+              <p class="font-semibold text-nw-ink mb-1">Corporate &amp; Portfolio Strategy</p>
+              <p class="text-nw-muted">Multi-year roadmaps, capital reallocation, and business-unit performance reviews.</p>
+            </div>
+            <div class="p-4 rounded-md bg-nw-surface-alt border border-nw">
+              <p class="font-semibold text-nw-ink mb-1">Commercial &amp; Pricing</p>
+              <p class="text-nw-muted">Margin-accretive pricing models, sales coverage, and enterprise packaging.</p>
+            </div>
+            <div class="p-4 rounded-md bg-nw-surface-alt border border-nw">
+              <p class="font-semibold text-nw-ink mb-1">Market Entry &amp; Expansion</p>
+              <p class="text-nw-muted">Regulatory feasibility, localized GTM design, and partnership screening.</p>
+            </div>
+            <div class="p-4 rounded-md bg-nw-surface-alt border border-nw">
+              <p class="font-semibold text-nw-ink mb-1">Board &amp; Investor Readiness</p>
+              <p class="text-nw-muted">Equity stories, KPI governance, and pre-IPO strategic planning.</p>
+            </div>
+          </div>
+        </article>
+
+        <article id="operations" class="nw-card p-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <div class="lg:col-span-5">
+            <span class="nw-badge mb-3">Practice 02</span>
+            <h2 class="text-2xl font-bold text-nw-ink mb-3">Operations &amp; Supply Chain</h2>
+            <p class="text-sm text-nw-muted leading-relaxed">
+              Build resilient, lower-cost operating networks engineered to hold up under volatile demand and geopolitical shifts.
+            </p>
+          </div>
+          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+            <div class="p-4 rounded-md bg-nw-surface-alt border border-nw">
+              <p class="font-semibold text-nw-ink mb-1">End-to-End Supply Chain</p>
+              <p class="text-nw-muted">Dual-sourcing blueprints, inventory optimization, and logistics network redesign.</p>
+            </div>
+            <div class="p-4 rounded-md bg-nw-surface-alt border border-nw">
+              <p class="font-semibold text-nw-ink mb-1">Strategic Procurement</p>
+              <p class="text-nw-muted">Spend transparency, tier-1 contract renegotiation, and supplier governance.</p>
+            </div>
+            <div class="p-4 rounded-md bg-nw-surface-alt border border-nw">
+              <p class="font-semibold text-nw-ink mb-1">Manufacturing Excellence</p>
+              <p class="text-nw-muted">Throughput recovery, labor scheduling, and lean footprint consolidation.</p>
+            </div>
+            <div class="p-4 rounded-md bg-nw-surface-alt border border-nw">
+              <p class="font-semibold text-nw-ink mb-1">Cost &amp; Margin Turnaround</p>
+              <p class="text-nw-muted">Rapid SG&amp;A diagnostics and zero-based budgeting programs.</p>
+            </div>
+          </div>
+        </article>
+
+        <article id="digital" class="nw-card p-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <div class="lg:col-span-5">
+            <span class="nw-badge mb-3">Practice 03</span>
+            <h2 class="text-2xl font-bold text-nw-ink mb-3">Digital Transformation</h2>
+            <p class="text-sm text-nw-muted leading-relaxed">
+              Modernize core systems and accelerate data-driven workflows without stalling daily business continuity.
+            </p>
+          </div>
+          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+            <div class="p-4 rounded-md bg-nw-surface-alt border border-nw">
+              <p class="font-semibold text-nw-ink mb-1">Core Platform Modernization</p>
+              <p class="text-nw-muted">ERP, core banking, and legacy cloud migration governance.</p>
+            </div>
+            <div class="p-4 rounded-md bg-nw-surface-alt border border-nw">
+              <p class="font-semibold text-nw-ink mb-1">Data &amp; Applied AI</p>
+              <p class="text-nw-muted">High-ROI automation roadmaps, model risk frameworks, and workforce enablement.</p>
+            </div>
+            <div class="p-4 rounded-md bg-nw-surface-alt border border-nw">
+              <p class="font-semibold text-nw-ink mb-1">Operating Model Design</p>
+              <p class="text-nw-muted">Product-aligned engineering teams and agile governance rituals.</p>
+            </div>
+            <div class="p-4 rounded-md bg-nw-surface-alt border border-nw">
+              <p class="font-semibold text-nw-ink mb-1">Cyber &amp; Technology Risk</p>
+              <p class="text-nw-muted">Board-level resilience audits and vendor security standards.</p>
+            </div>
+          </div>
+        </article>
+
+        <article id="ma" class="nw-card p-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <div class="lg:col-span-5">
+            <span class="nw-badge mb-3">Practice 04</span>
+            <h2 class="text-2xl font-bold text-nw-ink mb-3">M&amp;A Advisory</h2>
+            <p class="text-sm text-nw-muted leading-relaxed">
+              Protect deal thesis value across origination, commercial diligence, carve-outs, and Day-1 integration.
+            </p>
+          </div>
+          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+            <div class="p-4 rounded-md bg-nw-surface-alt border border-nw">
+              <p class="font-semibold text-nw-ink mb-1">Commercial Due Diligence</p>
+              <p class="text-nw-muted">Independent market sizing, customer retention audits, and synergy stress testing.</p>
+            </div>
+            <div class="p-4 rounded-md bg-nw-surface-alt border border-nw">
+              <p class="font-semibold text-nw-ink mb-1">Post-Merger Integration</p>
+              <p class="text-nw-muted">Integration management offices, cultural alignment, and run-rate tracking.</p>
+            </div>
+            <div class="p-4 rounded-md bg-nw-surface-alt border border-nw">
+              <p class="font-semibold text-nw-ink mb-1">Divestitures &amp; Carve-Outs</p>
+              <p class="text-nw-muted">TSA design, standalone cost modeling, and separation readiness.</p>
+            </div>
+            <div class="p-4 rounded-md bg-nw-surface-alt border border-nw">
+              <p class="font-semibold text-nw-ink mb-1">Joint Ventures &amp; Alliances</p>
+              <p class="text-nw-muted">Governance charters, economic waterfalls, and exit mechanics.</p>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section class="border-y border-nw bg-nw-surface-alt">
+        <div class="max-w-nw mx-auto px-6 py-20">
+          <p class="nw-eyebrow mb-3">Engagement Methodology</p>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-nw-ink mb-12">
+            Four disciplined phases from framing to impact.
+          </h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="nw-card p-6">
+              <p class="text-xs font-bold uppercase tracking-wider text-nw-accent mb-2">Phase 1 · Weeks 1–2</p>
+              <h3 class="text-lg font-semibold text-nw-ink mb-2">Diagnose</h3>
+              <p class="text-sm text-nw-muted leading-relaxed">
+                Align stakeholders on decision scope, baseline economics, and hypothesis tree with clean data access.
+              </p>
+            </div>
+            <div class="nw-card p-6">
+              <p class="text-xs font-bold uppercase tracking-wider text-nw-accent mb-2">Phase 2 · Weeks 3–6</p>
+              <h3 class="text-lg font-semibold text-nw-ink mb-2">Design</h3>
+              <p class="text-sm text-nw-muted leading-relaxed">
+                Model scenarios, stress-test assumptions with frontline operators, and quantify value-creation levers.
+              </p>
+            </div>
+            <div class="nw-card p-6">
+              <p class="text-xs font-bold uppercase tracking-wider text-nw-accent mb-2">Phase 3 · Weeks 7–12</p>
+              <h3 class="text-lg font-semibold text-nw-ink mb-2">Mobilize</h3>
+              <p class="text-sm text-nw-muted leading-relaxed">
+                Stand up pilot teams, executive tollgates, vendor contracts, and change-management playbooks.
+              </p>
+            </div>
+            <div class="nw-card p-6">
+              <p class="text-xs font-bold uppercase tracking-wider text-nw-accent mb-2">Phase 4 · Ongoing</p>
+              <h3 class="text-lg font-semibold text-nw-ink mb-2">Sustain</h3>
+              <p class="text-sm text-nw-muted leading-relaxed">
+                Transfer tooling, train internal owners, and track P&amp;L realization through quarterly governance reviews.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="max-w-nw mx-auto px-6 py-20">
+        <p class="nw-eyebrow mb-3">Industry Coverage</p>
+        <h2 class="font-display text-3xl font-bold tracking-tight text-nw-ink mb-10">
+          Sectors where we bring deep institutional memory.
+        </h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div class="nw-card p-5">
+            <h3 class="font-semibold text-nw-ink mb-1">Financial Services &amp; FinTech</h3>
+            <p class="text-sm text-nw-muted">Commercial banking, payments infrastructure, asset management, and insurance.</p>
+          </div>
+          <div class="nw-card p-5">
+            <h3 class="font-semibold text-nw-ink mb-1">Healthcare &amp; Life Sciences</h3>
+            <p class="text-sm text-nw-muted">Integrated hospital systems, medtech manufacturers, and specialty pharma.</p>
+          </div>
+          <div class="nw-card p-5">
+            <h3 class="font-semibold text-nw-ink mb-1">Energy &amp; Grid Transition</h3>
+            <p class="text-sm text-nw-muted">Renewables developers, utility storage portfolios, and industrial decarbonization.</p>
+          </div>
+          <div class="nw-card p-5">
+            <h3 class="font-semibold text-nw-ink mb-1">Advanced Manufacturing</h3>
+            <p class="text-sm text-nw-muted">Aerospace precision systems, industrial automation, and specialty chemicals.</p>
+          </div>
+          <div class="nw-card p-5">
+            <h3 class="font-semibold text-nw-ink mb-1">Consumer &amp; Retail</h3>
+            <p class="text-sm text-nw-muted">Omnichannel apparel, grocery logistics, and multi-brand consumer groups.</p>
+          </div>
+          <div class="nw-card p-5">
+            <h3 class="font-semibold text-nw-ink mb-1">Enterprise Software</h3>
+            <p class="text-sm text-nw-muted">B2B SaaS scaling, pricing migrations, and private-equity portfolio value creation.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="border-t border-nw bg-nw-surface-alt">
+        <div class="max-w-nw mx-auto px-6 py-20 grid grid-cols-1 lg:grid-cols-12 gap-12">
+          <div class="lg:col-span-4">
+            <p class="nw-eyebrow mb-3">FAQ</p>
+            <h2 class="font-display text-3xl font-bold tracking-tight text-nw-ink mb-4">
+              How we engage.
+            </h2>
+            <p class="text-sm text-nw-muted leading-relaxed mb-6">
+              Have a specific mandate or timeline in mind? Speak directly with a managing partner.
+            </p>
+            <a href="contact.html" class="nw-btn nw-btn-primary">Contact Partners</a>
+          </div>
+          <div class="lg:col-span-8 border-t border-nw">
+            <div class="nw-accordion-item">
+              <button type="button" class="nw-accordion-trigger" data-accordion-trigger aria-expanded="true" aria-controls="faq-1">
+                <span>What does a typical engagement timeline look like?</span>
+                <svg class="nw-accordion-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </button>
+              <div id="faq-1" class="nw-accordion-panel">
+                Diagnostic sprints and commercial due diligence typically run 4 to 6 weeks. Operational turnarounds, core migrations, and post-merger integrations generally span 12 to 24 weeks with clear phase gates.
+              </div>
+            </div>
+            <div class="nw-accordion-item">
+              <button type="button" class="nw-accordion-trigger" data-accordion-trigger aria-expanded="false" aria-controls="faq-2">
+                <span>How are Northwind teams staffed?</span>
+                <svg class="nw-accordion-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </button>
+              <div id="faq-2" class="nw-accordion-panel hidden">
+                We deploy compact, senior-weighted teams—typically one partner, one principal, and two to three domain specialists—so decisions move quickly and knowledge transfers smoothly to your staff.
+              </div>
+            </div>
+            <div class="nw-accordion-item">
+              <button type="button" class="nw-accordion-trigger" data-accordion-trigger aria-expanded="false" aria-controls="faq-3">
+                <span>Do you work on fixed-fee or value-linked structures?</span>
+                <svg class="nw-accordion-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </button>
+              <div id="faq-3" class="nw-accordion-panel hidden">
+                Yes. Most advisory engagements operate on transparent fixed-fee milestones. For multi-quarter transformation programs, we regularly align a portion of compensation with verified EBITDA or working-capital outcomes.
+              </div>
+            </div>
+            <div class="nw-accordion-item">
+              <button type="button" class="nw-accordion-trigger" data-accordion-trigger aria-expanded="false" aria-controls="faq-4">
+                <span>How do you handle confidentiality and conflicts?</span>
+                <svg class="nw-accordion-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </button>
+              <div id="faq-4" class="nw-accordion-panel hidden">
+                We execute formal conflict checks before every scoping call, enforce strict data-room isolation across teams, and honor multi-year exclusivity provisions in sensitive transactions.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="border-t border-nw bg-nw-surface">
+      <div class="max-w-nw mx-auto px-6 py-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 text-sm">
+        <div>
+          <p class="font-semibold text-nw-ink mb-3">Northwind Advisory</p>
+          <p class="text-nw-muted leading-relaxed">
+            Independent management consulting for boards and operators navigating growth, complexity, and transformation.
+          </p>
+        </div>
+        <div>
+          <p class="font-semibold text-nw-ink mb-3">Firm</p>
+          <ul class="space-y-2 text-nw-muted">
+            <li><a href="index.html" class="hover:text-nw-ink">Home</a></li>
+            <li><a href="services.html" class="hover:text-nw-ink">Services</a></li>
+            <li><a href="case-studies.html" class="hover:text-nw-ink">Case Studies</a></li>
+            <li><a href="about.html" class="hover:text-nw-ink">About Us</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="font-semibold text-nw-ink mb-3">Practices</p>
+          <ul class="space-y-2 text-nw-muted">
+            <li><a href="services.html#strategy" class="hover:text-nw-ink">Strategy &amp; Growth</a></li>
+            <li><a href="services.html#operations" class="hover:text-nw-ink">Operations &amp; Supply Chain</a></li>
+            <li><a href="services.html#digital" class="hover:text-nw-ink">Digital Transformation</a></li>
+            <li><a href="services.html#ma" class="hover:text-nw-ink">M&amp;A Advisory</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="font-semibold text-nw-ink mb-3">Global Offices</p>
+          <ul class="space-y-2 text-nw-muted">
+            <li>New York · 200 Park Avenue</li>
+            <li>London · 15 Bishopsgate</li>
+            <li>Singapore · 8 Marina View</li>
+            <li>Zurich · Talstrasse 82</li>
+          </ul>
+        </div>
+      </div>
+      <div class="border-t border-nw">
+        <div class="max-w-nw mx-auto px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-nw-muted">
+          <p>© 2026 Northwind Advisory LLC. All rights reserved.</p>
+          <p>Built with @brishstack/css</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="scripts/main.js"></script>
+  </body>
+</html>

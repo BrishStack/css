@@ -3,105 +3,224 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Looma — Minimal Home Goods (@brishstack/css)</title>
-    <link rel="stylesheet" href="./dist/main.css" />
+    <title>Looma — Minimal Home Goods</title>
+    <link rel="stylesheet" href="dist/main.css" />
   </head>
-  <body class="bg-shop text-shop antialiased">
-    <header class="sticky top-0 z-40 border-b border-shop bg-shop/90 backdrop-blur-md">
-      <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-        <a href="./" class="text-lg font-bold tracking-tight">LOOMA</a>
-        <nav class="hidden gap-6 text-sm text-shop-muted md:flex">
-          <a href="#catalog" class="hover:text-fg">Shop</a>
-          <a href="#featured" class="hover:text-fg">Collections</a>
-          <a href="#story" class="hover:text-fg">Journal</a>
+  <body data-page="home">
+    <header class="looma-header">
+      <div class="looma-container flex items-center justify-between gap-4" style="height:4.25rem;">
+        <a href="index.html" class="flex items-center gap-2 font-semibold text-lg tracking-tight">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M8 14c1.5 2 6.5 2 8 0" />
+            <line x1="12" y1="6" x2="12" y2="10" />
+          </svg>
+          <span>Looma</span>
+        </a>
+        <nav aria-label="Main navigation" class="flex items-center gap-6">
+          <a href="index.html" class="looma-nav-link" data-nav-link>Home</a>
+          <a href="shop.html" class="looma-nav-link" data-nav-link>Shop</a>
+          <a href="about.html" class="looma-nav-link" data-nav-link>About</a>
         </nav>
-        <div class="flex items-center gap-3">
-          <button id="theme-btn" type="button" class="rounded-full border border-shop px-3 py-1.5 text-xs">Theme</button>
-          <button id="cart-open" type="button" class="shop-btn py-1.5 text-xs">Cart (<span id="cart-count">0</span>)</button>
+        <div class="flex items-center gap-2.5">
+          <button type="button" class="looma-icon-btn" data-theme-toggle aria-label="Switch color theme">
+            <svg data-icon-moon width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+            <svg data-icon-sun width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="display:none;" aria-hidden="true">
+              <circle cx="12" cy="12" r="5" />
+              <line x1="12" y1="1" x2="12" y2="3" />
+              <line x1="12" y1="21" x2="12" y2="23" />
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+              <line x1="1" y1="12" x2="3" y2="12" />
+              <line x1="21" y1="12" x2="23" y2="12" />
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+            </svg>
+          </button>
+          <a href="cart.html" class="looma-icon-btn" aria-label="Shopping bag">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <path d="M16 10a4 4 0 0 1-8 0" />
+            </svg>
+            <span class="looma-count-badge" data-cart-count style="display:none;">0</span>
+          </a>
         </div>
       </div>
     </header>
 
     <main>
-      <section class="mx-auto grid max-w-6xl items-center gap-10 px-6 py-16 md:grid-cols-2 md:py-24">
-        <div class="flex flex-col items-start gap-5">
-          <span class="rounded-full border border-shop px-3 py-1 font-mono text-xs text-shop-muted">Autumn / Winter 2026</span>
-          <h1 class="text-4xl font-semibold tracking-tight md:text-6xl">Objects built for quiet daily rituals.</h1>
-          <p class="max-w-lg text-base text-shop-muted">
-            Small-batch stoneware, linen textiles, and solid oak essentials crafted to age gracefully in modern homes.
+      <section class="looma-container py-16">
+        <div class="grid gap-10 items-center" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr));">
+          <div class="flex flex-col gap-5 items-start">
+            <span class="looma-badge">Autumn Collection · 2026</span>
+            <h1 class="text-5xl font-semibold tracking-tight leading-tight">
+              Quiet objects for warmer, slower rooms.
+            </h1>
+            <p class="text-base text-looma-muted max-w-lg leading-relaxed">
+              Hand-thrown stoneware, brushed lighting, and Belgian flax textiles crafted in small batches to age gracefully inside your home.
+            </p>
+            <div class="flex flex-wrap gap-3 pt-1">
+              <a href="shop.html" class="looma-btn">Explore the catalog</a>
+              <a href="about.html" class="looma-btn-outline">Our craft</a>
+            </div>
+          </div>
+          <div class="rounded-2xl border border-looma bg-looma-surface p-8 flex items-center justify-center" style="aspect-ratio:4/3;">
+            <svg viewBox="0 0 360 260" width="100%" height="100%" aria-hidden="true">
+              <rect x="24" y="198" width="312" height="10" rx="5" fill="currentColor" fill-opacity="0.14" />
+              <path d="M108 82h42l-5 24c22 18 30 48 28 92H85c-2-44 6-74 28-92l-5-24z" fill="#c9b7a2" stroke="currentColor" stroke-opacity="0.18" stroke-width="2" />
+              <path d="M204 108h96l-18-52h-60l-18 52z" fill="#e2cba5" stroke="currentColor" stroke-opacity="0.16" stroke-width="2" />
+              <rect x="248" y="108" width="8" height="78" rx="4" fill="currentColor" fill-opacity="0.25" />
+              <rect x="220" y="186" width="64" height="12" rx="6" fill="currentColor" fill-opacity="0.22" />
+              <circle cx="176" cy="176" r="22" fill="#9ca899" fill-opacity="0.82" stroke="currentColor" stroke-opacity="0.14" stroke-width="2" />
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <section class="border-y border-looma bg-looma-card">
+        <div class="looma-container py-6 grid gap-6" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr));">
+          <div>
+            <p class="text-sm font-semibold">Small-batch craft</p>
+            <p class="text-xs text-looma-muted mt-0.5">Direct from 14 independent studios.</p>
+          </div>
+          <div>
+            <p class="text-sm font-semibold">Plastic-free shipping</p>
+            <p class="text-xs text-looma-muted mt-0.5">Free domestic shipping over \$120.</p>
+          </div>
+          <div>
+            <p class="text-sm font-semibold">30-day home trial</p>
+            <p class="text-xs text-looma-muted mt-0.5">Easy exchanges if the finish isn't right.</p>
+          </div>
+          <div>
+            <p class="text-sm font-semibold">10% off first order</p>
+            <p class="text-xs text-looma-muted mt-0.5">Use code <strong>LOOMA10</strong> in your bag.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="looma-container py-16">
+        <div class="flex items-end justify-between gap-4 mb-6">
+          <div>
+            <p class="text-xs text-looma-muted uppercase tracking-wider">Browse by room</p>
+            <h2 class="text-2xl font-semibold mt-1">Featured collections</h2>
+          </div>
+          <a href="shop.html" class="looma-nav-link">View all →</a>
+        </div>
+        <div class="grid gap-4" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr));">
+          <a href="shop.html?category=Lighting" class="looma-card p-6 gap-2">
+            <span class="looma-badge" style="width:fit-content;">03 pieces</span>
+            <h3 class="text-lg font-semibold mt-2">Lighting</h3>
+            <p class="text-sm text-looma-muted">Linen lamps, domes, and warm sconces.</p>
+          </a>
+          <a href="shop.html?category=Ceramics" class="looma-card p-6 gap-2">
+            <span class="looma-badge" style="width:fit-content;">02 pieces</span>
+            <h3 class="text-lg font-semibold mt-2">Ceramics</h3>
+            <p class="text-sm text-looma-muted">Wheel-thrown vessels and raw dishes.</p>
+          </a>
+          <a href="shop.html?category=Textiles" class="looma-card p-6 gap-2">
+            <span class="looma-badge" style="width:fit-content;">02 pieces</span>
+            <h3 class="text-lg font-semibold mt-2">Textiles</h3>
+            <p class="text-sm text-looma-muted">GOTS cotton throws and flax linen.</p>
+          </a>
+          <a href="shop.html?category=Furniture" class="looma-card p-6 gap-2">
+            <span class="looma-badge" style="width:fit-content;">02 pieces</span>
+            <h3 class="text-lg font-semibold mt-2">Furniture</h3>
+            <p class="text-sm text-looma-muted">Solid white oak benches and stools.</p>
+          </a>
+        </div>
+      </section>
+
+      <section class="looma-container pb-16">
+        <div class="flex items-end justify-between gap-4 mb-6">
+          <div>
+            <p class="text-xs text-looma-muted uppercase tracking-wider">Most loved</p>
+            <h2 class="text-2xl font-semibold mt-1">Bestsellers</h2>
+          </div>
+          <a href="shop.html" class="looma-nav-link">Shop all →</a>
+        </div>
+        <div class="grid gap-5" style="grid-template-columns:repeat(auto-fill,minmax(240px,1fr));" data-bestseller-grid></div>
+      </section>
+
+      <section class="border-t border-looma bg-looma-surface">
+        <div class="looma-container py-16 grid gap-10 items-center" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr));">
+          <div class="rounded-2xl border border-looma bg-looma-card p-8 flex items-center justify-center" style="aspect-ratio:4/3;">
+            <svg viewBox="0 0 280 200" width="100%" height="100%" aria-hidden="true">
+              <rect x="30" y="36" width="96" height="128" rx="14" fill="#d8cec1" stroke="currentColor" stroke-opacity="0.14" stroke-width="2" />
+              <rect x="148" y="36" width="102" height="60" rx="14" fill="#9ca899" stroke="currentColor" stroke-opacity="0.14" stroke-width="2" />
+              <rect x="148" y="108" width="102" height="56" rx="14" fill="#b6896b" stroke="currentColor" stroke-opacity="0.14" stroke-width="2" />
+            </svg>
+          </div>
+          <div class="flex flex-col gap-4 items-start">
+            <p class="text-xs text-looma-muted uppercase tracking-wider">Materials first</p>
+            <h2 class="text-3xl font-semibold tracking-tight">Natural finishes that deepen with daily use.</h2>
+            <p class="text-sm text-looma-muted leading-relaxed">
+              Every Looma piece begins with honest raw materials—European flax, FSC-certified ash, and mineral-glazed clay. We skip synthetic coatings so textures stay tactile and repairable for decades.
+            </p>
+            <a href="about.html" class="looma-btn-outline">Read the studio journal</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="looma-container py-16">
+        <div class="rounded-2xl border border-looma bg-looma-card p-8 md:p-12 text-center max-w-2xl mx-auto">
+          <h2 class="text-2xl font-semibold tracking-tight">Notes from the studio</h2>
+          <p class="text-sm text-looma-muted mt-2">
+            Occasional letters on new small-batch releases, seasonal styling, and early access.
           </p>
-          <div class="flex gap-3">
-            <a href="#catalog" class="shop-btn">Shop collection</a>
-            <a href="#story" class="rounded-full border border-shop px-5 py-2.5 text-sm font-medium">Our craft</a>
-          </div>
-        </div>
-        <div id="featured" class="grid grid-cols-2 gap-4">
-          <div class="h-64 rounded-2xl bg-stone-200 dark:bg-stone-800"></div>
-          <div class="mt-8 h-64 rounded-2xl bg-taupe-200 dark:bg-taupe-900"></div>
-        </div>
-      </section>
-
-      <section id="catalog" class="mx-auto max-w-6xl px-6 py-12">
-        <div class="mb-8 flex flex-wrap items-center justify-between gap-4">
-          <h2 class="text-2xl font-semibold tracking-tight">Catalog</h2>
-          <div class="flex gap-2">
-            <button type="button" data-cat="all" class="shop-btn px-4 py-1.5 text-xs">All</button>
-            <button type="button" data-cat="ceramic" class="rounded-full border border-shop px-4 py-1.5 text-xs">Ceramic</button>
-            <button type="button" data-cat="linen" class="rounded-full border border-shop px-4 py-1.5 text-xs">Linen</button>
-            <button type="button" data-cat="wood" class="rounded-full border border-shop px-4 py-1.5 text-xs">Wood</button>
-          </div>
-        </div>
-        <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          <article class="shop-card" data-category="ceramic">
-            <div class="h-56 bg-stone-200 dark:bg-stone-800"></div>
-            <div class="flex flex-1 flex-col gap-2 p-5">
-              <div class="flex items-center justify-between"><h3 class="font-semibold">Pour-Over Carafe</h3><span class="font-mono text-sm">$64</span></div>
-              <p class="text-xs text-shop-muted">Matte glazed stoneware, 600 ml.</p>
-              <button type="button" class="shop-btn mt-auto w-full text-xs" data-add="Pour-Over Carafe" data-price="64">Add to cart</button>
-            </div>
-          </article>
-          <article class="shop-card" data-category="linen">
-            <div class="h-56 bg-taupe-200 dark:bg-taupe-900"></div>
-            <div class="flex flex-1 flex-col gap-2 p-5">
-              <div class="flex items-center justify-between"><h3 class="font-semibold">Woven Table Runner</h3><span class="font-mono text-sm">$48</span></div>
-              <p class="text-xs text-shop-muted">Washed Belgian flax linen, oat.</p>
-              <button type="button" class="shop-btn mt-auto w-full text-xs" data-add="Woven Table Runner" data-price="48">Add to cart</button>
-            </div>
-          </article>
-          <article class="shop-card" data-category="wood">
-            <div class="h-56 bg-olive-200 dark:bg-olive-900"></div>
-            <div class="flex flex-1 flex-col gap-2 p-5">
-              <div class="flex items-center justify-between"><h3 class="font-semibold">Oak Serving Tray</h3><span class="font-mono text-sm">$85</span></div>
-              <p class="text-xs text-shop-muted">Hand-oiled solid white oak.</p>
-              <button type="button" class="shop-btn mt-auto w-full text-xs" data-add="Oak Serving Tray" data-price="85">Add to cart</button>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <section id="story" class="mx-auto max-w-6xl px-6 py-16">
-        <div class="rounded-2xl border border-shop bg-stone-100 p-8 md:p-12 dark:bg-stone-900">
-          <h2 class="mb-3 text-2xl font-semibold">Made slowly, shipped plastic-free.</h2>
-          <p class="max-w-2xl text-sm text-shop-muted">Every Looma object is produced in small numbered runs with independent workshops, wrapped in recycled kraft paper, and backed by a lifetime repair promise.</p>
+          <form class="flex flex-wrap gap-2.5 justify-center mt-6" data-newsletter-form novalidate>
+            <label for="newsletter-email" class="sr-only">Email address</label>
+            <input id="newsletter-email" type="email" class="looma-input" style="max-width:300px;" placeholder="you@example.com" required />
+            <button type="submit" class="looma-btn">Subscribe</button>
+          </form>
+          <p class="text-xs text-looma-muted mt-2" data-newsletter-msg></p>
         </div>
       </section>
     </main>
 
-    <aside id="cart-drawer" class="fixed inset-y-0 right-0 z-50 hidden w-full max-w-sm border-l border-shop bg-shop p-6 shadow-xl">
-      <div class="flex items-center justify-between border-b border-shop pb-4">
-        <h2 class="font-semibold">Your Cart</h2>
-        <button id="cart-close" type="button" class="rounded-full border border-shop px-3 py-1 text-xs">Close</button>
+    <footer class="border-t border-looma bg-looma-card">
+      <div class="looma-container py-12 grid gap-8" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr));">
+        <div>
+          <p class="font-semibold text-base">Looma</p>
+          <p class="text-xs text-looma-muted mt-2 leading-relaxed">
+            Calm, durable objects designed in Copenhagen &amp; Portland for everyday rituals.
+          </p>
+        </div>
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-wider mb-3">Shop</p>
+          <div class="flex flex-col gap-2 text-sm text-looma-muted">
+            <a href="shop.html" class="hover:underline">All objects</a>
+            <a href="shop.html?category=Ceramics" class="hover:underline">Ceramics</a>
+            <a href="shop.html?category=Lighting" class="hover:underline">Lighting</a>
+            <a href="shop.html?category=Textiles" class="hover:underline">Textiles</a>
+          </div>
+        </div>
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-wider mb-3">Studio</p>
+          <div class="flex flex-col gap-2 text-sm text-looma-muted">
+            <a href="about.html" class="hover:underline">Our story</a>
+            <a href="about.html#sustainability" class="hover:underline">Sustainability</a>
+            <a href="about.html#locations" class="hover:underline">Locations</a>
+          </div>
+        </div>
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-wider mb-3">Account</p>
+          <div class="flex flex-col gap-2 text-sm text-looma-muted">
+            <a href="cart.html" class="hover:underline">Shopping bag</a>
+            <a href="product.html?id=kora-ceramic-vase" class="hover:underline">Featured object</a>
+          </div>
+        </div>
       </div>
-      <ul id="cart-items" class="my-6 space-y-3 text-sm"></ul>
-      <div class="border-t border-shop pt-4">
-        <div class="mb-4 flex justify-between font-semibold"><span>Total</span><span id="cart-total">$0</span></div>
-        <button type="button" class="shop-btn w-full">Checkout (demo)</button>
+      <div class="border-t border-looma">
+        <div class="looma-container py-4 flex flex-wrap justify-between gap-2 text-xs text-looma-muted">
+          <span>© 2026 Looma Home Goods</span>
+          <span>Built with @brishstack/css</span>
+        </div>
       </div>
-    </aside>
-
-    <footer class="border-t border-shop py-8 text-center text-xs text-shop-muted">
-      © 2026 Looma Studio · Built with @brishstack/css
     </footer>
-    <script type="module" src="./scripts/main.js"></script>
+
+    <script src="scripts/main.js"></script>
   </body>
 </html>

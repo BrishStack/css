@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Article — The Meridian</title>
+    <link rel="stylesheet" href="dist/main.css" />
+  </head>
+  <body>
+    <header class="news-masthead">
+      <div class="mx-auto max-w-6xl px-5">
+        <div class="flex items-center justify-between py-3">
+          <a href="index.html" class="font-serif text-2xl font-bold">The Meridian</a>
+          <div class="flex items-center gap-3">
+            <a href="section.html" class="text-sm hover:underline">Sections</a>
+            <button type="button" class="news-btn-outline py-1 text-xs" data-theme-toggle>Dark</button>
+            <a href="subscribe.html" class="news-btn news-btn-accent py-1 text-xs">Subscribe</a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="mx-auto max-w-3xl px-5 py-10">
+      <article id="article-reader"></article>
+      <section class="mt-12 border-t border-news pt-8">
+        <h2 class="mb-4 font-serif text-2xl font-bold">More from The Meridian</h2>
+        <div id="related-articles" class="grid gap-4 md:grid-cols-3"></div>
+      </section>
+    </main>
+
+    <footer class="border-t border-news py-8">
+      <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-5 text-xs text-news-muted">
+        <a href="index.html" class="hover:underline">&larr; Back to Front Page</a>
+        <span>&copy; 2026 The Meridian Media</span>
+      </div>
+    </footer>
+
+    <script type="module" src="scripts/main.js"></script>
+  </body>
+</html>

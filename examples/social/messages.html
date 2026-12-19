@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Messages — Pulse</title>
+    <link rel="stylesheet" href="dist/main.css" />
+  </head>
+  <body>
+    <div class="pulse-shell">
+      <aside class="pulse-sidebar" aria-label="Primary navigation">
+        <a href="index.html" class="mb-3 flex items-center gap-2 px-3 py-1 text-xl font-bold tracking-tight">
+          <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-pulse-card border border-pulse text-pulse-brand">P</span>
+          <span>Pulse</span>
+        </a>
+        <a href="index.html" class="pulse-nav-link">Home</a>
+        <a href="explore.html" class="pulse-nav-link">Explore</a>
+        <a href="notifications.html" class="pulse-nav-link justify-between">
+          <span>Notifications</span>
+          <span class="pulse-badge hidden" data-unread-badge>0</span>
+        </a>
+        <a href="messages.html" class="pulse-nav-link pulse-nav-link-active" aria-current="page">Messages</a>
+        <a href="profile.html" class="pulse-nav-link">Profile</a>
+        <button type="button" class="pulse-btn-outline mt-auto justify-center" data-theme-toggle>
+          <span data-theme-label>Dark mode</span>
+        </button>
+      </aside>
+
+      <main class="pulse-main">
+        <header class="pulse-topbar">
+          <h1 class="text-lg font-bold tracking-tight">Messages</h1>
+        </header>
+
+        <div class="grid min-h-[75vh] md:grid-cols-12">
+          <div id="conversations-list" class="border-b border-pulse md:col-span-5 md:border-b-0 md:border-r"></div>
+          <section class="flex flex-col md:col-span-7" aria-label="Active conversation">
+            <div id="chat-header" class="flex items-center gap-2.5 border-b border-pulse p-3"></div>
+            <div id="chat-thread" class="flex flex-1 flex-col gap-3 overflow-y-auto p-4"></div>
+            <form id="chat-form" class="flex gap-2 border-t border-pulse p-3">
+              <input type="text" name="message" class="pulse-input" placeholder="Send a message..." aria-label="Message text" required />
+              <button type="submit" class="pulse-btn">Send</button>
+            </form>
+          </section>
+        </div>
+      </main>
+
+      <aside class="pulse-rightbar" aria-label="Discovery sidebar">
+        <section class="pulse-card">
+          <h2 class="mb-2 text-sm font-bold">Trending topics</h2>
+          <div id="trends-list" class="flex flex-col gap-1"></div>
+        </section>
+      </aside>
+    </div>
+
+    <nav class="pulse-bottomnav" aria-label="Mobile navigation">
+      <a href="index.html" class="text-xs text-pulse-muted">Home</a>
+      <a href="explore.html" class="text-xs text-pulse-muted">Explore</a>
+      <a href="notifications.html" class="text-xs text-pulse-muted">Alerts</a>
+      <a href="messages.html" class="text-xs font-semibold text-pulse-brand" aria-current="page">DMs</a>
+      <a href="profile.html" class="text-xs text-pulse-muted">Profile</a>
+    </nav>
+
+    <script type="module" src="scripts/main.js"></script>
+  </body>
+</html>

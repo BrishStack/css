@@ -3,51 +3,122 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Field Manual — No-Build Wiki (@brishstack/css/runtime)</title>
+    <title>Field Manual — Documentation &amp; Wiki</title>
     <script type="module">
       import { startRuntime } from '/@brishstack/css/runtime.js';
       startRuntime();
     </script>
   </head>
-  <body class="bg-white font-sans text-neutral-900 antialiased">
-    <div class="mx-auto grid min-h-screen max-w-6xl grid-cols-12">
-      <aside class="hidden border-r border-neutral-200 p-6 md:col-span-3 md:block">
-        <div class="mb-4 font-bold">Field Manual</div>
-        <nav class="space-y-4 text-sm">
+  <body class="min-h-screen bg-white font-sans text-neutral-900 antialiased dark:bg-neutral-950 dark:text-neutral-100">
+    <header class="sticky top-0 z-30 border-b border-neutral-200 bg-white/90 backdrop-blur dark:border-neutral-800 dark:bg-neutral-950/90">
+      <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
+        <div class="flex items-center gap-3">
+          <button id="sidebar-toggle" type="button" aria-expanded="false" aria-controls="wiki-sidebar" class="rounded-md border border-neutral-300 px-2.5 py-1 text-xs font-medium md:hidden dark:border-neutral-700">Menu</button>
+          <a href="index.html" class="text-base font-bold tracking-tight">Field Manual</a>
+          <span class="hidden rounded-full bg-neutral-100 px-2 py-0.5 font-mono text-xs text-neutral-600 sm:inline-block dark:bg-neutral-800 dark:text-neutral-300">v1.0</span>
+        </div>
+        <div class="flex flex-1 items-center justify-end gap-2">
+          <div class="relative hidden w-full max-w-xs sm:block">
+            <input id="wiki-search" type="search" placeholder="Filter wiki... (/)" aria-label="Filter wiki pages" class="w-full rounded-lg border border-neutral-300 bg-white px-3 py-1.5 text-sm outline-none focus:border-blue-600 dark:border-neutral-700 dark:bg-neutral-900" />
+            <span id="search-status" class="sr-only" aria-live="polite"></span>
+          </div>
+          <button id="theme-toggle" type="button" class="rounded-lg border border-neutral-300 px-3 py-1.5 text-xs font-medium hover:bg-neutral-100 dark:border-neutral-700 dark:hover:bg-neutral-900">
+            <span data-theme-label>Dark</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="mx-auto grid max-w-7xl grid-cols-1 md:grid-cols-12">
+      <aside id="wiki-sidebar" class="hidden border-b border-neutral-200 p-5 md:col-span-3 md:block md:border-b-0 md:border-r dark:border-neutral-800">
+        <nav data-sidebar-nav aria-label="Wiki navigation" class="space-y-6 text-sm">
           <div>
-            <div class="mb-1 font-mono text-xs uppercase text-neutral-400">Getting Started</div>
-            <ul class="space-y-1 text-neutral-600">
-              <li><a href="#intro" class="font-medium text-neutral-900">Introduction</a></li>
-              <li><a href="#install">No-build setup</a></li>
-              <li><a href="#layers">Cascade layers</a></li>
+            <div class="mb-2 font-mono text-xs font-semibold uppercase tracking-wider text-neutral-500">Overview</div>
+            <ul class="space-y-1">
+              <li><a href="index.html" class="block rounded-md px-2.5 py-1.5 font-medium hover:bg-neutral-100 dark:hover:bg-neutral-900">Home</a></li>
+              <li><a href="getting-started.html" class="block rounded-md px-2.5 py-1.5 hover:bg-neutral-100 dark:hover:bg-neutral-900">Getting Started</a></li>
             </ul>
           </div>
           <div>
-            <div class="mb-1 font-mono text-xs uppercase text-neutral-400">Security</div>
-            <ul class="space-y-1 text-neutral-600">
-              <li><a href="#safety">URL allow-list</a></li>
+            <div class="mb-2 font-mono text-xs font-semibold uppercase tracking-wider text-neutral-500">Documentation</div>
+            <ul class="space-y-1">
+              <li><a href="guides.html" class="block rounded-md px-2.5 py-1.5 hover:bg-neutral-100 dark:hover:bg-neutral-900">Guides</a></li>
+              <li><a href="reference.html" class="block rounded-md px-2.5 py-1.5 hover:bg-neutral-100 dark:hover:bg-neutral-900">API &amp; Token Reference</a></li>
+              <li><a href="faq.html" class="block rounded-md px-2.5 py-1.5 hover:bg-neutral-100 dark:hover:bg-neutral-900">FAQ &amp; Troubleshooting</a></li>
             </ul>
           </div>
         </nav>
       </aside>
-      <main class="col-span-12 px-6 py-10 md:col-span-9 md:px-12">
-        <div class="mb-4 font-mono text-xs text-neutral-500">Docs / Getting Started / Introduction</div>
-        <h1 id="intro" class="text-4xl font-bold tracking-tight">No-Build Wiki</h1>
-        <p class="mt-4 max-w-2xl text-base leading-relaxed text-neutral-600">
-          This entire wiki runs directly in the browser using <code class="rounded bg-neutral-100 px-1.5 py-0.5 font-mono text-sm">@brishstack/css/runtime</code> with zero bundler or build step.
+
+      <main class="px-6 py-10 md:col-span-9 md:px-12">
+        <div class="mb-3 font-mono text-xs text-neutral-500">Wiki / Overview</div>
+        <h1 class="text-4xl font-bold tracking-tight">Field Manual</h1>
+        <p class="mt-4 max-w-2xl text-base leading-relaxed text-neutral-600 dark:text-neutral-300">
+          Your internal engineering handbook and CSS architecture guide — running directly in the browser via <code class="rounded bg-neutral-100 px-1.5 py-0.5 font-mono text-sm dark:bg-neutral-800">@brishstack/css/runtime</code> with zero build step.
         </p>
-        <section id="install" class="mt-8">
-          <h2 class="text-2xl font-semibold">No-build setup</h2>
-          <p class="mt-2 text-sm text-neutral-600">Import <code>startRuntime()</code> in <code>&lt;head&gt;</code>. Classes are styled synchronously via <code>adoptedStyleSheets</code>.</p>
+
+        <section class="mt-10 grid gap-4 sm:grid-cols-2">
+          <a href="getting-started.html" class="rounded-xl border border-neutral-200 p-5 transition hover:border-blue-500 dark:border-neutral-800">
+            <div class="font-mono text-xs text-blue-600 dark:text-blue-400">01 · Setup</div>
+            <h2 class="mt-1 text-lg font-semibold">Getting Started</h2>
+            <p class="mt-1.5 text-sm text-neutral-600 dark:text-neutral-400">Install, project structure, and your first build in under two minutes.</p>
+          </a>
+          <a href="guides.html" class="rounded-xl border border-neutral-200 p-5 transition hover:border-blue-500 dark:border-neutral-800">
+            <div class="font-mono text-xs text-blue-600 dark:text-blue-400">02 · Patterns</div>
+            <h2 class="mt-1 text-lg font-semibold">Guides</h2>
+            <p class="mt-1.5 text-sm text-neutral-600 dark:text-neutral-400">Theming, dark mode, responsive grids, accessibility, and performance.</p>
+          </a>
+          <a href="reference.html" class="rounded-xl border border-neutral-200 p-5 transition hover:border-blue-500 dark:border-neutral-800">
+            <div class="font-mono text-xs text-blue-600 dark:text-blue-400">03 · Specs</div>
+            <h2 class="mt-1 text-lg font-semibold">API &amp; Token Reference</h2>
+            <p class="mt-1.5 text-sm text-neutral-600 dark:text-neutral-400">CLI flags, block directives, and core design token scales.</p>
+          </a>
+          <a href="faq.html" class="rounded-xl border border-neutral-200 p-5 transition hover:border-blue-500 dark:border-neutral-800">
+            <div class="font-mono text-xs text-blue-600 dark:text-blue-400">04 · Help</div>
+            <h2 class="mt-1 text-lg font-semibold">FAQ &amp; Troubleshooting</h2>
+            <p class="mt-1.5 text-sm text-neutral-600 dark:text-neutral-400">Quick answers for common setup, cascade, and browser questions.</p>
+          </a>
         </section>
-        <section id="layers" class="mt-8 rounded-lg border border-blue-200 bg-blue-50 p-5 text-sm text-blue-900">
-          <strong>Cascade layers:</strong> <code>bs.base</code>, <code>bs.theme</code>, <code>bs.components</code>, and <code>bs.utilities</code> ensure utilities always override components cleanly.
+
+        <section class="mt-12">
+          <h2 class="text-xl font-semibold">Recently updated pages</h2>
+          <div class="mt-4 overflow-x-auto rounded-xl border border-neutral-200 dark:border-neutral-800">
+            <table class="w-full text-left text-sm">
+              <thead class="bg-neutral-50 text-xs uppercase text-neutral-500 dark:bg-neutral-900">
+                <tr>
+                  <th class="px-4 py-3 font-medium">Page</th>
+                  <th class="px-4 py-3 font-medium">Section</th>
+                  <th class="px-4 py-3 font-medium">Updated</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-neutral-200 dark:divide-neutral-800">
+                <tr>
+                  <td class="px-4 py-3"><a href="reference.html" class="font-medium text-blue-600 hover:underline dark:text-blue-400">Block Directives Reference</a></td>
+                  <td class="px-4 py-3 text-neutral-600 dark:text-neutral-400">Reference</td>
+                  <td class="px-4 py-3 font-mono text-xs text-neutral-500">Dec 19, 2026</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3"><a href="guides.html#theming" class="font-medium text-blue-600 hover:underline dark:text-blue-400">Scoped @theme dark mode</a></td>
+                  <td class="px-4 py-3 text-neutral-600 dark:text-neutral-400">Guides</td>
+                  <td class="px-4 py-3 font-mono text-xs text-neutral-500">Dec 18, 2026</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3"><a href="getting-started.html" class="font-medium text-blue-600 hover:underline dark:text-blue-400">Zero-dependency setup</a></td>
+                  <td class="px-4 py-3 text-neutral-600 dark:text-neutral-400">Setup</td>
+                  <td class="px-4 py-3 font-mono text-xs text-neutral-500">Dec 16, 2026</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
         </section>
-        <section id="safety" class="mt-8">
-          <h2 class="text-2xl font-semibold">Safety by default</h2>
-          <p class="mt-2 text-sm text-neutral-600">External <code>url()</code> values are blocked by default unless explicitly permitted via <code>allowedUrls</code>, and class count is bounded to protect memory.</p>
-        </section>
+
+        <footer class="mt-14 flex items-center justify-between border-t border-neutral-200 pt-6 text-sm dark:border-neutral-800">
+          <span class="text-neutral-500">Field Manual Wiki</span>
+          <a href="getting-started.html" class="font-medium text-blue-600 hover:underline dark:text-blue-400">Next: Getting Started &rarr;</a>
+        </footer>
       </main>
     </div>
+
+    <script type="module" src="scripts/main.js"></script>
   </body>
 </html>

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Explore — Pulse</title>
+    <link rel="stylesheet" href="dist/main.css" />
+  </head>
+  <body>
+    <div class="pulse-shell">
+      <aside class="pulse-sidebar" aria-label="Primary navigation">
+        <a href="index.html" class="mb-3 flex items-center gap-2 px-3 py-1 text-xl font-bold tracking-tight">
+          <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-pulse-card border border-pulse text-pulse-brand">P</span>
+          <span>Pulse</span>
+        </a>
+        <a href="index.html" class="pulse-nav-link">Home</a>
+        <a href="explore.html" class="pulse-nav-link pulse-nav-link-active" aria-current="page">Explore</a>
+        <a href="notifications.html" class="pulse-nav-link justify-between">
+          <span>Notifications</span>
+          <span class="pulse-badge hidden" data-unread-badge>0</span>
+        </a>
+        <a href="messages.html" class="pulse-nav-link">Messages</a>
+        <a href="profile.html" class="pulse-nav-link">Profile</a>
+        <button type="button" class="pulse-btn-outline mt-auto justify-center" data-theme-toggle>
+          <span data-theme-label>Dark mode</span>
+        </button>
+      </aside>
+
+      <main class="pulse-main">
+        <header class="pulse-topbar gap-3">
+          <h1 class="text-lg font-bold tracking-tight">Explore</h1>
+          <input id="explore-search" type="search" class="pulse-input max-w-xs" placeholder="Filter topics, creators, posts..." aria-label="Filter explore content" />
+        </header>
+
+        <section class="border-b border-pulse p-4">
+          <h2 class="mb-3 text-sm font-bold">Featured creators</h2>
+          <div id="explore-creators" class="grid gap-3 md:grid-cols-2"></div>
+        </section>
+
+        <section aria-label="Discover posts">
+          <div class="border-b border-pulse px-4 py-3">
+            <h2 class="text-sm font-bold">Discover posts</h2>
+          </div>
+          <div id="explore-results"></div>
+        </section>
+      </main>
+
+      <aside class="pulse-rightbar" aria-label="Discovery sidebar">
+        <section class="pulse-card">
+          <h2 class="mb-2 text-sm font-bold">Trending topics</h2>
+          <div id="trends-list" class="flex flex-col gap-1"></div>
+        </section>
+        <section class="pulse-card">
+          <h2 class="mb-3 text-sm font-bold">Who to follow</h2>
+          <div id="who-to-follow" class="flex flex-col gap-3"></div>
+        </section>
+      </aside>
+    </div>
+
+    <nav class="pulse-bottomnav" aria-label="Mobile navigation">
+      <a href="index.html" class="text-xs text-pulse-muted">Home</a>
+      <a href="explore.html" class="text-xs font-semibold text-pulse-brand" aria-current="page">Explore</a>
+      <a href="notifications.html" class="text-xs text-pulse-muted">Alerts</a>
+      <a href="messages.html" class="text-xs text-pulse-muted">DMs</a>
+      <a href="profile.html" class="text-xs text-pulse-muted">Profile</a>
+    </nav>
+
+    <script type="module" src="scripts/main.js"></script>
+  </body>
+</html>

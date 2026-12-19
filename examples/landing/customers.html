@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Customers — Relay</title>
+    <link rel="stylesheet" href="dist/main.css" />
+  </head>
+  <body>
+    <header class="relay-header">
+      <div class="relay-container relay-header-inner">
+        <a href="index.html" class="relay-logo">
+          <span class="relay-logo-mark" aria-hidden="true">R</span>
+          <span>Relay</span>
+        </a>
+        <nav class="relay-nav" aria-label="Main navigation">
+          <a href="features.html" class="relay-nav-link">Features</a>
+          <a href="pricing.html" class="relay-nav-link">Pricing</a>
+          <a href="customers.html" class="relay-nav-link is-active" aria-current="page">Customers</a>
+          <a href="contact.html" class="relay-nav-link">Contact</a>
+        </nav>
+        <div class="relay-header-actions">
+          <button id="theme-toggle" type="button" class="theme-toggle" aria-label="Switch to dark mode">
+            <span data-icon="moon" aria-hidden="true">☾</span>
+            <span data-icon="sun" class="is-hidden" aria-hidden="true">☀</span>
+          </button>
+          <a href="pricing.html" class="btn-relay btn-relay-primary btn-relay-sm">Start free</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="relay-page-hero">
+        <div class="relay-container">
+          <p class="relay-eyebrow">Customer Stories</p>
+          <h1 class="relay-page-title">How high-velocity teams run operations on Relay.</h1>
+          <p class="relay-page-subtitle">Real outcomes across fintech, developer tools, logistics, and healthcare teams.</p>
+        </div>
+      </section>
+
+      <section class="relay-section">
+        <div class="relay-container">
+          <div class="filter-bar">
+            <button type="button" class="filter-chip is-active" data-filter-industry="all" aria-pressed="true">All</button>
+            <button type="button" class="filter-chip" data-filter-industry="fintech" aria-pressed="false">FinTech</button>
+            <button type="button" class="filter-chip" data-filter-industry="devtools" aria-pressed="false">DevTools</button>
+            <button type="button" class="filter-chip" data-filter-industry="logistics" aria-pressed="false">Logistics</button>
+          </div>
+
+          <div class="relay-grid-3">
+            <article class="relay-card" data-story-industry="fintech">
+              <span class="relay-badge">FinTech</span>
+              <h3 class="mt-2">Northstar cut incident response time by 64%.</h3>
+              <p class="text-muted mt-1">Replaced 19 custom AWS Lambdas with versioned triage flows across PagerDuty, Linear, and Slack.</p>
+              <p class="mt-3" style="font-size: 0.85rem"><strong>Hannah Park</strong> · VP Engineering</p>
+            </article>
+            <article class="relay-card" data-story-industry="devtools">
+              <span class="relay-badge">DevTools</span>
+              <h3 class="mt-2">Cobalt Labs automated release approvals in 1 day.</h3>
+              <p class="text-muted mt-1">Every high-risk deploy routes through automated checks and Slack approval gates with immutable logs.</p>
+              <p class="mt-3" style="font-size: 0.85rem"><strong>Ravi Menon</strong> · Platform Lead</p>
+            </article>
+            <article class="relay-card" data-story-industry="logistics">
+              <span class="relay-badge">Logistics</span>
+              <h3 class="mt-2">Harborline saves 38 ops hours every week.</h3>
+              <p class="text-muted mt-1">Automated customs exception routing across ERP, support inbox, and carrier webhooks.</p>
+              <p class="mt-3" style="font-size: 0.85rem"><strong>Claire Bennett</strong> · CTO</p>
+            </article>
+            <article class="relay-card" data-story-industry="fintech">
+              <span class="relay-badge">FinTech</span>
+              <h3 class="mt-2">Strata passed SOC 2 audit with zero findings.</h3>
+              <p class="text-muted mt-1">Exportable approval trails replaced manual spreadsheet reviews for finance and compliance.</p>
+              <p class="mt-3" style="font-size: 0.85rem"><strong>Omar Farooq</strong> · Head of Ops</p>
+            </article>
+            <article class="relay-card" data-story-industry="devtools">
+              <span class="relay-badge">DevTools</span>
+              <h3 class="mt-2">Kiln unified customer feedback from 6 channels.</h3>
+              <p class="text-muted mt-1">Automatically enriches GitHub issues and support tickets with account tier and ARR context.</p>
+              <p class="mt-3" style="font-size: 0.85rem"><strong>Maya Ortiz</strong> · Head of Product</p>
+            </article>
+            <article class="relay-card" data-story-industry="logistics">
+              <span class="relay-badge">Logistics</span>
+              <h3 class="mt-2">Meridian Freight scaled to 4x volume cleanly.</h3>
+              <p class="text-muted mt-1">Dead-letter replay and automatic retries kept partner API syncs at 99.99% delivery during peak season.</p>
+              <p class="mt-3" style="font-size: 0.85rem"><strong>David Lind</strong> · Director of Systems</p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="relay-footer">
+      <div class="relay-container">
+        <div class="relay-footer-bottom" style="border-top: 0; padding-top: 0">
+          <span>&copy; 2026 Relay Software Inc.</span>
+          <div class="flex-row">
+            <a href="features.html">Features</a>
+            <a href="pricing.html">Pricing</a>
+            <a href="contact.html">Contact</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="scripts/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Features — Relay</title>
+    <link rel="stylesheet" href="dist/main.css" />
+  </head>
+  <body>
+    <header class="relay-header">
+      <div class="relay-container relay-header-inner">
+        <a href="index.html" class="relay-logo">
+          <span class="relay-logo-mark" aria-hidden="true">R</span>
+          <span>Relay</span>
+        </a>
+        <nav class="relay-nav" aria-label="Main navigation">
+          <a href="features.html" class="relay-nav-link is-active" aria-current="page">Features</a>
+          <a href="pricing.html" class="relay-nav-link">Pricing</a>
+          <a href="customers.html" class="relay-nav-link">Customers</a>
+          <a href="contact.html" class="relay-nav-link">Contact</a>
+        </nav>
+        <div class="relay-header-actions">
+          <button id="theme-toggle" type="button" class="theme-toggle" aria-label="Switch to dark mode">
+            <span data-icon="moon" aria-hidden="true">☾</span>
+            <span data-icon="sun" class="is-hidden" aria-hidden="true">☀</span>
+          </button>
+          <a href="pricing.html" class="btn-relay btn-relay-primary btn-relay-sm">Start free</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="relay-page-hero">
+        <div class="relay-container">
+          <p class="relay-eyebrow">Features</p>
+          <h1 class="relay-page-title">Built for reliability at every step.</h1>
+          <p class="relay-page-subtitle">Visual orchestration, real-time analytics, fine-grained access control, and developer-friendly extensibility in one platform.</p>
+        </div>
+      </section>
+
+      <section class="relay-section">
+        <div class="relay-container" style="display: flex; flex-direction: column; gap: 4rem">
+          <div class="feature-row">
+            <div>
+              <p class="relay-eyebrow">Automation</p>
+              <h2 class="relay-section-title">Compose workflows without fighting YAML.</h2>
+              <p class="text-muted">Chain triggers, conditional branches, parallel fan-outs, and human approvals with deterministic execution guarantees.</p>
+              <ul class="relay-check-list">
+                <li><span class="check-icon" aria-hidden="true">✓</span><span>Instant draft previews and rollback to any version</span></li>
+                <li><span class="check-icon" aria-hidden="true">✓</span><span>Schema validation on every incoming webhook payload</span></li>
+                <li><span class="check-icon" aria-hidden="true">✓</span><span>Automatic exponential backoff with configurable DLQ</span></li>
+              </ul>
+            </div>
+            <div class="feature-panel">
+              <div class="mock-step mb-2">
+                <div>
+                  <div class="mock-step-title">Trigger: GitHub PR merged</div>
+                  <div class="mock-step-meta">repo: core-platform · branch: main</div>
+                </div>
+                <span class="relay-badge">Active</span>
+              </div>
+              <div class="mock-step mb-2">
+                <div>
+                  <div class="mock-step-title">Branch: touches /billing/*</div>
+                  <div class="mock-step-meta">Require Finance review in Slack</div>
+                </div>
+                <span class="mock-step-meta font-mono">rule</span>
+              </div>
+              <div class="mock-step">
+                <div>
+                  <div class="mock-step-title">Action: Notify #releases</div>
+                  <div class="mock-step-meta">Include changelog diff &amp; owner</div>
+                </div>
+                <span class="relay-badge relay-badge-success">200 OK</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="feature-row feature-row-reverse">
+            <div>
+              <p class="relay-eyebrow">Observability</p>
+              <h2 class="relay-section-title">Real-time analytics for every execution.</h2>
+              <p class="text-muted">Spot slow external APIs, track SLA compliance, and replay failed batches in seconds with structured run histories.</p>
+              <ul class="relay-check-list">
+                <li><span class="check-icon" aria-hidden="true">✓</span><span>Per-step p50/p95/p99 latency breakdown</span></li>
+                <li><span class="check-icon" aria-hidden="true">✓</span><span>Alert routing to Slack, PagerDuty, or email</span></li>
+                <li><span class="check-icon" aria-hidden="true">✓</span><span>90-day searchable execution history on Pro+</span></li>
+              </ul>
+            </div>
+            <div class="feature-panel">
+              <div class="mock-stat-row" style="border-top: 0; padding-top: 0">
+                <div class="mock-stat-box">
+                  <div class="mock-stat-val">1.4M</div>
+                  <div class="mock-stat-lbl">Runs / 30d</div>
+                </div>
+                <div class="mock-stat-box">
+                  <div class="mock-stat-val">99.97%</div>
+                  <div class="mock-stat-lbl">Success rate</div>
+                </div>
+                <div class="mock-stat-box">
+                  <div class="mock-stat-val">112ms</div>
+                  <div class="mock-stat-lbl">p95 latency</div>
+                </div>
+              </div>
+              <p class="mt-2 text-muted" style="font-size: 0.85rem">Zero silent failures — every exception captures input state and stack trace automatically.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="relay-section relay-section-alt">
+        <div class="relay-container">
+          <div class="relay-section-head">
+            <p class="relay-eyebrow">Integrations</p>
+            <h2 class="relay-section-title">Connect the tools your team already lives in.</h2>
+          </div>
+          <div class="relay-grid-4">
+            <div class="relay-card text-center"><strong>Slack</strong><p class="text-muted mt-1" style="font-size: 0.85rem">Approvals &amp; alerts</p></div>
+            <div class="relay-card text-center"><strong>GitHub</strong><p class="text-muted mt-1" style="font-size: 0.85rem">PRs, releases, issues</p></div>
+            <div class="relay-card text-center"><strong>Linear</strong><p class="text-muted mt-1" style="font-size: 0.85rem">Triage &amp; cycles</p></div>
+            <div class="relay-card text-center"><strong>Jira</strong><p class="text-muted mt-1" style="font-size: 0.85rem">Two-way issue sync</p></div>
+            <div class="relay-card text-center"><strong>Notion</strong><p class="text-muted mt-1" style="font-size: 0.85rem">Docs &amp; databases</p></div>
+            <div class="relay-card text-center"><strong>Stripe</strong><p class="text-muted mt-1" style="font-size: 0.85rem">Billing &amp; webhooks</p></div>
+            <div class="relay-card text-center"><strong>PagerDuty</strong><p class="text-muted mt-1" style="font-size: 0.85rem">Incident escalation</p></div>
+            <div class="relay-card text-center"><strong>Postgres</strong><p class="text-muted mt-1" style="font-size: 0.85rem">Queries &amp; change feeds</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="security" class="relay-section">
+        <div class="relay-container">
+          <div class="relay-section-head">
+            <p class="relay-eyebrow">Security &amp; Compliance</p>
+            <h2 class="relay-section-title">Enterprise-grade guardrails by default.</h2>
+          </div>
+          <div class="relay-grid-3">
+            <article class="relay-card">
+              <h3>SOC 2 Type II</h3>
+              <p class="text-muted mt-1">Independently audited security controls, continuous monitoring, and annual penetration testing.</p>
+            </article>
+            <article class="relay-card">
+              <h3>SSO / SAML &amp; SCIM</h3>
+              <p class="text-muted mt-1">Connect Okta, Entra ID, or Google Workspace to automate onboarding and offboarding.</p>
+            </article>
+            <article class="relay-card">
+              <h3>Encryption &amp; GDPR</h3>
+              <p class="text-muted mt-1">TLS 1.3 in transit, AES-256 at rest, and EU data residency options for regulated teams.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="relay-footer">
+      <div class="relay-container">
+        <div class="relay-footer-bottom" style="border-top: 0; padding-top: 0">
+          <span>&copy; 2026 Relay Software Inc.</span>
+          <div class="flex-row">
+            <a href="pricing.html">Pricing</a>
+            <a href="customers.html">Customers</a>
+            <a href="contact.html">Contact</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="scripts/main.js"></script>
+  </body>
+</html>

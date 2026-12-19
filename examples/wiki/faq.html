@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FAQ — Field Manual</title>
+    <script type="module">
+      import { startRuntime } from '/@brishstack/css/runtime.js';
+      startRuntime();
+    </script>
+  </head>
+  <body class="min-h-screen bg-white font-sans text-neutral-900 antialiased dark:bg-neutral-950 dark:text-neutral-100">
+    <header class="sticky top-0 z-30 border-b border-neutral-200 bg-white/90 backdrop-blur dark:border-neutral-800 dark:bg-neutral-950/90">
+      <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
+        <div class="flex items-center gap-3">
+          <button id="sidebar-toggle" type="button" aria-expanded="false" aria-controls="wiki-sidebar" class="rounded-md border border-neutral-300 px-2.5 py-1 text-xs font-medium md:hidden dark:border-neutral-700">Menu</button>
+          <a href="index.html" class="text-base font-bold tracking-tight">Field Manual</a>
+        </div>
+        <div class="flex flex-1 items-center justify-end gap-2">
+          <div class="relative hidden w-full max-w-xs sm:block">
+            <input id="wiki-search" type="search" placeholder="Search FAQ... (/)" aria-label="Search FAQ" class="w-full rounded-lg border border-neutral-300 bg-white px-3 py-1.5 text-sm outline-none focus:border-blue-600 dark:border-neutral-700 dark:bg-neutral-900" />
+          </div>
+          <button id="theme-toggle" type="button" class="rounded-lg border border-neutral-300 px-3 py-1.5 text-xs font-medium hover:bg-neutral-100 dark:border-neutral-700 dark:hover:bg-neutral-900">
+            <span data-theme-label>Dark</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="mx-auto grid max-w-7xl grid-cols-1 md:grid-cols-12">
+      <aside id="wiki-sidebar" class="hidden border-b border-neutral-200 p-5 md:col-span-3 md:block md:border-b-0 md:border-r dark:border-neutral-800">
+        <nav data-sidebar-nav aria-label="Wiki navigation" class="space-y-6 text-sm">
+          <div>
+            <div class="mb-2 font-mono text-xs font-semibold uppercase tracking-wider text-neutral-500">Overview</div>
+            <ul class="space-y-1">
+              <li><a href="index.html" class="block rounded-md px-2.5 py-1.5 hover:bg-neutral-100 dark:hover:bg-neutral-900">Home</a></li>
+              <li><a href="getting-started.html" class="block rounded-md px-2.5 py-1.5 hover:bg-neutral-100 dark:hover:bg-neutral-900">Getting Started</a></li>
+            </ul>
+          </div>
+          <div>
+            <div class="mb-2 font-mono text-xs font-semibold uppercase tracking-wider text-neutral-500">Documentation</div>
+            <ul class="space-y-1">
+              <li><a href="guides.html" class="block rounded-md px-2.5 py-1.5 hover:bg-neutral-100 dark:hover:bg-neutral-900">Guides</a></li>
+              <li><a href="reference.html" class="block rounded-md px-2.5 py-1.5 hover:bg-neutral-100 dark:hover:bg-neutral-900">API &amp; Token Reference</a></li>
+              <li><a href="faq.html" class="block rounded-md px-2.5 py-1.5 font-medium hover:bg-neutral-100 dark:hover:bg-neutral-900">FAQ &amp; Troubleshooting</a></li>
+            </ul>
+          </div>
+        </nav>
+      </aside>
+
+      <main class="px-6 py-10 md:col-span-9 md:px-12">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <div class="mb-2 font-mono text-xs text-neutral-500">Wiki / FAQ</div>
+            <h1 class="text-3xl font-bold tracking-tight">FAQ &amp; Troubleshooting</h1>
+          </div>
+          <div class="flex gap-2">
+            <button id="faq-expand-all" type="button" class="rounded-lg border border-neutral-300 px-3 py-1.5 text-xs font-medium hover:bg-neutral-100 dark:border-neutral-700 dark:hover:bg-neutral-900">Expand all</button>
+            <button id="faq-collapse-all" type="button" class="rounded-lg border border-neutral-300 px-3 py-1.5 text-xs font-medium hover:bg-neutral-100 dark:border-neutral-700 dark:hover:bg-neutral-900">Collapse all</button>
+          </div>
+        </div>
+
+        <div class="mt-8 space-y-3">
+          <details data-faq-item class="rounded-xl border border-neutral-200 p-4 dark:border-neutral-800">
+            <summary class="cursor-pointer font-semibold">Does @brishstack/css require any runtime dependencies?</summary>
+            <p class="mt-2 text-sm text-neutral-600 dark:text-neutral-400">No. The compiler, CLI, and browser runtime all ship with zero dependencies.</p>
+          </details>
+          <details data-faq-item class="rounded-xl border border-neutral-200 p-4 dark:border-neutral-800">
+            <summary class="cursor-pointer font-semibold">How does iOS 16.4 compatibility work?</summary>
+            <p class="mt-2 text-sm text-neutral-600 dark:text-neutral-400">Nested selectors like <code>&amp;:hover</code> inside <code>@components</code> are flattened automatically during compilation.</p>
+          </details>
+          <details data-faq-item class="rounded-xl border border-neutral-200 p-4 dark:border-neutral-800">
+            <summary class="cursor-pointer font-semibold">Can I mix the runtime with compiled CSS?</summary>
+            <p class="mt-2 text-sm text-neutral-600 dark:text-neutral-400">Yes. Both share the same cascade layer ordering: <code>bs.base</code>, <code>bs.theme</code>, <code>bs.components</code>, and <code>bs.utilities</code>.</p>
+          </details>
+          <details data-faq-item class="rounded-xl border border-neutral-200 p-4 dark:border-neutral-800">
+            <summary class="cursor-pointer font-semibold">Why are external url() values blocked in the browser runtime?</summary>
+            <p class="mt-2 text-sm text-neutral-600 dark:text-neutral-400">To prevent untrusted user content from triggering unintended network requests. Explicitly pass <code>allowedUrls</code> when needed.</p>
+          </details>
+          <details data-faq-item class="rounded-xl border border-neutral-200 p-4 dark:border-neutral-800">
+            <summary class="cursor-pointer font-semibold">How do I run an example on a different port?</summary>
+            <p class="mt-2 text-sm text-neutral-600 dark:text-neutral-400">Set the <code>PORT</code> environment variable, e.g. <code>PORT=3000 npm start</code>. The default port is <code>2747</code>.</p>
+          </details>
+        </div>
+
+        <footer class="mt-14 flex items-center justify-between border-t border-neutral-200 pt-6 text-sm dark:border-neutral-800">
+          <a href="reference.html" class="font-medium text-neutral-600 hover:underline dark:text-neutral-400">&larr; Reference</a>
+          <a href="index.html" class="font-medium text-blue-600 hover:underline dark:text-blue-400">Back to Home &rarr;</a>
+        </footer>
+      </main>
+    </div>
+
+    <script type="module" src="scripts/main.js"></script>
+  </body>
+</html>

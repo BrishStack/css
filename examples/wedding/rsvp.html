@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>RSVP — Aarav &amp; Maya</title>
+    <link rel="stylesheet" href="dist/main.css">
+    <script src="scripts/main.js" defer></script>
+  </head>
+  <body>
+    <header class="wedding-header">
+      <div class="wedding-container wedding-header-inner">
+        <a href="index.html" class="wedding-monogram">
+          <span>Aarav</span>
+          <span class="wedding-monogram-amp">&amp;</span>
+          <span>Maya</span>
+        </a>
+        <nav class="wedding-nav" aria-label="Primary navigation">
+          <a href="index.html" class="wedding-nav-link">Home</a>
+          <a href="story.html" class="wedding-nav-link">Our Story</a>
+          <a href="schedule.html" class="wedding-nav-link">Schedule</a>
+          <a href="travel.html" class="wedding-nav-link">Travel</a>
+          <a href="registry.html" class="wedding-nav-link">Registry</a>
+          <a href="rsvp.html" class="btn-wedding btn-wedding-primary btn-wedding-sm" aria-current="page">RSVP</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="wedding-page-hero">
+        <div class="wedding-container">
+          <p class="wedding-eyebrow">Kindly Reply by April 1, 2027</p>
+          <h1 class="wedding-page-title">RSVP</h1>
+          <p class="wedding-page-subtitle">Please share your attendance, meal preference, and favorite dance-floor song below. Your response is saved locally on this device so you can review or edit it anytime.</p>
+        </div>
+      </section>
+
+      <section class="wedding-section">
+        <div class="wedding-container-narrow">
+          <div id="rsvp-form-card" class="wedding-card" style="padding: 2.25rem;">
+            <form id="rsvp-form" novalidate>
+              <div class="form-grid">
+                <div class="form-field">
+                  <label for="fullName" class="form-label">Guest Full Name *</label>
+                  <input id="fullName" name="fullName" type="text" class="form-input" placeholder="e.g. Priya Sharma" required autocomplete="name">
+                </div>
+
+                <div class="form-field">
+                  <label for="email" class="form-label">Email Address *</label>
+                  <input id="email" name="email" type="email" class="form-input" placeholder="priya@example.com" required autocomplete="email">
+                </div>
+
+                <div class="form-field form-field-full">
+                  <span class="form-label">Will you be attending? *</span>
+                  <div class="attendance-toggle">
+                    <label class="attendance-option">
+                      <input type="radio" name="attending" value="yes" checked>
+                      <span class="attendance-card">Joyfully Accepts</span>
+                    </label>
+                    <label class="attendance-option">
+                      <input type="radio" name="attending" value="no">
+                      <span class="attendance-card">Regretfully Declines</span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+              <div id="attending-details" class="form-grid mt-3">
+                <div class="form-field">
+                  <label for="guests" class="form-label">Number of Guests</label>
+                  <select id="guests" name="guests" class="form-select">
+                    <option value="1">1 Guest</option>
+                    <option value="2">2 Guests</option>
+                    <option value="3">3 Guests</option>
+                    <option value="4">4 Guests</option>
+                  </select>
+                </div>
+
+                <div class="form-field">
+                  <label for="receptionMeal" class="form-label">Saturday Dinner Preference</label>
+                  <select id="receptionMeal" name="receptionMeal" class="form-select">
+                    <option value="seasonal-veg">Herb-Roasted Heirloom Vegetables (V)</option>
+                    <option value="pacific-salmon">Pan-Seared Pacific Salmon (GF)</option>
+                    <option value="saffron-risotto">Saffron &amp; Wild Mushroom Risotto (V, GF)</option>
+                    <option value="braised-short-rib">Cabernet Braised Short Rib (GF)</option>
+                  </select>
+                </div>
+
+                <div class="form-field">
+                  <label for="welcomeDrinks" class="form-label">Friday Welcome Drinks</label>
+                  <select id="welcomeDrinks" name="welcomeDrinks" class="form-select">
+                    <option value="attending">Yes, we&rsquo;ll be there</option>
+                    <option value="not-attending">Cannot make Friday evening</option>
+                  </select>
+                </div>
+
+                <div class="form-field">
+                  <label for="brunch" class="form-label">Sunday Farewell Brunch</label>
+                  <select id="brunch" name="brunch" class="form-select">
+                    <option value="attending">Yes, count us in</option>
+                    <option value="not-attending">Heading home early</option>
+                  </select>
+                </div>
+
+                <div class="form-field">
+                  <label for="dietary" class="form-label">Dietary Restrictions or Allergies</label>
+                  <input id="dietary" name="dietary" type="text" class="form-input" placeholder="e.g. Nut allergy, gluten-free">
+                </div>
+
+                <div class="form-field">
+                  <label for="song" class="form-label">Song Request</label>
+                  <input id="song" name="song" type="text" class="form-input" placeholder="What gets you on the dance floor?">
+                </div>
+              </div>
+
+              <div class="form-field mt-3">
+                <label for="note" class="form-label">Note for Aarav &amp; Maya</label>
+                <textarea id="note" name="note" class="form-textarea" placeholder="Share a wish, marriage advice, or favorite memory..."></textarea>
+              </div>
+
+              <p id="rsvp-error" class="form-error is-hidden mt-2" role="alert"></p>
+
+              <div class="flex-between flex-wrap mt-4">
+                <p class="text-muted mb-0" style="font-size: 0.85rem;">Saved instantly to your browser&rsquo;s local storage.</p>
+                <button type="submit" class="btn-wedding btn-wedding-primary">Submit RSVP</button>
+              </div>
+            </form>
+          </div>
+
+          <div id="rsvp-summary" class="wedding-card wedding-card-sage is-hidden" style="padding: 2.25rem;" aria-live="polite">
+            <span class="pill-tag">RSVP Saved</span>
+            <h2 id="summary-heading" class="mt-2 mb-1" style="font-size: 2rem;">Thank you!</h2>
+            <p id="summary-lead" class="text-muted mt-0"></p>
+
+            <div id="summary-details" class="summary-list"></div>
+
+            <div class="flex-wrap" style="display: flex; gap: 0.85rem;">
+              <button type="button" id="rsvp-edit-btn" class="btn-wedding btn-wedding-primary">Edit RSVP</button>
+              <button type="button" id="rsvp-clear-btn" class="btn-wedding btn-wedding-subtle">Submit Another Response</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="wedding-footer">
+      <div class="wedding-container">
+        <p class="wedding-footer-names">Aarav &amp; Maya</p>
+        <p class="wedding-footer-meta">May 15, 2027 &nbsp;·&nbsp; Meadowbrook Estate &nbsp;·&nbsp; St. Helena, Napa Valley</p>
+        <div class="wedding-footer-links">
+          <a href="index.html">Home</a>
+          <a href="story.html">Our Story</a>
+          <a href="schedule.html">Schedule</a>
+          <a href="travel.html">Travel</a>
+          <a href="registry.html">Registry</a>
+          <a href="rsvp.html">RSVP</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

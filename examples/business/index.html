@@ -3,58 +3,340 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Northwind Advisory — Strategy &amp; Engineering (@brishstack/css)</title>
-    <link rel="stylesheet" href="./dist/main.css" />
+    <title>Northwind Advisory — Strategic Consulting for Defining Decisions</title>
+    <link rel="stylesheet" href="dist/main.css" />
   </head>
-  <body class="antialiased">
-    <header class="border-b border-biz">
-      <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-        <span class="text-lg font-bold tracking-tight">Northwind Advisory</span>
-        <nav class="hidden gap-6 text-sm text-biz-muted md:flex">
-          <a href="#practices">Practices</a>
-          <a href="#metrics">Results</a>
-          <a href="#contact">Contact</a>
+  <body class="bg-nw-bg text-nw-ink antialiased">
+    <header class="nw-header">
+      <div class="max-w-nw mx-auto px-6 h-16 flex items-center justify-between gap-4">
+        <a href="index.html" class="flex items-center gap-2.5 text-nw-ink font-semibold tracking-tight text-base whitespace-nowrap">
+          <svg aria-hidden="true" width="26" height="26" viewBox="0 0 28 28" fill="none">
+            <rect width="28" height="28" rx="6" fill="currentColor" class="text-nw-accent" />
+            <path d="M8 20V8l12 12V8" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>Northwind Advisory</span>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-1" aria-label="Primary navigation">
+          <a href="index.html" class="nw-nav-link" aria-current="page">Home</a>
+          <a href="services.html" class="nw-nav-link">Services</a>
+          <a href="case-studies.html" class="nw-nav-link">Case Studies</a>
+          <a href="about.html" class="nw-nav-link">About</a>
         </nav>
-        <a href="#contact" class="biz-btn py-2 text-xs">Schedule Briefing</a>
+
+        <div class="flex items-center gap-2">
+          <button type="button" id="theme-toggle" class="nw-btn nw-btn-ghost" aria-label="Toggle color theme">
+            <svg id="icon-moon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+            </svg>
+            <svg id="icon-sun" class="hidden" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+            </svg>
+          </button>
+          <a href="contact.html" class="nw-btn nw-btn-primary hidden sm:inline-flex">Contact</a>
+          <button type="button" id="menu-toggle" class="nw-btn nw-btn-ghost md:hidden" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-nav">
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+          </button>
+        </div>
       </div>
+
+      <nav id="mobile-nav" class="hidden md:hidden border-t border-nw bg-nw-surface px-6 py-4 space-y-1" aria-label="Mobile navigation">
+        <a href="index.html" class="block nw-nav-link" aria-current="page">Home</a>
+        <a href="services.html" class="block nw-nav-link">Services</a>
+        <a href="case-studies.html" class="block nw-nav-link">Case Studies</a>
+        <a href="about.html" class="block nw-nav-link">About</a>
+        <div class="pt-2">
+          <a href="contact.html" class="nw-btn nw-btn-primary w-full">Contact Us</a>
+        </div>
+      </nav>
     </header>
 
     <main>
-      <section class="mx-auto max-w-6xl px-6 py-20">
-        <p class="mb-3 font-mono text-xs uppercase tracking-widest text-biz-muted">Enterprise Consulting</p>
-        <h1 class="max-w-3xl text-4xl font-bold tracking-tight md:text-6xl">Practical strategy for regulated digital teams.</h1>
-        <p class="mt-5 max-w-2xl text-lg text-biz-muted">We help financial, healthcare, and logistics leaders modernize legacy platforms without halting operations.</p>
-        <div class="mt-8 flex flex-wrap gap-3">
-          <a href="#contact" class="biz-btn">Book a consultation</a>
-          <a href="#practices" class="rounded-md border border-biz px-5 py-2.5 text-sm font-semibold">Our capabilities</a>
+      <section class="max-w-nw mx-auto px-6 pt-20 pb-20 lg:pt-28 lg:pb-24">
+        <div class="max-w-3xl">
+          <p class="nw-eyebrow mb-4">Global Management &amp; Strategy Advisory</p>
+          <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-tight text-nw-ink mb-6">
+            Clear judgment for your most consequential moves.
+          </h1>
+          <p class="text-lg text-nw-muted leading-relaxed mb-9 max-w-2xl">
+            Northwind Advisory partners with boards, chief executives, and operating leaders to
+            unlock durable growth, reshape complex operations, and execute high-stakes transactions.
+          </p>
+          <div class="flex flex-wrap items-center gap-4">
+            <a href="contact.html" class="nw-btn nw-btn-primary px-6 py-3">Schedule a Consultation</a>
+            <a href="case-studies.html" class="nw-btn nw-btn-secondary px-6 py-3">Explore Client Outcomes</a>
+          </div>
         </div>
       </section>
 
-      <section id="metrics" class="bg-navy py-14 text-white">
-        <div class="mx-auto grid max-w-6xl grid-cols-2 gap-8 px-6 md:grid-cols-4">
-          <div><div class="text-3xl font-bold">140+</div><div class="text-xs opacity-75">Enterprise engagements</div></div>
-          <div><div class="text-3xl font-bold">99.98%</div><div class="text-xs opacity-75">Migration uptime</div></div>
-          <div><div class="text-3xl font-bold">18 mo</div><div class="text-xs opacity-75">Average ROI payback</div></div>
-          <div><div class="text-3xl font-bold">12</div><div class="text-xs opacity-75">Countries served</div></div>
+      <section class="border-y border-nw bg-nw-surface-alt">
+        <div class="max-w-nw mx-auto px-6 py-8">
+          <p class="text-xs font-semibold uppercase tracking-widest text-nw-muted text-center mb-6">
+            Trusted by leadership teams across financial services, energy, healthcare, and industry
+          </p>
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-6 items-center text-center text-sm font-semibold tracking-wider text-nw-muted uppercase">
+            <span>Veridian</span>
+            <span>Skandia Power</span>
+            <span>Kestrel Sys</span>
+            <span>Alder Bank</span>
+            <span>Harbor &amp; Loom</span>
+            <span>Cairn Bio</span>
+          </div>
         </div>
       </section>
 
-      <section id="practices" class="mx-auto max-w-6xl px-6 py-20">
-        <h2 class="mb-8 text-2xl font-bold">Core Practices</h2>
-        <div class="grid gap-6 md:grid-cols-3">
-          <div class="rounded-lg border border-biz p-6"><h3 class="mb-2 font-semibold">Cloud Modernization</h3><p class="text-sm text-biz-muted">Incremental lift-and-shift, containerization, and cost governance.</p></div>
-          <div class="rounded-lg border border-biz p-6"><h3 class="mb-2 font-semibold">Security &amp; Compliance</h3><p class="text-sm text-biz-muted">Threat modeling, SOC 2 readiness, and automated policy gates.</p></div>
-          <div class="rounded-lg border border-biz p-6"><h3 class="mb-2 font-semibold">Data &amp; AI Platforms</h3><p class="text-sm text-biz-muted">Trusted data pipelines, retrieval systems, and audit-ready workflows.</p></div>
+      <section class="nw-band-dark">
+        <div class="max-w-nw mx-auto px-6 py-16 grid grid-cols-2 lg:grid-cols-4 gap-8">
+          <div>
+            <p class="text-3xl sm:text-4xl font-bold tracking-tight">$4.2B</p>
+            <p class="text-sm mt-2 opacity-75">Enterprise value unlocked</p>
+          </div>
+          <div>
+            <p class="text-3xl sm:text-4xl font-bold tracking-tight">140+</p>
+            <p class="text-sm mt-2 opacity-75">Global enterprise mandates</p>
+          </div>
+          <div>
+            <p class="text-3xl sm:text-4xl font-bold tracking-tight">18</p>
+            <p class="text-sm mt-2 opacity-75">Markets actively served</p>
+          </div>
+          <div>
+            <p class="text-3xl sm:text-4xl font-bold tracking-tight">94%</p>
+            <p class="text-sm mt-2 opacity-75">Multi-year client retention</p>
+          </div>
         </div>
       </section>
 
-      <section id="contact" class="mx-auto max-w-6xl px-6 pb-20">
-        <div class="rounded-lg border border-biz bg-slate-50 p-8 md:flex md:items-center md:justify-between">
-          <div><h2 class="text-xl font-bold">Ready to plan your next quarter?</h2><p class="mt-1 text-sm text-biz-muted">Speak directly with a principal partner.</p></div>
-          <a href="mailto:advisory@example.com" class="biz-btn mt-4 md:mt-0">advisory@example.com</a>
+      <section class="max-w-nw mx-auto px-6 py-20">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+          <div>
+            <p class="nw-eyebrow mb-3">Capabilities</p>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-nw-ink">
+              Four focused practice areas.
+            </h2>
+          </div>
+          <a href="services.html" class="text-sm font-semibold text-nw-accent hover:underline">
+            View full service directory →
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <article class="nw-card p-6">
+            <p class="text-xs font-mono text-nw-accent mb-3">01</p>
+            <h3 class="text-lg font-semibold text-nw-ink mb-2">Strategy &amp; Growth</h3>
+            <p class="text-sm text-nw-muted leading-relaxed">
+              Portfolio prioritization, market entry sequencing, and pricing architecture built on verifiable unit economics.
+            </p>
+          </article>
+          <article class="nw-card p-6">
+            <p class="text-xs font-mono text-nw-accent mb-3">02</p>
+            <h3 class="text-lg font-semibold text-nw-ink mb-2">Operations &amp; Supply</h3>
+            <p class="text-sm text-nw-muted leading-relaxed">
+              Procurement redesign, dual-sourcing resilience, and margin turnaround programs embedded alongside plant and line teams.
+            </p>
+          </article>
+          <article class="nw-card p-6">
+            <p class="text-xs font-mono text-nw-accent mb-3">03</p>
+            <h3 class="text-lg font-semibold text-nw-ink mb-2">Digital Transformation</h3>
+            <p class="text-sm text-nw-muted leading-relaxed">
+              Core platform modernization, operating model rewiring, and pragmatic AI adoption with measurable P&amp;L payback.
+            </p>
+          </article>
+          <article class="nw-card p-6">
+            <p class="text-xs font-mono text-nw-accent mb-3">04</p>
+            <h3 class="text-lg font-semibold text-nw-ink mb-2">M&amp;A Advisory</h3>
+            <p class="text-sm text-nw-muted leading-relaxed">
+              Commercial due diligence, carve-out readiness, and 100-day post-merger integration offices led by senior partners.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="bg-nw-surface-alt border-y border-nw">
+        <div class="max-w-nw mx-auto px-6 py-20">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+            <div>
+              <p class="nw-eyebrow mb-3">Featured Case Studies</p>
+              <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-nw-ink">
+                Selected client impact.
+              </h2>
+            </div>
+            <a href="case-studies.html" class="text-sm font-semibold text-nw-accent hover:underline">
+              Browse all outcomes →
+            </a>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <article class="nw-card nw-card-interactive p-6 flex flex-col justify-between gap-6">
+              <div>
+                <span class="nw-badge mb-4">FinTech</span>
+                <h3 class="text-lg font-semibold leading-snug text-nw-ink mb-2">
+                  Scaling cross-border treasury operations across 14 markets
+                </h3>
+                <p class="text-sm text-nw-muted leading-relaxed">
+                  Consolidated banking corridors and automated FX pricing guardrails ahead of public listing.
+                </p>
+              </div>
+              <div class="pt-4 border-t border-nw">
+                <p class="text-2xl font-bold text-nw-accent">+38%</p>
+                <p class="text-xs text-nw-muted">Net margin improvement</p>
+              </div>
+            </article>
+
+            <article class="nw-card nw-card-interactive p-6 flex flex-col justify-between gap-6">
+              <div>
+                <span class="nw-badge mb-4">Healthcare</span>
+                <h3 class="text-lg font-semibold leading-snug text-nw-ink mb-2">
+                  Clinical capacity turnaround across a 9-hospital system
+                </h3>
+                <p class="text-sm text-nw-muted leading-relaxed">
+                  Centralized surgical scheduling and renegotiated core vendor contracts to restore EBITDA.
+                </p>
+              </div>
+              <div class="pt-4 border-t border-nw">
+                <p class="text-2xl font-bold text-nw-accent">$64M</p>
+                <p class="text-xs text-nw-muted">Annualized cost savings</p>
+              </div>
+            </article>
+
+            <article class="nw-card nw-card-interactive p-6 flex flex-col justify-between gap-6">
+              <div>
+                <span class="nw-badge mb-4">Energy</span>
+                <h3 class="text-lg font-semibold leading-snug text-nw-ink mb-2">
+                  Capital allocation for a 2.4 GW battery storage rollout
+                </h3>
+                <p class="text-sm text-nw-muted leading-relaxed">
+                  Engineered blended financing and revenue floors across four Nordic grid jurisdictions.
+                </p>
+              </div>
+              <div class="pt-4 border-t border-nw">
+                <p class="text-2xl font-bold text-nw-accent">2.4 GW</p>
+                <p class="text-xs text-nw-muted">Bankable pipeline approved</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="max-w-nw mx-auto px-6 py-20">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <div class="lg:col-span-7">
+            <p class="nw-eyebrow mb-3">Leadership Spotlight</p>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-nw-ink mb-5">
+              Senior partners stay inside the work.
+            </h2>
+            <p class="text-nw-muted leading-relaxed mb-6">
+              Every Northwind engagement is staffed with experienced principals and domain specialists
+              who own outcomes alongside your executive team—not rotated junior decks handed off after scoping.
+            </p>
+            <div class="flex flex-wrap gap-6 mb-8">
+              <div class="flex items-center gap-3">
+                <span class="nw-monogram">EL</span>
+                <div>
+                  <p class="text-sm font-semibold text-nw-ink">Eleanor Lindqvist</p>
+                  <p class="text-xs text-nw-muted">Managing Partner</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-3">
+                <span class="nw-monogram">DO</span>
+                <div>
+                  <p class="text-sm font-semibold text-nw-ink">David Okafor</p>
+                  <p class="text-xs text-nw-muted">Head of Strategy</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-3">
+                <span class="nw-monogram">MT</span>
+                <div>
+                  <p class="text-sm font-semibold text-nw-ink">Mei-Ling Tan</p>
+                  <p class="text-xs text-nw-muted">M&amp;A Practice Lead</p>
+                </div>
+              </div>
+            </div>
+            <a href="about.html" class="nw-btn nw-btn-secondary">Meet the Leadership Team</a>
+          </div>
+
+          <div class="lg:col-span-5">
+            <blockquote class="nw-card p-8 bg-nw-surface-alt">
+              <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="currentColor" class="text-nw-accent opacity-35 mb-4">
+                <path d="M10 7H6a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h2v2a3 3 0 0 1-3 3v2a5 5 0 0 0 5-5V7zm10 0h-4a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h2v2a3 3 0 0 1-3 3v2a5 5 0 0 0 5-5V7z" />
+              </svg>
+              <p class="font-display text-xl leading-relaxed text-nw-ink mb-6">
+                “Northwind brought rare operational discipline to our post-merger integration. They helped us hit our Year 1 synergy targets two quarters early with zero client disruption.”
+              </p>
+              <footer>
+                <p class="text-sm font-semibold text-nw-ink">Catherine Morales</p>
+                <p class="text-xs text-nw-muted">Chief Operating Officer, Alder Commercial Bank</p>
+              </footer>
+            </blockquote>
+          </div>
+        </div>
+      </section>
+
+      <section class="nw-band-dark">
+        <div class="max-w-nw mx-auto px-6 py-20 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+          <div class="max-w-2xl">
+            <p class="text-xs font-bold uppercase tracking-widest opacity-70 mb-3">Ready to begin?</p>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight mb-3">
+              Start a confidential conversation with our partners.
+            </h2>
+            <p class="opacity-80 leading-relaxed">
+              We respond to new client inquiries within one business day across New York, London, Singapore, and Zurich.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-3 shrink-0">
+            <a href="contact.html" class="nw-btn nw-btn-light px-6 py-3">Request a Briefing</a>
+            <a href="services.html" class="nw-btn nw-btn-outline-light px-6 py-3">Our Capabilities</a>
+          </div>
         </div>
       </section>
     </main>
-    <footer class="border-t border-biz py-8 text-center text-xs text-biz-muted">© 2026 Northwind Advisory · Built with @brishstack/css</footer>
+
+    <footer class="border-t border-nw bg-nw-surface">
+      <div class="max-w-nw mx-auto px-6 py-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 text-sm">
+        <div>
+          <p class="font-semibold text-nw-ink mb-3">Northwind Advisory</p>
+          <p class="text-nw-muted leading-relaxed">
+            Independent management consulting for boards and operators navigating growth, complexity, and transformation.
+          </p>
+        </div>
+        <div>
+          <p class="font-semibold text-nw-ink mb-3">Firm</p>
+          <ul class="space-y-2 text-nw-muted">
+            <li><a href="index.html" class="hover:text-nw-ink">Home</a></li>
+            <li><a href="services.html" class="hover:text-nw-ink">Services</a></li>
+            <li><a href="case-studies.html" class="hover:text-nw-ink">Case Studies</a></li>
+            <li><a href="about.html" class="hover:text-nw-ink">About Us</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="font-semibold text-nw-ink mb-3">Practices</p>
+          <ul class="space-y-2 text-nw-muted">
+            <li><a href="services.html#strategy" class="hover:text-nw-ink">Strategy &amp; Growth</a></li>
+            <li><a href="services.html#operations" class="hover:text-nw-ink">Operations &amp; Supply Chain</a></li>
+            <li><a href="services.html#digital" class="hover:text-nw-ink">Digital Transformation</a></li>
+            <li><a href="services.html#ma" class="hover:text-nw-ink">M&amp;A Advisory</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="font-semibold text-nw-ink mb-3">Global Offices</p>
+          <ul class="space-y-2 text-nw-muted">
+            <li>New York · 200 Park Avenue</li>
+            <li>London · 15 Bishopsgate</li>
+            <li>Singapore · 8 Marina View</li>
+            <li>Zurich · Talstrasse 82</li>
+          </ul>
+        </div>
+      </div>
+      <div class="border-t border-nw">
+        <div class="max-w-nw mx-auto px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-nw-muted">
+          <p>© 2026 Northwind Advisory LLC. All rights reserved.</p>
+          <p>Built with @brishstack/css</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="scripts/main.js"></script>
   </body>
 </html>

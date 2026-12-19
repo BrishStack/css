@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sections — The Meridian</title>
+    <link rel="stylesheet" href="dist/main.css" />
+  </head>
+  <body>
+    <header class="news-masthead">
+      <div class="mx-auto max-w-6xl px-5">
+        <div class="flex items-center justify-between py-3">
+          <a href="index.html" class="font-serif text-2xl font-bold">The Meridian</a>
+          <div class="flex items-center gap-3">
+            <a href="opinion.html" class="text-sm hover:underline">Opinion</a>
+            <button type="button" class="news-btn-outline py-1 text-xs" data-theme-toggle>Dark</button>
+            <a href="subscribe.html" class="news-btn news-btn-accent py-1 text-xs">Subscribe</a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="mx-auto max-w-5xl px-5 py-10">
+      <h1 id="section-title" class="font-serif text-4xl font-bold">All Sections</h1>
+      <div id="section-filters" class="mt-5 flex flex-wrap gap-2 border-b border-news pb-5"></div>
+      <div id="section-list"></div>
+    </main>
+
+    <footer class="border-t border-news py-8">
+      <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-5 text-xs text-news-muted">
+        <a href="index.html" class="hover:underline">&larr; Front Page</a>
+        <span>&copy; 2026 The Meridian Media</span>
+      </div>
+    </footer>
+
+    <script type="module" src="scripts/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Docs — Kestrel Edge Platform</title>
+    <link rel="stylesheet" href="./dist/main.css" />
+  </head>
+  <body class="antialiased">
+    <header class="kestrel-nav">
+      <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+        <a href="./index.html" class="flex items-center gap-2.5 font-mono text-sm font-bold tracking-wider text-white">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 18L11 4L14 11L20 6L13 20L10 13L4 18Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" class="text-emerald-400" />
+          </svg>
+          <span>KESTREL</span>
+        </a>
+        <nav aria-label="Primary" class="hidden items-center gap-7 md:flex">
+          <a href="./product.html" class="kestrel-nav-link">Product</a>
+          <a href="./docs.html" class="kestrel-nav-link kestrel-nav-link-active">Docs</a>
+          <a href="./changelog.html" class="kestrel-nav-link">Changelog</a>
+          <a href="./pricing.html" class="kestrel-nav-link">Pricing</a>
+        </nav>
+        <div class="flex items-center gap-3">
+          <a href="./index.html#waitlist" class="kestrel-btn-primary hidden sm:inline-flex">Get access</a>
+          <button
+            id="mobile-menu-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="mobile-menu"
+            aria-label="Toggle navigation menu"
+            class="inline-flex items-center justify-center rounded-lg border border-white/10 p-2 text-zinc-300 md:hidden"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 7H20M4 12H20M4 17H20" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div id="mobile-menu" class="hidden border-t border-white/10 px-6 py-4 md:hidden">
+        <nav aria-label="Mobile" class="flex flex-col gap-3">
+          <a href="./product.html" class="kestrel-nav-link">Product</a>
+          <a href="./docs.html" class="kestrel-nav-link kestrel-nav-link-active">Docs</a>
+          <a href="./changelog.html" class="kestrel-nav-link">Changelog</a>
+          <a href="./pricing.html" class="kestrel-nav-link">Pricing</a>
+          <a href="./index.html#waitlist" class="kestrel-btn-primary mt-2 w-full">Get access</a>
+        </nav>
+      </div>
+    </header>
+
+    <div class="mx-auto grid max-w-6xl gap-10 px-6 py-12 lg:grid-cols-12">
+      <aside class="lg:col-span-3">
+        <nav aria-label="Documentation" class="space-y-6 lg:sticky lg:top-24">
+          <div>
+            <p class="mb-2 font-mono text-xs uppercase tracking-wider text-zinc-500">Getting Started</p>
+            <ul class="space-y-2 text-sm">
+              <li><a href="#quickstart" class="text-emerald-400 hover:underline">Quickstart</a></li>
+              <li><a href="#cli" class="text-zinc-400 hover:text-white">CLI reference</a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="mb-2 font-mono text-xs uppercase tracking-wider text-zinc-500">Configuration</p>
+            <ul class="space-y-2 text-sm">
+              <li><a href="#config" class="text-zinc-400 hover:text-white">kestrel.toml</a></li>
+              <li><a href="#env" class="text-zinc-400 hover:text-white">Environment variables</a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="mb-2 font-mono text-xs uppercase tracking-wider text-zinc-500">Operations</p>
+            <ul class="space-y-2 text-sm">
+              <li><a href="#rollbacks" class="text-zinc-400 hover:text-white">Atomic rollbacks</a></li>
+            </ul>
+          </div>
+        </nav>
+      </aside>
+
+      <main class="space-y-14 lg:col-span-9">
+        <section>
+          <p class="font-mono text-xs uppercase tracking-wider text-emerald-400">Documentation</p>
+          <h1 class="mt-2 text-4xl font-bold tracking-tight text-white">Quickstart &amp; Reference</h1>
+          <p class="mt-3 max-w-2xl text-base text-zinc-400">
+            Everything required to scaffold, configure, test locally, and deploy edge workers to production.
+          </p>
+        </section>
+
+        <section id="quickstart" class="space-y-6 scroll-mt-24">
+          <h2 class="text-2xl font-bold text-white">1. Quickstart</h2>
+          <p class="text-sm text-zinc-400">Requires Node.js 20+ or Bun 1.1+. Install the CLI globally or invoke via <code class="font-mono text-xs text-zinc-200">npx</code>.</p>
+
+          <div class="kestrel-code-panel">
+            <div class="kestrel-code-header">
+              <span>Step 1 — Scaffold project</span>
+              <button type="button" class="kestrel-copy-btn" data-copy-target="qs-1">
+                <span data-copy-label>Copy</span>
+              </button>
+            </div>
+            <pre class="overflow-x-auto p-5 font-mono text-sm"><code id="qs-1"><span class="syn-cmd">npx kestrel init</span> edge-api --template ts
+<span class="syn-cmd">cd</span> edge-api</code></pre>
+          </div>
+
+          <div class="kestrel-code-panel">
+            <div class="kestrel-code-header">
+              <span>Step 2 — Run local dev server</span>
+              <button type="button" class="kestrel-copy-btn" data-copy-target="qs-2">
+                <span data-copy-label>Copy</span>
+              </button>
+            </div>
+            <pre class="overflow-x-auto p-5 font-mono text-sm"><code id="qs-2"><span class="syn-cmd">npx kestrel dev</span> --port <span class="syn-num">8787</span></code></pre>
+          </div>
+
+          <div class="kestrel-code-panel">
+            <div class="kestrel-code-header">
+              <span>Step 3 — Deploy globally</span>
+              <button type="button" class="kestrel-copy-btn" data-copy-target="qs-3">
+                <span data-copy-label>Copy</span>
+              </button>
+            </div>
+            <pre class="overflow-x-auto p-5 font-mono text-sm"><code id="qs-3"><span class="syn-cmd">npx kestrel deploy</span> --prod</code></pre>
+          </div>
+        </section>
+
+        <section id="cli" class="space-y-4 scroll-mt-24">
+          <h2 class="text-2xl font-bold text-white">2. CLI Reference</h2>
+          <div class="overflow-x-auto rounded-xl border border-white/10">
+            <table class="kestrel-table">
+              <thead>
+                <tr>
+                  <th>Command</th>
+                  <th>Key Flags</th>
+                  <th>Description</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="font-mono text-emerald-300">kestrel init &lt;dir&gt;</td>
+                  <td class="font-mono text-xs">--template ts|go|py</td>
+                  <td>Scaffolds a starter worker and <code class="font-mono text-xs">kestrel.toml</code>.</td>
+                </tr>
+                <tr>
+                  <td class="font-mono text-emerald-300">kestrel dev</td>
+                  <td class="font-mono text-xs">--port, --watch</td>
+                  <td>Starts the local isolate simulator with hot reload.</td>
+                </tr>
+                <tr>
+                  <td class="font-mono text-emerald-300">kestrel deploy</td>
+                  <td class="font-mono text-xs">--prod, --regions</td>
+                  <td>Bundles and pushes an immutable snapshot to edge PoPs.</td>
+                </tr>
+                <tr>
+                  <td class="font-mono text-emerald-300">kestrel logs</td>
+                  <td class="font-mono text-xs">--env, --filter</td>
+                  <td>Streams structured JSON request logs in real time.</td>
+                </tr>
+                <tr>
+                  <td class="font-mono text-emerald-300">kestrel rollback &lt;id&gt;</td>
+                  <td class="font-mono text-xs">--env</td>
+                  <td>Atomically promotes a previous release hash back to 100%.</td>
+                </tr>
+                <tr>
+                  <td class="font-mono text-emerald-300">kestrel env set</td>
+                  <td class="font-mono text-xs">KEY=VALUE, --secret</td>
+                  <td>Encrypts and binds runtime environment variables.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="config" class="space-y-4 scroll-mt-24">
+          <h2 class="text-2xl font-bold text-white">3. Configuration (kestrel.toml)</h2>
+          <p class="text-sm text-zinc-400">Place <code class="font-mono text-xs text-zinc-200">kestrel.toml</code> at the root of your service directory to declare entrypoints, regions, egress rules, and KV bindings.</p>
+          <div class="kestrel-code-panel">
+            <div class="kestrel-code-header">
+              <span>kestrel.toml</span>
+              <button type="button" class="kestrel-copy-btn" data-copy-target="toml-config">
+                <span data-copy-label>Copy</span>
+              </button>
+            </div>
+            <pre class="overflow-x-auto p-5 font-mono text-sm leading-relaxed"><code id="toml-config"><span class="syn-kw">name</span> = <span class="syn-str">"checkout-edge"</span>
+<span class="syn-kw">entry</span> = <span class="syn-str">"src/index.ts"</span>
+<span class="syn-kw">compatibility_date</span> = <span class="syn-str">"2026-12-01"</span>
+
+<span class="syn-dim">[deploy]</span>
+<span class="syn-kw">regions</span> = [<span class="syn-str">"iad"</span>, <span class="syn-str">"sfo"</span>, <span class="syn-str">"fra"</span>, <span class="syn-str">"nrt"</span>]
+<span class="syn-kw">memory_mb</span> = <span class="syn-num">128</span>
+<span class="syn-kw">timeout_ms</span> = <span class="syn-num">5000</span>
+
+<span class="syn-dim">[egress]</span>
+<span class="syn-kw">allow</span> = [<span class="syn-str">"api.stripe.com"</span>, <span class="syn-str">"auth.internal.example"</span>]
+
+<span class="syn-dim">[[kv]]</span>
+<span class="syn-kw">binding</span> = <span class="syn-str">"SESSIONS"</span>
+<span class="syn-kw">namespace</span> = <span class="syn-str">"prod-sessions"</span></code></pre>
+          </div>
+        </section>
+
+        <section id="env" class="space-y-4 scroll-mt-24">
+          <h2 class="text-2xl font-bold text-white">4. Environment Variables</h2>
+          <p class="text-sm text-zinc-400">
+            Secrets are encrypted at rest with AES-256-GCM and injected into the isolate environment only during request execution. Use <code class="font-mono text-xs text-zinc-200">.env.local</code> for local development (never commit it).
+          </p>
+          <div class="overflow-x-auto rounded-xl border border-white/10">
+            <table class="kestrel-table">
+              <thead>
+                <tr>
+                  <th>Variable</th>
+                  <th>Scope</th>
+                  <th>Purpose</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="font-mono text-xs text-white">KESTREL_TOKEN</td>
+                  <td class="text-xs">CI / CLI</td>
+                  <td>Scoped API token used for non-interactive deploys.</td>
+                </tr>
+                <tr>
+                  <td class="font-mono text-xs text-white">KESTREL_ENV</td>
+                  <td class="text-xs">Runtime</td>
+                  <td>Active environment name (<code class="font-mono text-xs">development</code>, <code class="font-mono text-xs">staging</code>, <code class="font-mono text-xs">production</code>).</td>
+                </tr>
+                <tr>
+                  <td class="font-mono text-xs text-white">OTEL_EXPORTER_URL</td>
+                  <td class="text-xs">Runtime</td>
+                  <td>Optional OTLP endpoint for trace and metric forwarding.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="rollbacks" class="kestrel-card scroll-mt-24">
+          <h2 class="text-xl font-bold text-white">5. Atomic Rollbacks</h2>
+          <p class="mt-2 text-sm text-zinc-400">
+            Every release retains its compiled artifact for 90 days. If a health check regresses after deployment, run <code class="font-mono text-xs text-emerald-300">kestrel rollback &lt;release-id&gt;</code> to restore the previous version globally with zero downtime.
+          </p>
+        </section>
+      </main>
+    </div>
+
+    <footer class="border-t border-white/10 bg-black/20">
+      <div class="mx-auto flex max-w-6xl flex-col gap-6 px-6 py-10 text-xs text-zinc-500 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <span class="font-mono font-bold tracking-wider text-zinc-300">KESTREL</span>
+          <span class="ml-3">© 2026 Kestrel Labs Inc. Built with @brishstack/css.</span>
+        </div>
+        <nav aria-label="Footer" class="flex flex-wrap gap-5">
+          <a href="./product.html" class="hover:text-zinc-200">Product</a>
+          <a href="./docs.html" class="hover:text-zinc-200">Docs</a>
+          <a href="./changelog.html" class="hover:text-zinc-200">Changelog</a>
+          <a href="./pricing.html" class="hover:text-zinc-200">Pricing</a>
+        </nav>
+      </div>
+    </footer>
+
+    <script type="module" src="./scripts/main.js"></script>
+  </body>
+</html>

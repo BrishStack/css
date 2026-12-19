@@ -1,38 +1,114 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>The Meridian — Independent Journalism (@brishstack/css)</title>
-    <link rel="stylesheet" href="./dist/main.css" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>The Meridian — Independent Newsroom</title>
+    <link rel="stylesheet" href="dist/main.css" />
   </head>
-  <body class="antialiased">
-    <header class="border-b-2 border-neutral-900">
-      <div class="mx-auto max-w-6xl px-6 py-4 text-center">
-        <div class="font-mono text-xs uppercase tracking-widest text-neutral-500">Saturday, December 19, 2026 · Global Edition</div>
-        <h1 class="font-headline mt-2 text-4xl font-bold tracking-tight md:text-6xl">The Meridian</h1>
-        <nav class="mt-4 flex justify-center gap-6 border-t border-rule pt-3 text-xs font-semibold uppercase tracking-wider">
-          <a href="#top">World</a>
-          <a href="#tech">Technology</a>
-          <a href="#tech">Design</a>
-          <a href="#opinion">Opinion</a>
+  <body>
+    <header class="news-masthead">
+      <div class="mx-auto max-w-6xl px-5">
+        <div class="flex items-center justify-between border-b border-news py-2 text-xs text-news-muted">
+          <span>Saturday, December 19, 2026</span>
+          <div class="flex items-center gap-3">
+            <button type="button" class="news-btn-outline py-1 text-xs" data-theme-toggle>Dark</button>
+            <a href="subscribe.html" class="news-btn news-btn-accent py-1 text-xs">Subscribe</a>
+          </div>
+        </div>
+        <div class="py-5 text-center">
+          <a href="index.html" class="font-serif text-4xl font-bold tracking-tight md:text-5xl">The Meridian</a>
+          <p class="mt-1 text-xs uppercase tracking-widest text-news-muted">Independent Reporting &amp; Analysis</p>
+        </div>
+        <nav class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 border-t border-news py-2.5 text-sm font-medium" aria-label="Sections">
+          <a href="index.html" class="font-bold underline" aria-current="page">Front Page</a>
+          <a href="section.html?cat=World" class="hover:underline">World</a>
+          <a href="section.html?cat=Technology" class="hover:underline">Technology</a>
+          <a href="section.html?cat=Business" class="hover:underline">Business</a>
+          <a href="section.html?cat=Climate" class="hover:underline">Climate</a>
+          <a href="opinion.html" class="hover:underline">Opinion</a>
         </nav>
       </div>
     </header>
-    <main class="mx-auto grid max-w-6xl gap-8 px-6 py-10 lg:grid-cols-12">
-      <article id="top" class="border-b border-rule pb-8 lg:col-span-8 lg:border-b-0 lg:border-r lg:pr-8">
-        <span class="font-mono text-xs font-bold uppercase text-crimson">Lead Story</span>
-        <h2 class="font-headline mt-2 text-3xl font-bold leading-tight md:text-5xl">The Quiet Return of Zero-Dependency Web Engineering</h2>
-        <p class="mt-4 text-base leading-relaxed text-neutral-700">Across newsrooms and independent software teams, engineers are trading sprawling native toolchains for lean TypeScript engines that run identically on servers, edges, and browsers.</p>
-        <div class="mt-6 h-64 rounded-sm bg-mist-200"></div>
-        <p class="mt-3 font-mono text-xs text-neutral-500">By Staff Reporter · 6 min read</p>
-      </article>
-      <aside id="tech" class="space-y-6 lg:col-span-4">
-        <div class="border-b border-rule pb-5"><span class="font-mono text-xs uppercase text-neutral-500">Technology</span><h3 class="font-headline mt-1 text-xl font-bold">Browser engines reach parity on cascade layers</h3><p class="mt-1 text-sm text-neutral-600">Chromium, Firefox, and WebKit now offer predictable styling isolation.</p></div>
-        <div class="border-b border-rule pb-5"><span class="font-mono text-xs uppercase text-neutral-500">Design</span><h3 class="font-headline mt-1 text-xl font-bold">Why OKLCH palettes simplify dark mode</h3><p class="mt-1 text-sm text-neutral-600">Perceptual lightness keeps contrast balanced without guesswork.</p></div>
-        <div id="opinion"><span class="font-mono text-xs uppercase text-neutral-500">Opinion</span><h3 class="font-headline mt-1 text-xl font-bold">Small sites should load like plain paper</h3><p class="mt-1 text-sm text-neutral-600">A case for keeping stylesheets under 10 KB gzipped.</p></div>
-      </aside>
+
+    <main class="mx-auto max-w-6xl px-5 py-8">
+      <section class="grid gap-8 border-b border-news pb-8 lg:grid-cols-12">
+        <article class="lg:col-span-8 lg:border-r lg:border-news lg:pr-8">
+          <div class="news-kicker">World · Infrastructure</div>
+          <h1 class="mt-2 font-serif text-4xl font-bold leading-tight md:text-5xl">
+            <a href="article.html?id=europe-rail-expansion" class="hover:underline">Night trains return across central Europe as regional rail demand hits a decade high</a>
+          </h1>
+          <p class="mt-3 text-lg text-news-muted">New cross-border sleeper routes and unified ticketing are pulling short-haul flyers back onto the tracks.</p>
+          <p class="mt-3 text-xs text-news-muted">By Elena Novak · December 19, 2026 · 6 min read</p>
+          <div class="mt-5 grid gap-5 border-t border-news pt-5 sm:grid-cols-2">
+            <article>
+              <div class="news-kicker">Technology</div>
+              <h2 class="mt-1 font-serif text-xl font-bold leading-snug">
+                <a href="article.html?id=local-first-software" class="hover:underline">Why engineering teams are rediscovering fast, zero-dependency web architectures</a>
+              </h2>
+              <p class="mt-1.5 text-sm text-news-muted">Startups are cutting bundle bloat and returning to cacheable HTML and flat CSS.</p>
+            </article>
+            <article>
+              <div class="news-kicker">Climate</div>
+              <h2 class="mt-1 font-serif text-xl font-bold leading-snug">
+                <a href="article.html?id=grid-battery-boom" class="hover:underline">Utility-scale batteries cut evening peak prices in three major power markets</a>
+              </h2>
+              <p class="mt-1.5 text-sm text-news-muted">Falling cell costs pushed grid storage deployments ahead of 2028 forecasts.</p>
+            </article>
+          </div>
+        </article>
+
+        <aside class="space-y-5 lg:col-span-4">
+          <h2 class="border-b border-news pb-2 font-mono text-xs font-bold uppercase tracking-wider">Latest Briefs</h2>
+          <article class="border-b border-news pb-4">
+            <div class="news-kicker">Business</div>
+            <h3 class="mt-1 font-serif text-lg font-bold leading-snug">
+              <a href="article.html?id=supply-chain-reshoring" class="hover:underline">Mid-sized manufacturers balance regional hubs with disciplined buffers</a>
+            </h3>
+            <p class="mt-1 text-xs text-news-muted">David Okoro · 4 min read</p>
+          </article>
+          <article class="border-b border-news pb-4">
+            <div class="news-kicker">Culture</div>
+            <h3 class="mt-1 font-serif text-lg font-bold leading-snug">
+              <a href="article.html?id=independent-bookshops" class="hover:underline">Neighborhood bookshops thrive by turning into late-night community rooms</a>
+            </h3>
+            <p class="mt-1 text-xs text-news-muted">Claire Sato · 5 min read</p>
+          </article>
+          <article>
+            <div class="news-kicker">Opinion</div>
+            <h3 class="mt-1 font-serif text-lg font-bold leading-snug">
+              <a href="article.html?id=case-for-slow-news" class="hover:underline">The case for publishing fewer, better-verified stories every day</a>
+            </h3>
+            <p class="mt-1 text-xs text-news-muted">Editorial Board · 3 min read</p>
+          </article>
+        </aside>
+      </section>
+
+      <section class="py-8">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-4">
+          <h2 class="font-serif text-2xl font-bold">Morning Briefing</h2>
+          <span class="text-xs text-news-muted">Five stories, zero noise — weekdays at 7 AM</span>
+        </div>
+        <form data-newsletter-form class="news-card flex flex-col gap-3 sm:flex-row sm:items-center">
+          <input type="email" name="email" class="news-input sm:flex-1" placeholder="Enter your email address" aria-label="Email address" required />
+          <button type="submit" class="news-btn">Sign up free</button>
+          <p data-form-status class="hidden text-xs font-medium text-news-accent"></p>
+        </form>
+      </section>
     </main>
-    <footer class="border-t border-rule py-8 text-center font-mono text-xs text-neutral-500">© 2026 The Meridian · Built with @brishstack/css</footer>
+
+    <footer class="border-t border-news py-8">
+      <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-5 text-xs text-news-muted">
+        <span class="font-serif text-base font-bold" style="color: var(--color-fg)">The Meridian</span>
+        <div class="flex flex-wrap gap-5">
+          <a href="section.html" class="hover:underline">All Sections</a>
+          <a href="opinion.html" class="hover:underline">Opinion</a>
+          <a href="subscribe.html" class="hover:underline">Subscribe</a>
+        </div>
+        <span>&copy; 2026 The Meridian Media</span>
+      </div>
+    </footer>
+
+    <script type="module" src="scripts/main.js"></script>
   </body>
 </html>

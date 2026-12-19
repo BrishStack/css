@@ -1,28 +1,123 @@
 @import "@brishstack/css";
 
 @theme {
-  --color-paper: oklch(0.99 0.005 90);
-  --color-ink: oklch(0.16 0.01 60);
-  --color-rule: oklch(0.82 0.008 80);
-  --color-crimson: oklch(0.48 0.19 25);
+  --color-bg: oklch(0.988 0.006 85);
+  --color-fg: oklch(0.16 0.012 60);
+  --color-card: oklch(1 0 0);
+  --color-muted: oklch(0.45 0.012 65);
+  --color-line: oklch(0.86 0.01 80);
+  --color-accent: oklch(0.42 0.14 25);
+  --color-accent-soft: oklch(0.94 0.025 25);
+}
+
+@theme dark {
+  --color-bg: oklch(0.15 0.008 65);
+  --color-fg: oklch(0.95 0.006 85);
+  --color-card: oklch(0.19 0.009 65);
+  --color-muted: oklch(0.7 0.01 80);
+  --color-line: oklch(0.3 0.01 65);
+  --color-accent: oklch(0.72 0.14 28);
+  --color-accent-soft: oklch(0.25 0.04 28);
 }
 
 @base {
   body {
     font-family: var(--font-sans);
-    background-color: var(--color-paper);
-    color: var(--color-ink);
+    background-color: var(--color-bg);
+    color: var(--color-fg);
+    line-height: 1.6;
+  }
+}
+
+@components {
+  .news-masthead {
+    border-bottom: 2px solid var(--color-fg);
+    background-color: var(--color-bg);
+  }
+  .news-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.48rem 1.05rem;
+    border-radius: 0.25rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    background-color: var(--color-fg);
+    color: var(--color-bg);
+    cursor: pointer;
+    transition: opacity 140ms ease;
+    &:hover {
+      opacity: 0.88;
+    }
+  }
+  .news-btn-accent {
+    background-color: var(--color-accent);
+    color: white;
+  }
+  .news-btn-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.45rem 0.95rem;
+    border-radius: 0.25rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    border: 1px solid var(--color-line);
+    background-color: var(--color-card);
+    color: var(--color-fg);
+    cursor: pointer;
+    &:hover {
+      border-color: var(--color-fg);
+    }
+  }
+  .news-kicker {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+  }
+  .news-card {
+    border: 1px solid var(--color-line);
+    background-color: var(--color-card);
+    padding: 1.25rem;
+  }
+  .news-input {
+    width: 100%;
+    padding: 0.55rem 0.8rem;
+    border: 1px solid var(--color-line);
+    background-color: var(--color-card);
+    color: var(--color-fg);
+    font-size: 0.9rem;
+    outline: none;
+    &:focus {
+      border-color: var(--color-fg);
+    }
+  }
+  .news-pullquote {
+    border-left: 3px solid var(--color-accent);
+    padding-left: 1.25rem;
+    margin: 1.75rem 0;
+    font-family: var(--font-serif);
+    font-size: 1.35rem;
+    line-height: 1.45;
   }
 }
 
 @utilities {
-  .font-headline {
-    font-family: var(--font-serif);
+  .bg-news {
+    background-color: var(--color-bg);
   }
-  .border-rule {
-    border-color: var(--color-rule);
+  .bg-news-card {
+    background-color: var(--color-card);
   }
-  .text-crimson {
-    color: var(--color-crimson);
+  .text-news-muted {
+    color: var(--color-muted);
+  }
+  .text-news-accent {
+    color: var(--color-accent);
+  }
+  .border-news {
+    border-color: var(--color-line);
   }
 }

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Subscribe — The Meridian</title>
+    <link rel="stylesheet" href="dist/main.css" />
+  </head>
+  <body>
+    <header class="news-masthead">
+      <div class="mx-auto max-w-6xl px-5">
+        <div class="flex items-center justify-between py-3">
+          <a href="index.html" class="font-serif text-2xl font-bold">The Meridian</a>
+          <div class="flex items-center gap-3">
+            <a href="section.html" class="text-sm hover:underline">Sections</a>
+            <button type="button" class="news-btn-outline py-1 text-xs" data-theme-toggle>Dark</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="mx-auto max-w-5xl px-5 py-12">
+      <div class="text-center">
+        <div class="news-kicker">Membership</div>
+        <h1 class="mt-2 font-serif text-4xl font-bold">Support independent reporting.</h1>
+        <p class="mt-2 text-news-muted">Choose a plan that keeps our newsroom ad-light and reader-funded.</p>
+        <div class="mt-5 inline-flex gap-2">
+          <button type="button" class="news-btn" data-plan-billing="annual">Annual (save 33%)</button>
+          <button type="button" class="news-btn-outline" data-plan-billing="monthly">Monthly</button>
+        </div>
+      </div>
+
+      <section class="mt-10 grid gap-5 md:grid-cols-3">
+        <article class="news-card flex flex-col justify-between gap-6">
+          <div>
+            <h2 class="font-serif text-2xl font-bold">Reader</h2>
+            <p class="mt-1 text-sm text-news-muted">Morning briefing and 5 articles / month.</p>
+            <div class="mt-4 text-3xl font-bold">Free</div>
+          </div>
+          <a href="index.html" class="news-btn-outline text-center">Read free</a>
+        </article>
+        <article class="news-card flex flex-col justify-between gap-6" style="border-color: var(--color-accent)">
+          <div>
+            <div class="news-kicker">Most Popular</div>
+            <h2 class="mt-1 font-serif text-2xl font-bold">Digital</h2>
+            <p class="mt-1 text-sm text-news-muted">Unlimited articles, archive, and saved reading list.</p>
+            <div id="digital-price" class="mt-4 text-3xl font-bold">$8/mo</div>
+          </div>
+          <a href="#signup" class="news-btn news-btn-accent text-center">Start Digital</a>
+        </article>
+        <article class="news-card flex flex-col justify-between gap-6">
+          <div>
+            <h2 class="font-serif text-2xl font-bold">Print + Digital</h2>
+            <p class="mt-1 text-sm text-news-muted">Weekend print edition plus full digital access.</p>
+            <div class="mt-4 text-3xl font-bold">$18/mo</div>
+          </div>
+          <a href="#signup" class="news-btn text-center">Join Print + Digital</a>
+        </article>
+      </section>
+
+      <section id="signup" class="news-card mt-10">
+        <h2 class="font-serif text-2xl font-bold">Get the morning briefing</h2>
+        <form data-newsletter-form class="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center">
+          <input type="email" name="email" class="news-input sm:flex-1" placeholder="you@example.com" aria-label="Email address" required />
+          <button type="submit" class="news-btn">Subscribe</button>
+          <p data-form-status class="hidden text-xs font-medium text-news-accent"></p>
+        </form>
+      </section>
+    </main>
+
+    <footer class="border-t border-news py-8">
+      <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-5 text-xs text-news-muted">
+        <a href="index.html" class="hover:underline">&larr; Front Page</a>
+        <span>&copy; 2026 The Meridian Media</span>
+      </div>
+    </footer>
+
+    <script type="module" src="scripts/main.js"></script>
+  </body>
+</html>

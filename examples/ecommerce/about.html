@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About — Looma</title>
+    <link rel="stylesheet" href="dist/main.css" />
+  </head>
+  <body data-page="about">
+    <header class="looma-header">
+      <div class="looma-container flex items-center justify-between gap-4" style="height:4.25rem;">
+        <a href="index.html" class="flex items-center gap-2 font-semibold text-lg tracking-tight">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M8 14c1.5 2 6.5 2 8 0" />
+            <line x1="12" y1="6" x2="12" y2="10" />
+          </svg>
+          <span>Looma</span>
+        </a>
+        <nav aria-label="Main navigation" class="flex items-center gap-6">
+          <a href="index.html" class="looma-nav-link" data-nav-link>Home</a>
+          <a href="shop.html" class="looma-nav-link" data-nav-link>Shop</a>
+          <a href="about.html" class="looma-nav-link" data-nav-link>About</a>
+        </nav>
+        <div class="flex items-center gap-2.5">
+          <button type="button" class="looma-icon-btn" data-theme-toggle aria-label="Switch color theme">
+            <svg data-icon-moon width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+            <svg data-icon-sun width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="display:none;" aria-hidden="true">
+              <circle cx="12" cy="12" r="5" />
+              <line x1="12" y1="1" x2="12" y2="3" />
+              <line x1="12" y1="21" x2="12" y2="23" />
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+              <line x1="1" y1="12" x2="3" y2="12" />
+              <line x1="21" y1="12" x2="23" y2="12" />
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+            </svg>
+          </button>
+          <a href="cart.html" class="looma-icon-btn" aria-label="Shopping bag">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <path d="M16 10a4 4 0 0 1-8 0" />
+            </svg>
+            <span class="looma-count-badge" data-cart-count style="display:none;">0</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="looma-container py-16">
+        <div class="max-w-2xl">
+          <span class="looma-badge">Our story</span>
+          <h1 class="text-4xl font-semibold tracking-tight mt-3 leading-tight">
+            Everyday objects made to stay, not rotate.
+          </h1>
+          <p class="text-base text-looma-muted mt-4 leading-relaxed">
+            Founded in 2019 between a ceramics workshop in Copenhagen and a woodshop in Portland, Looma partners directly with independent makers to craft calm, repairable essentials for the modern home.
+          </p>
+        </div>
+      </section>
+
+      <section class="border-y border-looma bg-looma-card">
+        <div class="looma-container py-14 grid gap-6" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr));">
+          <article class="p-6 rounded-xl border border-looma bg-looma">
+            <h2 class="text-lg font-semibold">Stoneware &amp; clay</h2>
+            <p class="text-sm text-looma-muted mt-2 leading-relaxed">
+              High-fired regional clays finished in matte mineral glazes—free of lead, cadmium, and synthetic gloss.
+            </p>
+          </article>
+          <article class="p-6 rounded-xl border border-looma bg-looma">
+            <h2 class="text-lg font-semibold">European flax</h2>
+            <p class="text-sm text-looma-muted mt-2 leading-relaxed">
+              Unbleached and low-impact dyed linens milled in family-owned weaving houses using rainwater retting.
+            </p>
+          </article>
+          <article class="p-6 rounded-xl border border-looma bg-looma">
+            <h2 class="text-lg font-semibold">Responsible timber</h2>
+            <p class="text-sm text-looma-muted mt-2 leading-relaxed">
+              Solid FSC-certified ash and white oak joined with traditional mortise-and-tenon craft for decades of use.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section id="sustainability" class="looma-container py-16">
+        <div class="grid gap-10 items-center" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr));">
+          <div>
+            <p class="text-xs text-looma-muted uppercase tracking-wider">Sustainability</p>
+            <h2 class="text-3xl font-semibold tracking-tight mt-1">Measured commitments, not slogans.</h2>
+            <p class="text-sm text-looma-muted mt-3 leading-relaxed">
+              We publish our annual material ledger and repair every piece we sell for as long as you own it.
+            </p>
+          </div>
+          <div class="grid gap-4" style="grid-template-columns:repeat(auto-fit,minmax(160px,1fr));">
+            <div class="p-5 rounded-xl border border-looma bg-looma-card">
+              <p class="text-3xl font-semibold">100%</p>
+              <p class="text-xs text-looma-muted mt-1">Plastic-free molded pulp packaging</p>
+            </div>
+            <div class="p-5 rounded-xl border border-looma bg-looma-card">
+              <p class="text-3xl font-semibold">14</p>
+              <p class="text-xs text-looma-muted mt-1">Independent partner workshops</p>
+            </div>
+            <div class="p-5 rounded-xl border border-looma bg-looma-card">
+              <p class="text-3xl font-semibold">92%</p>
+              <p class="text-xs text-looma-muted mt-1">Regional sourcing within 400 km</p>
+            </div>
+            <div class="p-5 rounded-xl border border-looma bg-looma-card">
+              <p class="text-3xl font-semibold">10 yr</p>
+              <p class="text-xs text-looma-muted mt-1">Structural joinery guarantee</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="locations" class="border-t border-looma bg-looma-surface">
+        <div class="looma-container py-16">
+          <h2 class="text-2xl font-semibold mb-6">Studios &amp; showrooms</h2>
+          <div class="grid gap-5" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));">
+            <div class="p-6 rounded-2xl border border-looma bg-looma-card">
+              <h3 class="font-semibold text-base">Portland Showroom</h3>
+              <p class="text-sm text-looma-muted mt-2">428 NW 11th Ave, Portland, OR 97209</p>
+              <p class="text-xs text-looma-muted mt-1">Tue–Sun · 10:00 AM – 6:00 PM</p>
+            </div>
+            <div class="p-6 rounded-2xl border border-looma bg-looma-card">
+              <h3 class="font-semibold text-base">Copenhagen Studio</h3>
+              <p class="text-sm text-looma-muted mt-2">Bredgade 44, 1260 København K</p>
+              <p class="text-xs text-looma-muted mt-1">Wed–Sat · 11:00 AM – 5:30 PM</p>
+            </div>
+            <div class="p-6 rounded-2xl border border-looma bg-looma-card">
+              <h3 class="font-semibold text-base">Trade &amp; Inquiries</h3>
+              <p class="text-sm text-looma-muted mt-2">hello@looma-home.example</p>
+              <a href="shop.html" class="looma-btn-outline mt-4" style="padding:0.4rem 1rem;font-size:0.8rem;">Browse catalog</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="border-t border-looma bg-looma-card">
+      <div class="looma-container py-12 grid gap-8" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr));">
+        <div>
+          <p class="font-semibold text-base">Looma</p>
+          <p class="text-xs text-looma-muted mt-2 leading-relaxed">
+            Calm, durable objects designed in Copenhagen &amp; Portland for everyday rituals.
+          </p>
+        </div>
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-wider mb-3">Shop</p>
+          <div class="flex flex-col gap-2 text-sm text-looma-muted">
+            <a href="shop.html" class="hover:underline">All objects</a>
+            <a href="shop.html?category=Ceramics" class="hover:underline">Ceramics</a>
+            <a href="shop.html?category=Lighting" class="hover:underline">Lighting</a>
+            <a href="shop.html?category=Textiles" class="hover:underline">Textiles</a>
+          </div>
+        </div>
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-wider mb-3">Studio</p>
+          <div class="flex flex-col gap-2 text-sm text-looma-muted">
+            <a href="about.html" class="hover:underline">Our story</a>
+            <a href="about.html#sustainability" class="hover:underline">Sustainability</a>
+            <a href="about.html#locations" class="hover:underline">Locations</a>
+          </div>
+        </div>
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-wider mb-3">Account</p>
+          <div class="flex flex-col gap-2 text-sm text-looma-muted">
+            <a href="cart.html" class="hover:underline">Shopping bag</a>
+            <a href="product.html?id=kora-ceramic-vase" class="hover:underline">Featured object</a>
+          </div>
+        </div>
+      </div>
+      <div class="border-t border-looma">
+        <div class="looma-container py-4 flex flex-wrap justify-between gap-2 text-xs text-looma-muted">
+          <span>© 2026 Looma Home Goods</span>
+          <span>Built with @brishstack/css</span>
+        </div>
+      </div>
+    </footer>
+
+    <script src="scripts/main.js"></script>
+  </body>
+</html>

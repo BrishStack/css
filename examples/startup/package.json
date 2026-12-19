@@ -4,8 +4,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "preview": "vite preview"
+    "build": "node ../../dist/cli.js build styles/main.css -o dist/main.css --minify",
+    "watch": "node ../../dist/cli.js build styles/main.css -o dist/main.css --watch",
+    "start": "node serve.mjs"
   }
 }
