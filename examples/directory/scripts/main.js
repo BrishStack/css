@@ -3,6 +3,11 @@ import { startRuntime } from '/@brishstack/css/runtime.js';
 startRuntime({
   css: '@import "@brishstack/css";\n@custom-variant dark (&:where(.dark, .dark *));',
 });
+requestAnimationFrame(() => {
+  requestAnimationFrame(() => {
+    document.documentElement.classList.add('bs-ready');
+  });
+});
 
 const STORAGE_KEYS = {
   upvotes: 'indie_index_upvotes',
