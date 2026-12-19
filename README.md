@@ -74,15 +74,15 @@ Per layer on `large` (gzip):
 
 Measured against Tailwind 4.3.5 on Apple M1, Node v26.15.0 (3 warm-ups, 15 runs per pass, median and min-max across 5 passes; below 1.0x means faster):
 
-| input | classes | ours | Tailwind (setup+build) | setup-included ratio | cold build-only ratio |
-|---|---|---|---|---|---|
-| small | 2,663 | 12.0 ms | 18.7 ms | 0.64x (0.60–0.68) | 0.74x (0.67–0.79) |
-| large | 13,315 | 67.6 ms | 124.2 ms | 0.57x (0.54–0.59) | 0.58x (0.56–0.62) |
-| unknown-heavy | 18,315 | 219.3 ms | 122.9 ms | 1.79x (1.76–1.83) | 1.82x (1.78–1.83) |
+| input | classes | ours | Tailwind (setup+build) | setup-included ratio | cold build-only ratio | incremental (+1) `createEngine()` vs TW warm |
+|---|---|---|---|---|---|---|
+| small | 2,663 | 11.6 ms | 18.4 ms | 0.64x (0.62–0.68) | 0.71x (0.69–0.74) | 4.3 ms vs 4.3 ms (**1.03x**) |
+| large | 13,315 | 68.6 ms | 118.2 ms | 0.58x (0.57–0.61) | 0.58x (0.57–0.62) | 27.5 ms vs 46.8 ms (**0.57x**) |
+| unknown-heavy | 18,315 | 219.9 ms | 123.2 ms | 1.78x (1.77–1.82) | 1.82x (1.81–1.83) | 27.9 ms vs 49.5 ms (**0.57x**) |
 
 - **Honest notes:**
-  - `unknown-heavy` is slower than Tailwind because `"did you mean"` edit-distance suggestions run for unknown classes.
-  - `bench/build.mjs` measures `compile()` directly rather than `createEngine()`'s per-candidate cache (incremental `compile()` is 2.72x on small and 1.45x on large).
+  - Cold `unknown-heavy` is slower than Tailwind because `"did you mean"` edit-distance suggestions run for unknown classes; with `createEngine()`'s per-candidate cache, incremental rebuilds drop to `27.9 ms` (`0.57x`).
+  - Raw `compile()` incremental rebuilds (without `createEngine()`) are 2.86x on small, 1.44x on large, and 4.42x on unknown-heavy.
   - Tailwind v4's native engine is written in Rust; these timings compare our JavaScript engine against Tailwind's JS package API on one machine. We make no general speed claim.
 
 ### Safety & tests

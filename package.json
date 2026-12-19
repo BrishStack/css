@@ -39,13 +39,15 @@
       "types": "./dist/prettier.d.ts",
       "default": "./dist/prettier.js"
     },
-    "./index.css": "./src/index.css"
+    "./index.css": "./src/index.css",
+    "./presets/tailwind-colors.css": "./src/presets/tailwind-colors.css"
   },
   "files": [
     "dist",
     "!dist/.tsbuildinfo",
     "src/index.css",
-    "src/base.css"
+    "src/base.css",
+    "src/presets"
   ],
   "scripts": {
     "test": "vitest run --project node",

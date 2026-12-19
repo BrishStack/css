@@ -8,7 +8,7 @@ import { performance } from 'node:perf_hooks';
 import { gzipSync } from 'node:zlib';
 import { transform } from 'esbuild';
 import { compile as twCompile } from 'tailwindcss';
-import { compile } from '../dist/index.js';
+import { compile, createEngine } from '../dist/index.js';
 import { createRegistry } from '../dist/utilities/index.js';
 
 const WARMUP = 3;
@@ -147,7 +147,10 @@ async function onePass(candidates) {
   const extra = (i) => `w-[${1000 + i}px]`;
   const twInc = await time((_, i) => warm.build([...candidates, extra(i)]));
   const oursInc = await time((_, i) => compile(OURS, { candidates: [...candidates, extra(i)] }));
-  return { ours, twFull, twCold, twInc, oursInc };
+  const oursEngine = createEngine(OURS);
+  oursEngine.build(candidates);
+  const oursEngineInc = await time((_, i) => oursEngine.build([...candidates, extra(i)]));
+  return { ours, twFull, twCold, twInc, oursInc, oursEngineInc };
 }
 // Per metric: the median of the pass medians, and the min and max across passes. Ratios are per pass first.
 const across = (passes, f) => {
@@ -166,7 +169,13 @@ for (const [name, candidates] of Object.entries(inputs)) {
     tailwindColdBuildOnly: med('twCold'),
     buildRatioSetupIncluded: ratio('ours', 'twFull'),
     buildRatioColdBuildOnly: ratio('ours', 'twCold'),
-    incremental: { ours: med('oursInc'), tailwindWarm: med('twInc'), ratio: ratio('oursInc', 'twInc') },
+    incremental: {
+      ours: med('oursInc'),
+      oursEngine: med('oursEngineInc'),
+      tailwindWarm: med('twInc'),
+      ratio: ratio('oursInc', 'twInc'),
+      engineRatio: ratio('oursEngineInc', 'twInc'),
+    },
     oursPerCandidate: across(passes, (r) => r.ours.median / candidates.length),
     tailwindPerCandidate: across(passes, (r) => r.twFull.median / candidates.length),
   };
@@ -209,7 +218,7 @@ for (const [name, candidates] of Object.entries(inputs)) {
     `${name} (${candidates.length} candidates), median (min-max) across ${PASSES} passes`,
     `  time ms  ours ${f(timeMs.ours.median)}  tailwind compile+build ${f(timeMs.tailwindCompilePlusBuild.median)}  tailwind cold build only ${f(timeMs.tailwindColdBuildOnly.median)}`,
     `  ratio setup-included ${r2(timeMs.buildRatioSetupIncluded)}  cold build-only ${r2(timeMs.buildRatioColdBuildOnly)} (not gated)`,
-    `  incremental (+1 class) ms  ours ${f(inc.ours.median)}  tailwind warm ${f(inc.tailwindWarm.median)}  ratio ${r2(inc.ratio)}`,
+    `  incremental (+1 class) ms  ours ${f(inc.ours.median)}  ours engine ${f(inc.oursEngine.median)}  tailwind warm ${f(inc.tailwindWarm.median)}  ratio ${r2(inc.ratio)}  engine ratio ${r2(inc.engineRatio)}`,
     `  gzip per layer  ours ${JSON.stringify(layerGzip.ours)}  tailwind ${JSON.stringify(layerGzip.tailwind)}`,
     `  @property rules ours ${layerNotes.propertyRules.ours} tailwind ${layerNotes.propertyRules.tailwind}; other: ours ${JSON.stringify(L.ours.otherContents)} tailwind ${JSON.stringify(L.tailwind.otherContents)}`,
     `  colour vars (count, gzip B/var) ours ${layerNotes.themeColours.ours.variables}, ${layerNotes.themeColours.ours.gzipPerVariable.toFixed(2)}  tailwind ${layerNotes.themeColours.tailwind.variables}, ${layerNotes.themeColours.tailwind.gzipPerVariable.toFixed(2)}; theme without colours gzip ours ${layerNotes.themeColours.ours.themeWithoutColoursGzip} tailwind ${layerNotes.themeColours.tailwind.themeWithoutColoursGzip}`,
