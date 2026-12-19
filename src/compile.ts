@@ -1,4 +1,5 @@
 import { BASE } from './base.js';
+import { COMPONENTS, componentNames } from './components.js';
 import { declarations, readConfig, scan } from './config.js';
 import { type Block, emit } from './emit.js';
 import { escapeClass } from './escape.js';
@@ -43,7 +44,7 @@ function editDistance(a: string, b: string): number {
 
 function suggest(raw: string): string | null {
   if (raw.length < 4 || !/^[a-z][a-z0-9-]+$/.test(raw)) return null;
-  if (!knownList) knownList = registry.list();
+  if (!knownList) knownList = [...registry.list(), ...componentNames()];
   const limit = raw.length >= 7 ? 2 : 1;
   let best: string | null = null;
   let bestDist = limit + 1;
@@ -90,6 +91,10 @@ export function compile(css: string, options: CompileOptions = {}): CompileResul
   const warnings = [...config.warnings];
   const atProperties = new Set<string>();
   const customUtils = config.utilities.length ? new Map(config.utilities) : null;
+  const customComponents = config.components.length ? new Map(config.components) : null;
+  const componentBlocks: Block[] = [];
+  const componentClasses: string[] = [];
+  const componentReads: string[] = [];
   const activeVariants = config.variants.length ? createVariants() : variants;
   if (config.variants.length) for (const [n, sel] of config.variants) activeVariants.addCustom(n, sel);
   const checkRoot = customUtils ? (r: string) => customUtils.has(r) || isRoot(r) : isRoot;
@@ -98,6 +103,20 @@ export function compile(css: string, options: CompileOptions = {}): CompileResul
     if (!raw) continue;
     if (prefix && !raw.startsWith(prefix)) continue;
     const body = prefix ? raw.slice(prefix.length) : raw;
+    const customCmp = customComponents?.get(body);
+    const builtinCmp = customCmp || customUtils?.has(body) ? undefined : COMPONENTS[body];
+    if (customCmp || builtinCmp) {
+      const rules = customCmp ? [{ declarations: customCmp }] : (builtinCmp?.rules ?? []);
+      for (const cr of rules) {
+        componentBlocks.push({
+          head: `.${escapeClass(raw)}${cr.suffix ?? ''}`,
+          declarations: cr.declarations,
+        });
+        for (const [, v] of cr.declarations) componentReads.push(v);
+      }
+      componentClasses.push(raw);
+      continue;
+    }
     const c = parseClass(body, checkRoot);
     const children = !!c && !customUtils?.has(c.root) && registry.children(c);
     const suffix = children ? CHILDREN : c && !customUtils?.has(c.root) ? registry.pseudo(c) : '';
@@ -177,11 +196,15 @@ export function compile(css: string, options: CompileOptions = {}): CompileResul
     lastInner = blocks;
     utilities.push(...rule.atRules.reduceRight((children, head) => [{ head, children }], lastInner));
   }
-  // The theme variables the output reads: through the preflight, the accepted rules, and the theme values themselves.
-  const reads = [...PREFLIGHT, ...sorted.map((e) => e.rule)].flatMap((b) => (b.declarations ?? []).map(([, v]) => v));
+  // The theme variables the output reads: through the preflight, components, the accepted rules, and the theme values themselves.
+  const reads = [
+    ...componentReads,
+    ...[...PREFLIGHT, ...sorted.map((e) => e.rule)].flatMap((b) => (b.declarations ?? []).map(([, v]) => v)),
+  ];
   const usedTheme = theme.used(reads.join('\n'));
   const animText = [
     ...sorted.flatMap((e) => e.rule.declarations.filter(([p]) => p === 'animation').map(([, v]) => v)),
+    ...componentBlocks.flatMap((b) => (b.declarations ?? []).filter(([p]) => p === 'animation').map(([, v]) => v)),
     ...usedTheme.filter(([p]) => p.startsWith('--animate-')).map(([, v]) => v),
   ].join('\n');
   const keyframes = Object.entries(KEYFRAMES)
@@ -197,12 +220,14 @@ export function compile(css: string, options: CompileOptions = {}): CompileResul
       ],
     },
     { head: '@layer bs.theme', children: [{ head: ':root, :host', declarations: usedTheme }] },
-    { head: '@layer bs.components' },
+    componentBlocks.length
+      ? { head: '@layer bs.components', children: componentBlocks }
+      : { head: '@layer bs.components' },
     { head: '@layer bs.utilities', children: utilities },
   ];
   return {
     css: emit(config.hoisted, layers, config.rest, options.minify ?? false, keyframes),
-    classes: sorted.map((e) => e.raw),
+    classes: [...componentClasses, ...sorted.map((e) => e.raw)],
     warnings,
   };
 }

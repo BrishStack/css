@@ -16,6 +16,7 @@ export interface Config {
   prefix: string | null;
   theme: [string, string][];
   utilities: [string, [string, string][]][];
+  components: [string, [string, string][]][];
   variants: [string, string][];
   /** `@charset` and other `@import` statements, which browsers only apply before every other rule. */
   hoisted: string[];
@@ -161,6 +162,7 @@ export function readConfig(css: string): Config {
     prefix: null,
     theme: [],
     utilities: [],
+    components: [],
     variants: [],
     hoisted: [],
     rest: [],
@@ -183,6 +185,10 @@ export function readConfig(css: string): Config {
       const u = s.prelude.slice(8).trim();
       if (CUSTOM_NAME.test(u)) config.utilities.push([u, declarations(s.block)]);
       else config.warnings.push(`Invalid @utility "${u}"`);
+    } else if (name === '@component' && s.block !== null) {
+      const cmp = s.prelude.slice(10).trim();
+      if (CUSTOM_NAME.test(cmp)) config.components.push([cmp, declarations(s.block)]);
+      else config.warnings.push(`Invalid @component "${cmp}"`);
     } else if ((name === '@custom-variant' || name === '@variant') && s.block === null) {
       const m = /^(\S+)\s*\((.+)\)$/.exec(s.prelude.slice(name.length).trim());
       if (m && CUSTOM_NAME.test(m[1] as string)) config.variants.push([m[1] as string, (m[2] as string).trim()]);
