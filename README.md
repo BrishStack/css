@@ -4,14 +4,14 @@ Tailwind's vocabulary, in one small TypeScript engine with zero dependencies: cl
 
 ## Status
 
-Milestone 5 of 10. Not published.
+Milestone 6 of 10. Not published.
 
 | Works today | Not yet |
 |---|---|
-| All 171 Tailwind 4.3.5 utility families: layout, flexbox, grid, spacing, sizing, typography, colour, backgrounds & gradients, borders & logical edges, effects & shadows, transforms, transitions, animations, filters, backdrop filters, blend modes, masks, scrollbars, interactivity, and rare utilities (21,042 / 23,286 classes, 90.4% — only the 4 skipped `mauve`/`mist`/`olive`/`taupe` palette scales are absent) | Typed tokens (milestone 6) |
-| All 88 Tailwind variants, including `group-*`/`peer-*` (named), `not-*`, `in-*`, `has-*`, `aria-*`, `data-*`, `nth-*`, `supports-*`, `@container` queries, arbitrary variants, and validation/fuzzing | `bscss` CLI, Vite plugin, watching & incremental builds (milestone 7) |
-| Built-in component classes (`.btn`, `.card`, `.badge`, `.alert`, `.input`, etc.) in `bs.components`, `@component`, `bx()` class merging, and typed `variants()` (exported from `@brishstack/css` and `@brishstack/css/merge`) | Safe browser runtime (milestone 8), editor tooling (milestone 9) |
-| Complete preflight, `@theme` overrides, `@keyframes`, `@utility`, `@custom-variant`/`@variant`, `@prefix`, and "did you mean" warnings | |
+| All 171 Tailwind 4.3.5 utility families: layout, flexbox, grid, spacing, sizing, typography, colour, backgrounds & gradients, borders & logical edges, effects & shadows, transforms, transitions, animations, filters, backdrop filters, blend modes, masks, scrollbars, interactivity, and rare utilities (21,042 / 23,286 classes, 90.4% — only the 4 skipped `mauve`/`mist`/`olive`/`taupe` palette scales are absent) | `bscss` CLI, Vite plugin, watching & incremental builds (milestone 7) |
+| All 88 Tailwind variants, including `group-*`/`peer-*` (named), `not-*`, `in-*`, `has-*`, `aria-*`, `data-*`, `nth-*`, `supports-*`, `@container` queries, arbitrary variants, and validation/fuzzing | Safe browser runtime (milestone 8) |
+| Built-in component classes (`.btn`, `.card`, `.badge`, `.alert`, `.input`, etc.) in `bs.components`, `@component`, `bx()` class merging, and typed `variants()` (exported from `@brishstack/css` and `@brishstack/css/merge`) | Editor tooling (milestone 9) |
+| Typed theme tokens (`src/theme/tokens.d.ts`, `generateTokensDts()`, `tokenNames()`, `tokenVar()`), complete preflight, `@theme` overrides, `@keyframes`, `@utility`, `@custom-variant`/`@variant`, `@prefix`, and "did you mean" warnings | Launch readiness & benchmarks (milestone 10) |
 
 ## Quick example
 

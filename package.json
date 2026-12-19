@@ -16,6 +16,10 @@
       "types": "./dist/merge.d.ts",
       "default": "./dist/merge.js"
     },
+    "./tokens": {
+      "types": "./dist/tokens.d.ts",
+      "default": "./dist/tokens.js"
+    },
     "./index.css": "./src/index.css"
   },
   "files": [
@@ -32,6 +36,7 @@
     "build": "\"${TSC:-tsc}\" -b tsconfig.build.json",
     "bench": "node bench/build.mjs",
     "size": "node scripts/size.mjs",
+    "tokens": "node scripts/generate-tokens.mjs",
     "vocabulary": "node scripts/vocabulary.mjs",
     "lint": "biome lint .",
     "format": "biome format --write .",
