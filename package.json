@@ -3,6 +3,14 @@
   "version": "0.0.0",
   "description": "A utility-first CSS engine",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/BrishStack/css.git"
+  },
+  "homepage": "https://github.com/BrishStack/css#readme",
+  "bugs": {
+    "url": "https://github.com/BrishStack/css/issues"
+  },
   "type": "module",
   "engines": {
     "node": ">=22"

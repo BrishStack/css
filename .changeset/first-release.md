@@ -2,4 +2,4 @@
 '@brishstack/css': minor
 ---
 
-First release: a utility CSS engine with Tailwind's vocabulary and no dependencies. `compile()` turns a stylesheet and a list of class names into layered CSS: the common Tailwind 4.3.5 vocabulary (14,669 / 23,286 classes, 63.0%), the core variants, `@theme`, and `@keyframes`. The computed styles of its utility classes match Tailwind 4.3.5 in Chromium, Firefox and WebKit, colour values excepted; the preflight is not compared.
+First release: a zero-dependency utility CSS engine covering 100% of Tailwind 4.3.5's vocabulary (23,286 / 23,286 classes across 171 families, including `mauve`, `mist`, `olive`, and `taupe`) and all 88 variants, with flat iOS 16.4-compatible output. Includes unified block directives (`@theme` with scoped `@theme dark`, `@base`, `@components`, `@utilities`, `@variants`), 50+ built-in components, `bx()` / `variants()` (`@brishstack/css/merge`), typed tokens (`@brishstack/css/tokens`), the `bscss` CLI (with config warnings on `stderr`), Vite plugin (`@brishstack/css/vite`), safe browser runtime (`@brishstack/css/runtime` with `darkMode: 'class' | 'media'` and URL allow-list), and editor/Prettier tooling.
