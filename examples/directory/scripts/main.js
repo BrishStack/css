@@ -1,4 +1,4 @@
-import { startRuntime } from '/@brishstack/css/runtime.js';
+import { startRuntime } from '../../../dist/runtime.js';
 
 startRuntime({
   css: '@import "@brishstack/css";\n@custom-variant dark (&:where(.dark, .dark *));',

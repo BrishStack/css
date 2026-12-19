@@ -1,8 +1,6 @@
 # Examples
 
-Every folder is a **standalone, zero-dependency** multi-page website built with `@brishstack/css`. Each example ships its own `serve.mjs` and requires no `npm install`.
-
-All examples default to port **`2747`** (`PORT=xxxx` to override).
+Every folder is a **pure HTML** multi-page website built with `@brishstack/css` — zero `serve.mjs` scripts and zero extra dependencies.
 
 | Example | Category | Mode | Pages |
 | --- | --- | --- | --- |
@@ -14,9 +12,9 @@ All examples default to port **`2747`** (`PORT=xxxx` to override).
 | [wedding](wedding/) | Wedding (**Aarav & Maya**) | `bscss` CLI | `index`, `story`, `schedule`, `travel`, `rsvp`, `registry` |
 | [landing](landing/) | Marketing landing (**Relay**) | `bscss` CLI | `index`, `features`, `pricing`, `customers`, `contact` |
 | [startup](startup/) | Startup (**Kestrel**) | `bscss` CLI | `index`, `product`, `docs`, `changelog`, `pricing` |
-| [wiki](wiki/) | Wiki / Docs (**Field Manual**) | No-build runtime | `index`, `getting-started`, `guides`, `reference`, `faq` |
-| [directory](directory/) | Directory (**Indie Index**) | No-build runtime | `index`, `tool`, `categories`, `submit` |
-| [search](search/) | Search engine (**Findr**) | No-build runtime | `index`, `results`, `settings`, `about` |
+| [wiki](wiki/) | Wiki / Docs (**Field Manual**) | Pure HTML + Runtime | `index`, `getting-started`, `guides`, `reference`, `faq` |
+| [directory](directory/) | Directory (**Indie Index**) | Pure HTML + Runtime | `index`, `tool`, `categories`, `submit` |
+| [search](search/) | Search engine (**Findr**) | Pure HTML + Runtime | `index`, `results`, `settings`, `about` |
 
 ## Running an example
 
@@ -26,18 +24,16 @@ Build the root package once first (until `@brishstack/css` is published on npm):
 cd css && npm run build
 ```
 
-### `bscss` CLI examples (`portfolio`, `ecommerce`, `social`, `business`, `news`, `wedding`, `landing`, `startup`)
+### Pure HTML + `bscss` CLI examples (`portfolio`, `ecommerce`, `social`, `business`, `news`, `wedding`, `landing`, `startup`)
 
 ```sh
 cd css/examples/ecommerce
 npm run build   # compiles styles/main.css -> dist/main.css via bscss
-npm start       # serves http://localhost:2747/
 npm run watch   # rebuilds whenever files change
 ```
 
-### No-build runtime examples (`wiki`, `directory`, `search`)
+Then open `index.html` directly or serve with any static server (e.g. VS Code Live Server, `python3 -m http.server 2747`, or Vite).
 
-```sh
-cd css/examples/wiki
-npm start       # serves http://localhost:2747/ with /@brishstack/css/* runtime
-```
+### Pure HTML + browser runtime examples (`wiki`, `directory`, `search`)
+
+No `package.json`, no build step, and no custom server script. They import `../../dist/runtime.js` directly — serve from `css/` with any static server (e.g. `python3 -m http.server 2747`) and open `http://localhost:2747/examples/wiki/`.

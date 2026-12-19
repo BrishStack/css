@@ -5,7 +5,6 @@
   "type": "module",
   "scripts": {
     "build": "node ../../dist/cli.js build styles/main.css -o dist/main.css --minify",
-    "watch": "node ../../dist/cli.js build styles/main.css -o dist/main.css --watch",
-    "start": "node serve.mjs"
+    "watch": "node ../../dist/cli.js build styles/main.css -o dist/main.css --watch"
   }
 }
