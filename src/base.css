@@ -19,6 +19,15 @@ html,
 body {
   line-height: inherit;
 }
+hr {
+  height: 0;
+  color: inherit;
+  border-top-width: 1px;
+}
+abbr:where([title]) {
+  -webkit-text-decoration: underline dotted;
+  text-decoration: underline dotted;
+}
 h1,
 h2,
 h3,
@@ -30,7 +39,12 @@ h6 {
 }
 a {
   color: inherit;
+  -webkit-text-decoration: inherit;
   text-decoration: inherit;
+}
+b,
+strong {
+  font-weight: bolder;
 }
 code,
 kbd,
@@ -39,19 +53,40 @@ pre {
   font-family: var(--default-mono-font-family, ui-monospace, monospace);
   font-size: 1em;
 }
-b,
-strong {
-  font-weight: bolder;
+small {
+  font-size: 80%;
 }
-ol,
-ul,
-menu {
-  list-style: none;
+sub,
+sup {
+  font-size: 75%;
+  line-height: 0;
+  position: relative;
+  vertical-align: baseline;
+}
+sub {
+  bottom: -0.25em;
+}
+sup {
+  top: -0.5em;
 }
 table {
   border-collapse: collapse;
   border-color: inherit;
   text-indent: 0;
+}
+:-moz-focusring:where(:not(iframe)) {
+  outline: auto;
+}
+progress {
+  vertical-align: baseline;
+}
+summary {
+  display: list-item;
+}
+ol,
+ul,
+menu {
+  list-style: none;
 }
 img,
 svg,
@@ -84,11 +119,64 @@ textarea,
   background-color: transparent;
   opacity: 1;
 }
-textarea {
-  resize: vertical;
+:where(select:is([multiple], [size])) optgroup {
+  font-weight: bolder;
+}
+:where(select:is([multiple], [size])) optgroup option {
+  padding-inline-start: 20px;
+}
+::file-selector-button {
+  margin-inline-end: 4px;
 }
 ::placeholder {
   opacity: 1;
+}
+@supports (not (-webkit-appearance: -apple-pay-button)) or (contain-intrinsic-size: 1px) {
+  ::placeholder {
+    color: color-mix(in oklab, currentcolor 50%, transparent);
+  }
+}
+textarea {
+  resize: vertical;
+}
+::-webkit-search-decoration {
+  -webkit-appearance: none;
+}
+::-webkit-date-and-time-value {
+  min-height: 1lh;
+  text-align: inherit;
+}
+::-webkit-datetime-edit {
+  display: inline-flex;
+}
+::-webkit-datetime-edit-fields-wrapper {
+  padding: 0;
+}
+::-webkit-datetime-edit,
+::-webkit-datetime-edit-year-field,
+::-webkit-datetime-edit-month-field,
+::-webkit-datetime-edit-day-field,
+::-webkit-datetime-edit-hour-field,
+::-webkit-datetime-edit-minute-field,
+::-webkit-datetime-edit-second-field,
+::-webkit-datetime-edit-millisecond-field,
+::-webkit-datetime-edit-meridiem-field {
+  padding-block: 0;
+}
+::-webkit-calendar-picker-indicator {
+  line-height: 1;
+}
+:-moz-ui-invalid {
+  box-shadow: none;
+}
+button,
+input:where([type="button"], [type="reset"], [type="submit"]),
+::file-selector-button {
+  appearance: button;
+}
+::-webkit-inner-spin-button,
+::-webkit-outer-spin-button {
+  height: auto;
 }
 [hidden]:where(:not([hidden="until-found"])) {
   /* biome-ignore lint/complexity/noImportantStyles: a hidden element stays hidden whatever its display utility says */

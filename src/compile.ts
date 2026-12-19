@@ -26,7 +26,11 @@ const registry = createRegistry();
 const variants = createVariants();
 const isRoot = (root: string) => registry.isRoot(root);
 const toBlocks = (css: string): Block[] =>
-  scan(css).map((s) => ({ head: s.prelude.replace(/\s+/g, ' '), declarations: declarations(s.block ?? '') }));
+  scan(css).map((s) =>
+    s.prelude.startsWith('@supports') || s.prelude.startsWith('@media')
+      ? { head: s.prelude.replace(/\s+/g, ' '), children: toBlocks(s.block ?? '') }
+      : { head: s.prelude.replace(/\s+/g, ' '), declarations: declarations(s.block ?? '') },
+  );
 const PREFLIGHT = toBlocks(BASE);
 // Tailwind's test for engines whose @property is missing or ignores initial-value (older Safari and Firefox).
 const NO_PROPERTY =
