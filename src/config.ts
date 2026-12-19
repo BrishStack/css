@@ -13,7 +13,10 @@ export interface Statement {
 
 export interface Config {
   imported: boolean;
+  prefix: string | null;
   theme: [string, string][];
+  utilities: [string, [string, string][]][];
+  variants: [string, string][];
   /** `@charset` and other `@import` statements, which browsers only apply before every other rule. */
   hoisted: string[];
   /** The input's other statements, unchanged. */
@@ -114,12 +117,21 @@ export function declarations(block: string): [string, string][] {
 }
 
 const ENTRY = '@brishstack/css';
+const CUSTOM_NAME = /^[a-z][a-z0-9-]*$/;
+const PREFIX_NAME = /^[a-z][a-z0-9]*$/;
 
-function isEntry(params: string): boolean {
+function parseEntry(params: string): { imported: boolean; prefix: string | null } {
   let p = params.trim();
+  let prefix: string | null = null;
+  const pm = /\bprefix\(([^)]+)\)\s*$/.exec(p);
+  if (pm) {
+    const candidate = (pm[1] as string).trim();
+    if (PREFIX_NAME.test(candidate)) prefix = candidate;
+    p = p.slice(0, pm.index).trim();
+  }
   if (p.toLowerCase().startsWith('url(') && p.endsWith(')')) p = p.slice(4, -1).trim();
   if ((p[0] === '"' || p[0] === "'") && p.at(-1) === p[0]) p = p.slice(1, -1);
-  return p === ENTRY;
+  return { imported: p === ENTRY, prefix };
 }
 
 /** Removes every `@theme` block nested in `css`, with a warning for each. */
@@ -142,20 +154,46 @@ function dropNestedTheme(css: string, warnings: string[]): string {
   return out + css.slice(at);
 }
 
-/** Reads `@import "@brishstack/css"` and `@theme { … }`; every other statement is kept as written. */
+/** Reads `@import "@brishstack/css"`, `@theme`, `@utility`, `@custom-variant`, `@variant`, and `@prefix`. */
 export function readConfig(css: string): Config {
-  const config: Config = { imported: false, theme: [], hoisted: [], rest: [], warnings: [] };
+  const config: Config = {
+    imported: false,
+    prefix: null,
+    theme: [],
+    utilities: [],
+    variants: [],
+    hoisted: [],
+    rest: [],
+    warnings: [],
+  };
   let themed = false;
   for (const s of scan(css)) {
     const name = /^@[\w-]+/.exec(s.prelude)?.[0].toLowerCase();
-    if (name === '@import' && s.block === null && isEntry(s.prelude.slice(7))) config.imported = true;
-    else if (name === '@theme' && s.block !== null) {
+    if (name === '@import' && s.block === null) {
+      const entry = parseEntry(s.prelude.slice(7));
+      if (entry.imported) {
+        config.imported = true;
+        if (entry.prefix) config.prefix = entry.prefix;
+      } else config.hoisted.push(s.text);
+    } else if (name === '@prefix' && s.block === null) {
+      const p = s.prelude.slice(7).trim();
+      if (PREFIX_NAME.test(p)) config.prefix = p;
+      else config.warnings.push(`Invalid @prefix "${p}"`);
+    } else if (name === '@utility' && s.block !== null) {
+      const u = s.prelude.slice(8).trim();
+      if (CUSTOM_NAME.test(u)) config.utilities.push([u, declarations(s.block)]);
+      else config.warnings.push(`Invalid @utility "${u}"`);
+    } else if ((name === '@custom-variant' || name === '@variant') && s.block === null) {
+      const m = /^(\S+)\s*\((.+)\)$/.exec(s.prelude.slice(name.length).trim());
+      if (m && CUSTOM_NAME.test(m[1] as string)) config.variants.push([m[1] as string, (m[2] as string).trim()]);
+      else config.warnings.push(`Invalid ${name} "${s.prelude}"`);
+    } else if (name === '@theme' && s.block !== null) {
       themed = true;
-      // shortcut: plain `--name: value` entries only; Tailwind's @theme options and @keyframes are milestone 2.
+      // plain `--name: value` entries only
       for (const [k, v] of declarations(s.block)) {
         if (k.startsWith('--') && !v.includes('{')) config.theme.push([k, v]);
       }
-    } else if ((name === '@import' || name === '@charset') && s.block === null) config.hoisted.push(s.text);
+    } else if (name === '@charset' && s.block === null) config.hoisted.push(s.text);
     else config.rest.push(s.block === null ? s.text : dropNestedTheme(s.text, config.warnings));
   }
   if (themed && !config.imported) config.warnings.push('@theme needs @import "@brishstack/css"');

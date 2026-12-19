@@ -1,6 +1,7 @@
 import { validArbitrary } from './parse.js';
 import type { Declaration } from './registry.js';
-import type { Theme } from './theme/theme.js';
+import { defaultTheme } from './theme/defaults.js';
+import { Theme } from './theme/theme.js';
 
 export interface Rule {
   selector: string;
@@ -150,6 +151,8 @@ const ORDER = [
 ];
 
 const ORDER_INDEX = new Map(ORDER.map((n, i) => [n, i]));
+const PROBE: Rule = { selector: '.x', atRules: [], declarations: [], layer: 'utilities', order: [] };
+const PROBE_THEME = new Theme(defaultTheme);
 
 /** Unwrap `[...]` and validate with `validArbitrary`, decoding `_` to spaces outside `url()`. */
 function bracket(s: string): string | null {
@@ -218,69 +221,7 @@ export class Variants {
   }
 
   has(name: string): boolean {
-    if (this.#custom.has(name) || ORDER_INDEX.has(name)) return true;
-    if (name.startsWith('[') && name.endsWith(']')) {
-      const innerRaw = name.slice(1, -1);
-      const atMatch = /^@(media|supports|container)\b(.+)$/i.exec(innerRaw);
-      return validArbitrary(atMatch ? (atMatch[2] as string) : innerRaw);
-    }
-    if (name.startsWith('@')) {
-      const split = splitName(name.slice(1));
-      if (!split) return false;
-      const body = split[0];
-      const raw = body.startsWith('max-') || body.startsWith('min-') ? body.slice(4) : body;
-      return raw.startsWith('[')
-        ? (() => {
-            const v = bracket(raw);
-            return v !== null && SAFE_LENGTH.test(v);
-          })()
-        : SAFE_IDENT.test(raw);
-    }
-    if (name.startsWith('aria-') || name.startsWith('data-')) {
-      const attr = name.startsWith('aria-') ? 'aria' : 'data';
-      return attrSelector(attr, name.slice(attr.length + 1)) !== null;
-    }
-    if (name.startsWith('min-[') || name.startsWith('max-[')) {
-      const val = bracket(name.slice(4));
-      return val !== null && SAFE_LENGTH.test(val);
-    }
-    if (name.startsWith('supports-')) {
-      const body = name.slice('supports-'.length);
-      return body.startsWith('[') ? bracket(body) !== null : SAFE_IDENT.test(body);
-    }
-    for (const [prefix] of NTH_PREFIX) {
-      if (name.startsWith(prefix)) {
-        const body = name.slice(prefix.length);
-        return body.startsWith('[') ? bracket(body) !== null : SAFE_NTH.test(body);
-      }
-    }
-    if (name.startsWith('has-') || name.startsWith('in-')) {
-      const body = name.slice(name.startsWith('has-') ? 4 : 3);
-      return body.startsWith('[') ? bracket(body) !== null : Object.hasOwn(PSEUDO, body);
-    }
-    if (name.startsWith('group-') || name.startsWith('peer-')) {
-      const split = splitName(name.slice(name.startsWith('group-') ? 6 : 5));
-      if (!split) return false;
-      const body = split[0];
-      return body.startsWith('[')
-        ? bracket(body) !== null
-        : Object.hasOwn(PSEUDO, body) ||
-            (body.startsWith('aria-') && attrSelector('aria', body.slice(5)) !== null) ||
-            (body.startsWith('data-') && attrSelector('data', body.slice(5)) !== null);
-    }
-    if (name.startsWith('not-')) {
-      const body = name.slice(4);
-      if (body.startsWith('supports-')) {
-        const sub = body.slice('supports-'.length);
-        return sub.startsWith('[') ? bracket(sub) !== null : SAFE_IDENT.test(sub);
-      }
-      return body.startsWith('[')
-        ? bracket(body) !== null
-        : Object.hasOwn(PSEUDO, body) ||
-            (body.startsWith('aria-') && attrSelector('aria', body.slice(5)) !== null) ||
-            (body.startsWith('data-') && attrSelector('data', body.slice(5)) !== null);
-    }
-    return false;
+    return this.apply(name, PROBE, PROBE_THEME) !== null;
   }
 
   order(name: string): number {

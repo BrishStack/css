@@ -161,5 +161,24 @@ describe('variants, as Tailwind 4.3.5 writes them', () => {
     expect(run('file')?.selector).toBe('.x::file-selector-button');
     expect(run('open')?.selector).toBe('.x:is([open], :popover-open, :open)');
     expect(run('inert')?.selector).toBe('.x:is([inert], [inert] *)');
+    expect(run('group-aria-checked')?.selector).toBe(':is(:where(.group)[aria-checked="true"] .x)');
+    expect(run('peer-data-[open]')?.selector).toBe(':is(:where(.peer)[data-open] ~ .x)');
+    expect(run('not-aria-checked')?.selector).toBe('.x:not([aria-checked="true"])');
+    expect(run('not-data-[open]')?.selector).toBe('.x:not([data-open])');
+    expect(run('in-[.card]')?.selector).toBe(':where(.card) .x');
+    expect(run('has-focus')?.selector).toBe('.x:has(:focus)');
+    expect(variants.apply('not-supports-[display:grid]', base(), theme())?.atRules).toEqual([
+      '@supports not (display:grid)',
+    ]);
+    expect(run('@max-[500px]')?.atRules).toEqual(['@container (width < 500px)']);
+    expect(run('group-foo')).toBeNull();
+    expect(run('not-foo')).toBeNull();
+    expect(run('has-foo')).toBeNull();
+    expect(run('in-foo')).toBeNull();
+    expect(run('nth-foo')).toBeNull();
+    expect(run('supports-')).toBeNull();
+    expect(run('aria-')).toBeNull();
+    expect(run('data-')).toBeNull();
+    expect(run('@foo')).toBeNull();
   });
 });

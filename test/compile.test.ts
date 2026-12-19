@@ -491,3 +491,47 @@ describe('container', () => {
     expect(ours).toHaveLength(count);
   });
 });
+
+describe('M3 directives and suggestions', () => {
+  it('supports @utility with variants and !important, and rejects invalid names', () => {
+    const r = run(
+      ['card', 'hover:card', '!card'],
+      `${IMPORT}\n@utility card { display: grid; gap: 1rem; }\n@utility 123bad { color: red; }`,
+    );
+    expect(r.classes).toEqual(['!card', 'card', 'hover:card']);
+    expect(r.css).toContain('.card {');
+    expect(r.css).toContain('display: grid;');
+    expect(r.css).toContain('display: grid !important;');
+    expect(r.css).toContain('.hover\\:card:hover');
+    expect(r.warnings).toEqual(['Invalid @utility "123bad"']);
+  });
+
+  it('supports @custom-variant and @variant, and rejects invalid definitions', () => {
+    const r = run(
+      ['hocus:flex', 'theme-dark:block'],
+      `${IMPORT}\n@custom-variant hocus (&:hover, &:focus);\n@variant theme-dark ([data-theme="dark"] &);\n@custom-variant 123bad (&:hover);`,
+    );
+    expect(r.classes).toEqual(['hocus:flex', 'theme-dark:block']);
+    expect(r.css).toContain('.hocus\\:flex:hover, .hocus\\:flex:focus');
+    expect(r.css).toContain('[data-theme="dark"] .theme-dark\\:block');
+    expect(r.warnings).toEqual(['Invalid @custom-variant "@custom-variant 123bad (&:hover)"']);
+  });
+
+  it('supports @prefix and @import prefix(...), ignoring unprefixed classes', () => {
+    const r = run(['bs:flex', 'flex'], `${IMPORT}\n@prefix bs;\n@prefix 123bad;`);
+    expect(r.classes).toEqual(['bs:flex']);
+    expect(r.css).toContain('.bs\\:flex {');
+    expect(r.warnings).toEqual(['Invalid @prefix "123bad"']);
+    const r2 = run(['tw:block', 'block'], '@import "@brishstack/css" prefix(tw);');
+    expect(r2.classes).toEqual(['tw:block']);
+    expect(r2.css).toContain('.tw\\:block {');
+  });
+
+  it('suggests close matches for misspelled unknown classes', () => {
+    const r = run(['hiden', 'blockk']);
+    expect(r.warnings).toEqual([
+      'Unknown class "hiden" (did you mean "hidden"?)',
+      'Unknown class "blockk" (did you mean "block"?)',
+    ]);
+  });
+});

@@ -25,6 +25,39 @@ export interface CompileResult {
 const registry = createRegistry();
 const variants = createVariants();
 const isRoot = (root: string) => registry.isRoot(root);
+let knownList: string[] | null = null;
+
+function editDistance(a: string, b: string): number {
+  const dp = Array.from({ length: b.length + 1 }, (_, i) => i);
+  for (let i = 1; i <= a.length; i++) {
+    let prev = i - 1;
+    dp[0] = i;
+    for (let j = 1; j <= b.length; j++) {
+      const tmp = dp[j] as number;
+      dp[j] = a[i - 1] === b[j - 1] ? prev : 1 + Math.min(prev, dp[j] as number, dp[j - 1] as number);
+      prev = tmp;
+    }
+  }
+  return dp[b.length] as number;
+}
+
+function suggest(raw: string): string | null {
+  if (raw.length < 4 || !/^[a-z][a-z0-9-]+$/.test(raw)) return null;
+  if (!knownList) knownList = registry.list();
+  const limit = raw.length >= 7 ? 2 : 1;
+  let best: string | null = null;
+  let bestDist = limit + 1;
+  for (const cand of knownList) {
+    if (cand[0] !== raw[0] || Math.abs(cand.length - raw.length) > limit) continue;
+    const d = editDistance(raw, cand);
+    if (d > 0 && d < bestDist) {
+      bestDist = d;
+      best = cand;
+      if (d === 1) break;
+    }
+  }
+  return best;
+}
 const toBlocks = (css: string): Block[] =>
   scan(css).map((s) =>
     s.prelude.startsWith('@supports') || s.prelude.startsWith('@media')
@@ -56,11 +89,18 @@ export function compile(css: string, options: CompileOptions = {}): CompileResul
   const entries: Entry[] = [];
   const warnings = [...config.warnings];
   const atProperties = new Set<string>();
+  const customUtils = config.utilities.length ? new Map(config.utilities) : null;
+  const activeVariants = config.variants.length ? createVariants() : variants;
+  if (config.variants.length) for (const [n, sel] of config.variants) activeVariants.addCustom(n, sel);
+  const checkRoot = customUtils ? (r: string) => customUtils.has(r) || isRoot(r) : isRoot;
+  const prefix = config.prefix ? `${config.prefix}:` : null;
   for (const raw of new Set(options.candidates ?? [])) {
     if (!raw) continue;
-    const c = parseClass(raw, isRoot);
-    const children = !!c && registry.children(c);
-    const suffix = children ? CHILDREN : c ? registry.pseudo(c) : '';
+    if (prefix && !raw.startsWith(prefix)) continue;
+    const body = prefix ? raw.slice(prefix.length) : raw;
+    const c = parseClass(body, checkRoot);
+    const children = !!c && !customUtils?.has(c.root) && registry.children(c);
+    const suffix = children ? CHILDREN : c && !customUtils?.has(c.root) ? registry.pseudo(c) : '';
     let rule: Rule | null = c && {
       selector: `${children ? ':where(' : ''}.${escapeClass(raw)}${suffix}`,
       ...(suffix && { suffix }),
@@ -70,10 +110,19 @@ export function compile(css: string, options: CompileOptions = {}): CompileResul
       order: [],
     };
     for (let i = (c?.variants.length ?? 0) - 1; rule && i >= 0; i--)
-      rule = variants.apply(c?.variants[i] as string, rule, theme);
-    const decls = c && rule && registry.compile(c, theme);
+      rule = activeVariants.apply(c?.variants[i] as string, rule, theme);
+    const customDecls = c && !c.value && !c.negative && !c.modifier ? customUtils?.get(c.root) : undefined;
+    const decls =
+      c && rule
+        ? customDecls
+          ? c.important
+            ? customDecls.map(([p, v]): Declaration => [p, `${v} !important`])
+            : customDecls
+          : registry.compile(c, theme)
+        : null;
     if (!c || !rule || !decls) {
-      warnings.push(`Unknown class "${raw}"`);
+      const hint = suggest(body);
+      warnings.push(hint ? `Unknown class "${raw}" (did you mean "${hint}"?)` : `Unknown class "${raw}"`);
       continue;
     }
     // each at-rule marker opens a copy of the rule holding the declarations up to the next marker
@@ -99,7 +148,7 @@ export function compile(css: string, options: CompileOptions = {}): CompileResul
     for (const text of registry.atProperties(c, theme)) atProperties.add(text);
     for (const name of rule.atProperties ?? []) atProperties.add(AT_PROPERTIES[name] as string);
     let mask = 0n;
-    for (const v of c.variants) mask |= 1n << BigInt(variants.order(v));
+    for (const v of c.variants) mask |= 1n << BigInt(activeVariants.order(v));
     entries.push({ raw, variants: mask, properties, rule });
   }
   const sorted = entries.map(sortKey).sort(compareRules);
