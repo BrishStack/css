@@ -52,6 +52,4 @@ export const noBefore = /^-?(?:placeholder|space|divide)-/;
  * Tailwind classes in an enabled family that we do not compile, each pattern with its reason.
  * The vocabulary test skips them and fails when one compiles; the parity and order corpora leave them out.
  */
-export const uncompiled: [pattern: RegExp, reason: string][] = [
-  [/-(?:mauve|mist|olive|taupe)-\d+$/, "our palette is our own: it has none of Tailwind 4.3's added scales"],
-];
+export const uncompiled: [pattern: RegExp, reason: string][] = [];

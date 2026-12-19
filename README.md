@@ -8,7 +8,7 @@ Milestone 10 of 10. All milestones implemented and verified locally. Not yet pub
 
 | Area | What ships |
 |---|---|
-| Vocabulary | All 171 Tailwind 4.3.5 utility families (21,042 / 23,286 classes, 90.4% — only the 4 skipped `mauve`/`mist`/`olive`/`taupe` palette scales are absent) |
+| Vocabulary | All 171 Tailwind 4.3.5 utility families (**23,286 / 23,286 classes, 100.0%**, including `mauve`, `mist`, `olive`, and `taupe`) |
 | Variants | All 88 Tailwind variants (`group-*`/`peer-*` named, `not-*`, `in-*`, `has-*`, `aria-*`, `data-*`, `nth-*`, `supports-*`, `@container`, arbitrary variants), validated & fuzzed |
 | Components & merging | 50+ bare-name components in `@layer bs.components`, `@component` (with flat `&:pseudo` rules), `bx()` conflict-resolving merger, typed `variants()` (`@brishstack/css/merge`) |
 | Directives & base | Complete preflight, `@theme`, `@keyframes`, `@utility`, `@component`, `@custom-variant`/`@variant`, `@prefix`, `@source`, typo suggestions |
