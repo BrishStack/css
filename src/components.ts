@@ -753,6 +753,234 @@ export const COMPONENTS: Record<string, ComponentDef> = {
       },
     ],
   },
+  chip: {
+    group: 'chip',
+    rules: [
+      {
+        declarations: [
+          ['display', 'inline-flex'],
+          ['align-items', 'center'],
+          ['gap', 'calc(var(--spacing) * 1.5)'],
+          ['padding-inline', 'calc(var(--spacing) * 3)'],
+          ['padding-block', 'calc(var(--spacing) * 1)'],
+          ['border-radius', '9999px'],
+          ['border-width', '1px'],
+          ['border-style', 'solid'],
+          ['border-color', 'var(--color-gray-300)'],
+          ['background-color', '#fff'],
+          ['color', 'var(--color-gray-800)'],
+          ['font-size', 'var(--text-xs)'],
+          ['font-weight', 'var(--font-weight-medium)'],
+        ],
+      },
+    ],
+  },
+  toggle: {
+    rules: [
+      {
+        declarations: [
+          ['display', 'inline-block'],
+          ['width', 'calc(var(--spacing) * 11)'],
+          ['height', 'calc(var(--spacing) * 6)'],
+          ['border-radius', '9999px'],
+          ['background-color', 'var(--color-gray-300)'],
+          ['cursor', 'pointer'],
+          ['transition-property', 'background-color'],
+          ['transition-duration', 'var(--default-transition-duration)'],
+          ['transition-timing-function', 'var(--default-transition-timing-function)'],
+        ],
+      },
+    ],
+  },
+  spinner: {
+    rules: [
+      {
+        declarations: [
+          ['display', 'inline-block'],
+          ['width', 'calc(var(--spacing) * 5)'],
+          ['height', 'calc(var(--spacing) * 5)'],
+          ['border-radius', '9999px'],
+          ['border-width', '2px'],
+          ['border-style', 'solid'],
+          ['border-color', 'var(--color-gray-200)'],
+          ['border-top-color', 'currentcolor'],
+          ['animation', 'spin 1s linear infinite'],
+        ],
+      },
+    ],
+  },
+  tooltip: {
+    rules: [
+      {
+        declarations: [
+          ['display', 'inline-block'],
+          ['padding-inline', 'calc(var(--spacing) * 2.5)'],
+          ['padding-block', 'calc(var(--spacing) * 1)'],
+          ['border-radius', 'var(--radius-md)'],
+          ['background-color', 'var(--color-gray-900)'],
+          ['color', '#fff'],
+          ['font-size', 'var(--text-xs)'],
+          ['line-height', '1.4'],
+          ['box-shadow', 'var(--shadow-md)'],
+        ],
+      },
+    ],
+  },
+  'data-table': {
+    rules: [
+      {
+        declarations: [
+          ['width', '100%'],
+          ['border-collapse', 'collapse'],
+          ['text-align', 'left'],
+          ['font-size', 'var(--text-sm)'],
+        ],
+      },
+    ],
+  },
+  breadcrumb: {
+    rules: [
+      {
+        declarations: [
+          ['display', 'flex'],
+          ['align-items', 'center'],
+          ['flex-wrap', 'wrap'],
+          ['gap', 'calc(var(--spacing) * 2)'],
+          ['font-size', 'var(--text-sm)'],
+          ['color', 'var(--color-gray-600)'],
+        ],
+      },
+    ],
+  },
+  pagination: {
+    rules: [
+      {
+        declarations: [
+          ['display', 'inline-flex'],
+          ['align-items', 'center'],
+          ['gap', 'calc(var(--spacing) * 1)'],
+        ],
+      },
+    ],
+  },
+  dropdown: {
+    rules: [
+      {
+        declarations: [
+          ['display', 'flex'],
+          ['flex-direction', 'column'],
+          ['min-width', 'calc(var(--spacing) * 44)'],
+          ['padding', 'calc(var(--spacing) * 1)'],
+          ['border-radius', 'var(--radius-lg)'],
+          ['border-width', '1px'],
+          ['border-style', 'solid'],
+          ['border-color', 'var(--color-gray-200)'],
+          ['background-color', '#fff'],
+          ['box-shadow', 'var(--shadow-lg)'],
+        ],
+      },
+    ],
+  },
+  drawer: {
+    rules: [
+      {
+        declarations: [
+          ['display', 'flex'],
+          ['flex-direction', 'column'],
+          ['width', '100%'],
+          ['max-width', 'var(--container-sm)'],
+          ['height', '100%'],
+          ['padding', 'calc(var(--spacing) * 6)'],
+          ['background-color', '#fff'],
+          ['box-shadow', 'var(--shadow-xl)'],
+        ],
+      },
+    ],
+  },
+  accordion: {
+    rules: [
+      {
+        declarations: [
+          ['display', 'flex'],
+          ['flex-direction', 'column'],
+          ['border-radius', 'var(--radius-lg)'],
+          ['border-width', '1px'],
+          ['border-style', 'solid'],
+          ['border-color', 'var(--color-gray-200)'],
+          ['overflow', 'hidden'],
+        ],
+      },
+    ],
+  },
+  fieldset: {
+    rules: [
+      {
+        declarations: [
+          ['display', 'flex'],
+          ['flex-direction', 'column'],
+          ['gap', 'calc(var(--spacing) * 2)'],
+          ['padding', 'calc(var(--spacing) * 4)'],
+          ['border-radius', 'var(--radius-md)'],
+          ['border-width', '1px'],
+          ['border-style', 'solid'],
+          ['border-color', 'var(--color-gray-200)'],
+        ],
+      },
+    ],
+  },
+  footer: {
+    rules: [
+      {
+        declarations: [
+          ['display', 'flex'],
+          ['flex-wrap', 'wrap'],
+          ['align-items', 'center'],
+          ['justify-content', 'space-between'],
+          ['gap', 'calc(var(--spacing) * 4)'],
+          ['padding-inline', 'calc(var(--spacing) * 6)'],
+          ['padding-block', 'calc(var(--spacing) * 8)'],
+          ['border-top-width', '1px'],
+          ['border-top-style', 'solid'],
+          ['border-top-color', 'var(--color-gray-200)'],
+          ['color', 'var(--color-gray-600)'],
+          ['font-size', 'var(--text-sm)'],
+        ],
+      },
+    ],
+  },
+  banner: {
+    rules: [
+      {
+        declarations: [
+          ['display', 'flex'],
+          ['align-items', 'center'],
+          ['justify-content', 'space-between'],
+          ['gap', 'calc(var(--spacing) * 4)'],
+          ['padding-inline', 'calc(var(--spacing) * 4)'],
+          ['padding-block', 'calc(var(--spacing) * 2.5)'],
+          ['background-color', 'var(--color-blue-600)'],
+          ['color', '#fff'],
+          ['font-size', 'var(--text-sm)'],
+        ],
+      },
+    ],
+  },
+  empty: {
+    rules: [
+      {
+        declarations: [
+          ['display', 'flex'],
+          ['flex-direction', 'column'],
+          ['align-items', 'center'],
+          ['justify-content', 'center'],
+          ['gap', 'calc(var(--spacing) * 3)'],
+          ['padding', 'calc(var(--spacing) * 12)'],
+          ['text-align', 'center'],
+          ['color', 'var(--color-gray-500)'],
+        ],
+      },
+    ],
+  },
 };
 
 export function componentNames(): string[] {

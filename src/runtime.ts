@@ -108,8 +108,7 @@ export function startRuntime(options: RuntimeOptions = {}): RuntimeHandle {
   };
 
   const flush = (): void => {
-    if (destroyed) return;
-    if (seen.size === 0) return;
+    if (destroyed || seen.size === 0) return;
     const { css: compiled } = engine.build(seen, { minify: true });
     sheet.replaceSync(compiled);
   };

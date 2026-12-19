@@ -27,4 +27,51 @@ describe('brishstackCss() Vite plugin', () => {
     expect(res?.code).toContain('.btn{');
     expect(res?.code).not.toContain('\n  ');
   });
+
+  it('tracks classes per module, drops removed classes, and invalidates CSS on handleHotUpdate', async () => {
+    const plugin = brishstackCss();
+    plugin.transform('<div class="p-4 m-2"></div>', '/app/src/Card.tsx');
+    const first = plugin.transform('@import "@brishstack/css";', '/app/src/style.css');
+    expect(first?.code).toContain('.p-4');
+    expect(first?.code).toContain('.m-2');
+
+    // Editing Card.tsx replaces its previous candidates (m-2 removed, gap-4 added).
+    const invalidated: unknown[] = [];
+    const cssMod = { id: '/app/src/style.css' };
+    const updated = await plugin.handleHotUpdate?.({
+      file: '/app/src/Card.tsx',
+      read: () => '<div class="p-4 gap-4"></div>',
+      modules: [{ id: '/app/src/Card.tsx' }],
+      server: {
+        moduleGraph: {
+          getModuleById: (id) => (id === '/app/src/style.css' ? cssMod : undefined),
+          invalidateModule: (mod) => invalidated.push(mod),
+        },
+      },
+    });
+    expect(invalidated).toEqual([cssMod]);
+    expect(updated).toHaveLength(2);
+
+    const second = plugin.transform('@import "@brishstack/css";', '/app/src/style.css');
+    expect(second?.code).toContain('.p-4');
+    expect(second?.code).toContain('.gap-4');
+    expect(second?.code).not.toContain('.m-2');
+
+    // Skips CSS, image, and node_modules files in handleHotUpdate.
+    const noMod = await plugin.handleHotUpdate?.({
+      file: '/app/src/style.css',
+      read: () => '',
+      modules: [],
+      server: { moduleGraph: { getModuleById: () => undefined, invalidateModule: () => {} } },
+    });
+    expect(noMod).toBeUndefined();
+
+    const missing = await plugin.handleHotUpdate?.({
+      file: '/app/src/Other.tsx',
+      read: () => '<div class="flex"></div>',
+      modules: [],
+      server: { moduleGraph: { getModuleById: () => undefined, invalidateModule: () => {} } },
+    });
+    expect(missing).toBeUndefined();
+  });
 });

@@ -80,6 +80,19 @@ describe('bx()', () => {
   it('preserves unknown custom classes', () => {
     expect(bx('my-custom-class', 'p-2', 'p-4', 'other')).toBe('my-custom-class p-4 other');
   });
+
+  it('handles arbitrary values, negatives, fractions, border width/color, and transforms', () => {
+    expect(bx('w-1/2', 'w-[37px]')).toBe('w-[37px]');
+    expect(bx('p-[10px]', 'p-4')).toBe('p-4');
+    expect(bx('-mt-2', 'mt-4')).toBe('mt-4');
+    expect(bx('border-2', 'border-red-500')).toBe('border-2 border-red-500');
+    expect(bx('border-2', 'border-4', 'border-red-500', 'border-blue-500')).toBe('border-4 border-blue-500');
+    expect(bx('top-0', 'inset-4')).toBe('inset-4');
+    expect(bx('inset-4', 'top-0')).toBe('inset-4 top-0');
+    expect(bx('rotate-45', 'rotate-90')).toBe('rotate-90');
+    expect(bx('scale-95', 'scale-110')).toBe('scale-110');
+    expect(bx('grid-cols-2', 'grid-cols-4')).toBe('grid-cols-4');
+  });
 });
 
 describe('variants()', () => {

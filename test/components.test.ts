@@ -86,4 +86,14 @@ describe('@component directive', () => {
     expect(compBlock).toContain('padding: 1rem');
     expect(compBlock).not.toContain('inline-flex');
   });
+
+  it('flattens nested &:hover and &:focus-visible blocks inside @component', () => {
+    const input = `${base}\n@component pill-btn { padding: 0.5rem 1rem; &:hover { opacity: 0.9; } &:focus-visible { outline: 2px solid blue; } }`;
+    const { css, warnings } = compile(input, { candidates: ['pill-btn'] });
+    expect(warnings).toEqual([]);
+    expect(css).toContain('.pill-btn {');
+    expect(css).toContain('.pill-btn:hover {');
+    expect(css).toContain('.pill-btn:focus-visible {');
+    expect(css).not.toContain('&:hover');
+  });
 });

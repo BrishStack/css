@@ -1,28 +1,33 @@
-import { type CompileResult, compile } from './compile.js';
+import { type CompileCacheEntry, type CompileResult, compile } from './compile.js';
 
 export interface EngineBuildOptions {
   minify?: boolean;
 }
 
 export interface Engine {
-  /** Builds CSS for the given candidates, reusing cached results when the candidate set is unchanged. */
+  /** Builds CSS for the given candidates, reusing per-candidate compiled rules on incremental builds. */
   build(candidates: Iterable<string>, options?: EngineBuildOptions): CompileResult;
+  /** Number of cached candidate entries currently held by this engine. */
+  readonly cacheSize: number;
   /** Clears internal caches. */
   reset(): void;
 }
 
 /**
  * Incremental compilation wrapper around `compile()`.
- * Caches the previous candidate signature and compiled result so unchanged rebuilds are O(n) comparisons
- * instead of full recompilation, while keeping output byte-identical to `compile()`.
+ * Caches both the previous candidate signature AND every individual candidate's compiled rule/warning,
+ * so adding 1 new class only parses and compiles that 1 class.
  */
 export function createEngine(css: string): Engine {
   let lastKey = '';
   let lastMinify = false;
   let lastResult: CompileResult | null = null;
-  let currentCss = css;
+  const candidateCache = new Map<string, CompileCacheEntry>();
 
   return {
+    get cacheSize(): number {
+      return candidateCache.size;
+    },
     build(candidates: Iterable<string>, options: EngineBuildOptions = {}): CompileResult {
       const minify = options.minify ?? false;
       const list = [...new Set(candidates)].sort();
@@ -30,7 +35,7 @@ export function createEngine(css: string): Engine {
       if (lastResult && minify === lastMinify && key === lastKey) {
         return lastResult;
       }
-      const result = compile(currentCss, { candidates: list, minify });
+      const result = compile(css, { candidates: list, minify, cache: candidateCache });
       lastKey = key;
       lastMinify = minify;
       lastResult = result;
@@ -40,7 +45,7 @@ export function createEngine(css: string): Engine {
       lastKey = '';
       lastMinify = false;
       lastResult = null;
-      currentCss = css;
+      candidateCache.clear();
     },
   };
 }

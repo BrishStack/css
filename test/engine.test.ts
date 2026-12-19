@@ -31,8 +31,23 @@ describe('createEngine()', () => {
     expect(min.css.length).toBeLessThan(added.css.length);
 
     engine.reset();
+    expect(engine.cacheSize).toBe(0);
     const afterReset = engine.build(['p-4', 'm-2'], { minify: true });
     expect(afterReset).not.toBe(min);
     expect(afterReset.css).toBe(min.css);
+    expect(engine.cacheSize).toBe(2);
+  });
+
+  it('caches components, utilities, and unknown warnings per candidate', () => {
+    const engine = createEngine(input);
+    const first = engine.build(['btn', 'p-4', 'notarealclass']);
+    expect(first.classes).toEqual(['btn', 'p-4']);
+    expect(first.warnings).toHaveLength(1);
+    expect(engine.cacheSize).toBe(3);
+
+    const second = engine.build(['btn', 'p-4', 'notarealclass', 'm-2']);
+    expect(second.classes).toEqual(['btn', 'm-2', 'p-4']);
+    expect(second.warnings).toHaveLength(1);
+    expect(engine.cacheSize).toBe(4);
   });
 });

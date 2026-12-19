@@ -1,5 +1,5 @@
-import { describe, expect, it } from 'vitest';
-import { isUrlAllowed } from '../src/runtime.js';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { isUrlAllowed, startRuntime } from '../src/runtime.js';
 
 describe('isUrlAllowed()', () => {
   it('allows candidates without url()', () => {
@@ -31,5 +31,97 @@ describe('isUrlAllowed()', () => {
     expect(isUrlAllowed('bg-[url(vbscript:msgbox(1))]', allowAll)).toBe(false);
     expect(isUrlAllowed('bg-[url()]', allowAll)).toBe(false);
     expect(isUrlAllowed('bg-[url(]', allowAll)).toBe(false);
+  });
+});
+
+describe('startRuntime() in Node with DOM stubs', () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  it('scans initial elements, batches mutations, enforces limits, and cleans up', async () => {
+    const sheets: { css: string; replaceSync: (s: string) => void }[] = [];
+    vi.stubGlobal(
+      'CSSStyleSheet',
+      class {
+        css = '';
+        replaceSync(s: string) {
+          this.css = s;
+          sheets.push(this);
+        }
+      },
+    );
+
+    let observerCb: ((records: unknown[]) => void) | null = null;
+    const disconnected = vi.fn();
+    vi.stubGlobal(
+      'MutationObserver',
+      class {
+        constructor(cb: (records: unknown[]) => void) {
+          observerCb = cb;
+        }
+        observe() {}
+        disconnect = disconnected;
+      },
+    );
+
+    class FakeElement {
+      private cls: string;
+      constructor(cls: string) {
+        this.cls = cls;
+      }
+      getAttribute(name: string) {
+        return name === 'class' ? this.cls : null;
+      }
+      querySelectorAll() {
+        return [];
+      }
+    }
+    vi.stubGlobal('Element', FakeElement);
+
+    const root = {
+      adoptedStyleSheets: [] as unknown[],
+      documentElement: {} as Node,
+      querySelectorAll: () => [new FakeElement('flex p-4 bg-[url(https://evil.test/x.png)]')],
+    } as unknown as Document;
+
+    const rt = startRuntime({ root, maxClasses: 4, maxClassLength: 40, initialClasses: ['m-8'] });
+    expect(rt.classes.has('flex')).toBe(true);
+    expect(rt.classes.has('p-4')).toBe(true);
+    expect(rt.classes.has('bg-[url(https://evil.test/x.png)]')).toBe(false);
+    expect(root.adoptedStyleSheets).toHaveLength(1);
+    expect(sheets.at(-1)?.css).toContain('.flex{');
+
+    // Warmed class is ignored; valid new class triggers microtask-batched flush.
+    rt.update(['m-8', 'a'.repeat(60)]);
+    expect(rt.classes.has('m-8')).toBe(false);
+
+    (observerCb as ((records: unknown[]) => void) | null)?.([
+      { type: 'attributes', target: new FakeElement('m-2') },
+      { type: 'childList', addedNodes: [new FakeElement('m-4'), new FakeElement('gap-2')] },
+    ]);
+    await Promise.resolve();
+    expect(rt.classes.has('m-2')).toBe(true);
+    expect(rt.classes.has('m-4')).toBe(true);
+    expect(rt.classes.has('gap-2')).toBe(false); // capped at maxClasses=4
+    expect(sheets.at(-1)?.css).toContain('.m-4{');
+
+    // Empty / duplicate mutation batch is a no-op.
+    (observerCb as ((records: unknown[]) => void) | null)?.([
+      { type: 'attributes', target: new FakeElement('') },
+      { type: 'attributes', target: new FakeElement('m-2') },
+    ]);
+    await Promise.resolve();
+
+    // Direct scan on an element node with observe: false.
+    const rt2 = startRuntime({ root, observe: false });
+    rt2.scan(new FakeElement('block') as unknown as ParentNode);
+    expect(rt2.classes.has('block')).toBe(true);
+    rt2.destroy();
+
+    rt.destroy();
+    rt.destroy();
+    expect(disconnected).toHaveBeenCalledTimes(1);
+    expect(root.adoptedStyleSheets).toHaveLength(0);
   });
 });

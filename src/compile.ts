@@ -12,9 +12,18 @@ import { createRegistry } from './utilities/index.js';
 import { KEYFRAMES } from './utilities/motion.js';
 import { createVariants, type Rule } from './variants.js';
 
+export interface CompileCacheEntry {
+  entry?: Entry;
+  component?: { blocks: Block[]; reads: string[] };
+  atProperties?: string[];
+  warning?: string;
+}
+
 export interface CompileOptions {
   candidates?: Iterable<string>;
   minify?: boolean;
+  /** Internal per-candidate cache used by `createEngine()` for fast incremental rebuilds. */
+  cache?: Map<string, CompileCacheEntry>;
 }
 
 export interface CompileResult {
@@ -98,23 +107,43 @@ export function compile(css: string, options: CompileOptions = {}): CompileResul
   const activeVariants = config.variants.length ? createVariants() : variants;
   if (config.variants.length) for (const [n, sel] of config.variants) activeVariants.addCustom(n, sel);
   const checkRoot = customUtils ? (r: string) => customUtils.has(r) || isRoot(r) : isRoot;
+  const cache = options.cache;
   const prefix = config.prefix ? `${config.prefix}:` : null;
   for (const raw of new Set(options.candidates ?? [])) {
     if (!raw) continue;
     if (prefix && !raw.startsWith(prefix)) continue;
+    const hit = cache?.get(raw);
+    if (hit) {
+      if (hit.component) {
+        componentBlocks.push(...hit.component.blocks);
+        componentReads.push(...hit.component.reads);
+        componentClasses.push(raw);
+      } else if (hit.entry) {
+        entries.push(hit.entry);
+        if (hit.atProperties) for (const t of hit.atProperties) atProperties.add(t);
+      } else if (hit.warning) {
+        warnings.push(hit.warning);
+      }
+      continue;
+    }
     const body = prefix ? raw.slice(prefix.length) : raw;
     const customCmp = customComponents?.get(body);
     const builtinCmp = customCmp || customUtils?.has(body) ? undefined : COMPONENTS[body];
     if (customCmp || builtinCmp) {
-      const rules = customCmp ? [{ declarations: customCmp }] : (builtinCmp?.rules ?? []);
+      const rules = customCmp ?? builtinCmp?.rules ?? [];
+      const blocks: Block[] = [];
+      const cReads: string[] = [];
       for (const cr of rules) {
-        componentBlocks.push({
+        blocks.push({
           head: `.${escapeClass(raw)}${cr.suffix ?? ''}`,
           declarations: cr.declarations,
         });
-        for (const [, v] of cr.declarations) componentReads.push(v);
+        for (const [, v] of cr.declarations) cReads.push(v);
       }
+      componentBlocks.push(...blocks);
+      componentReads.push(...cReads);
       componentClasses.push(raw);
+      cache?.set(raw, { component: { blocks, reads: cReads } });
       continue;
     }
     const c = parseClass(body, checkRoot);
@@ -141,7 +170,9 @@ export function compile(css: string, options: CompileOptions = {}): CompileResul
         : null;
     if (!c || !rule || !decls) {
       const hint = suggest(body);
-      warnings.push(hint ? `Unknown class "${raw}" (did you mean "${hint}"?)` : `Unknown class "${raw}"`);
+      const warning = hint ? `Unknown class "${raw}" (did you mean "${hint}"?)` : `Unknown class "${raw}"`;
+      warnings.push(warning);
+      cache?.set(raw, { warning });
       continue;
     }
     // each at-rule marker opens a copy of the rule holding the declarations up to the next marker
@@ -164,11 +195,21 @@ export function compile(css: string, options: CompileOptions = {}): CompileResul
     // every rule: a utility writes content at most once, so only a before:/after: rule can hold two today.
     const content = rule.declarations.map(([p]) => p).lastIndexOf('content');
     rule.declarations = rule.declarations.filter(([p], i) => !marker(p) && (p !== 'content' || i === content));
-    for (const text of registry.atProperties(c, theme)) atProperties.add(text);
-    for (const name of rule.atProperties ?? []) atProperties.add(AT_PROPERTIES[name] as string);
+    const ruleAtProps: string[] = [];
+    for (const text of registry.atProperties(c, theme)) {
+      atProperties.add(text);
+      ruleAtProps.push(text);
+    }
+    for (const name of rule.atProperties ?? []) {
+      const text = AT_PROPERTIES[name] as string;
+      atProperties.add(text);
+      ruleAtProps.push(text);
+    }
     let mask = 0n;
     for (const v of c.variants) mask |= 1n << BigInt(activeVariants.order(v));
-    entries.push({ raw, variants: mask, properties, rule });
+    const entry: Entry = { raw, variants: mask, properties, rule };
+    entries.push(entry);
+    cache?.set(raw, { entry, atProperties: ruleAtProps });
   }
   const sorted = entries.map(sortKey).sort(compareRules);
 

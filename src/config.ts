@@ -11,13 +11,18 @@ export interface Statement {
   open: number;
 }
 
+export interface ComponentRuleInput {
+  suffix: string;
+  declarations: [string, string][];
+}
+
 export interface Config {
   imported: boolean;
   prefix: string | null;
   sources: string[];
   theme: [string, string][];
   utilities: [string, [string, string][]][];
-  components: [string, [string, string][]][];
+  components: [string, ComponentRuleInput[]][];
   variants: [string, string][];
   /** `@charset` and other `@import` statements, which browsers only apply before every other rule. */
   hoisted: string[];
@@ -156,7 +161,20 @@ function dropNestedTheme(css: string, warnings: string[]): string {
   return out + css.slice(at);
 }
 
-/** Reads `@import "@brishstack/css"`, `@theme`, `@utility`, `@custom-variant`, `@variant`, and `@prefix`. */
+function parseComponentRules(block: string): ComponentRuleInput[] {
+  const baseDecls: [string, string][] = [];
+  const rules: ComponentRuleInput[] = [];
+  for (const s of scan(block)) {
+    if (s.block === null) {
+      baseDecls.push(...declarations(s.text));
+    } else if (s.prelude.startsWith('&')) {
+      rules.push({ suffix: s.prelude.slice(1).trim(), declarations: declarations(s.block) });
+    }
+  }
+  return baseDecls.length > 0 ? [{ suffix: '', declarations: baseDecls }, ...rules] : rules;
+}
+
+/** Reads `@import "@brishstack/css"`, `@theme`, `@utility`, `@component`, `@custom-variant`, `@variant`, `@source`, and `@prefix`. */
 export function readConfig(css: string): Config {
   const config: Config = {
     imported: false,
@@ -194,7 +212,7 @@ export function readConfig(css: string): Config {
       else config.warnings.push(`Invalid @utility "${u}"`);
     } else if (name === '@component' && s.block !== null) {
       const cmp = s.prelude.slice(10).trim();
-      if (CUSTOM_NAME.test(cmp)) config.components.push([cmp, declarations(s.block)]);
+      if (CUSTOM_NAME.test(cmp)) config.components.push([cmp, parseComponentRules(s.block)]);
       else config.warnings.push(`Invalid @component "${cmp}"`);
     } else if ((name === '@custom-variant' || name === '@variant') && s.block === null) {
       const m = /^(\S+)\s*\((.+)\)$/.exec(s.prelude.slice(name.length).trim());

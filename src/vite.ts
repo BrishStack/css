@@ -9,11 +9,24 @@ export interface VitePluginOptions {
   candidates?: Iterable<string>;
 }
 
+export interface HotUpdateContext {
+  file: string;
+  read: () => string | Promise<string>;
+  modules: unknown[];
+  server: {
+    moduleGraph: {
+      getModuleById(id: string): unknown;
+      invalidateModule(mod: unknown): void;
+    };
+  };
+}
+
 export interface MinimalVitePlugin {
   name: string;
   enforce?: 'pre' | 'post';
   configResolved?(config: { command: string; mode: string }): void;
   transform(code: string, id: string): { code: string; map: null } | null;
+  handleHotUpdate?(ctx: HotUpdateContext): Promise<unknown[] | undefined>;
 }
 
 const SKIP_EXT = /\.(?:png|jpe?g|gif|webp|avif|svg|ico|woff2?|ttf|eot|mp4|webm|mp3|wav|pdf|zip)(?:\?|$)/i;
@@ -21,13 +34,23 @@ const CSS_EXT = /\.css(?:\?|$)/i;
 
 /**
  * Vite and Rollup plugin for `@brishstack/css`.
- * Collects candidate class names from transformed modules (no file scanning required) and compiles
- * stylesheets containing `@import "@brishstack/css"`.
+ * Tracks candidates per transformed module (so removed classes are dropped on rebuild), compiles
+ * stylesheets containing `@import "@brishstack/css"` via `createEngine()`, and invalidates those
+ * CSS modules during dev HMR.
  */
 export function brishstackCss(options: VitePluginOptions = {}): MinimalVitePlugin {
-  const candidates = new Set<string>(options.candidates ?? []);
+  const staticCandidates = [...(options.candidates ?? [])];
+  const fileCandidates = new Map<string, Set<string>>();
   const engines = new Map<string, ReturnType<typeof createEngine>>();
   let minify = options.minify ?? false;
+
+  const allCandidates = (): Set<string> => {
+    const out = new Set<string>(staticCandidates);
+    for (const set of fileCandidates.values()) {
+      for (const c of set) out.add(c);
+    }
+    return out;
+  };
 
   return {
     name: '@brishstack/css',
@@ -48,12 +71,26 @@ export function brishstackCss(options: VitePluginOptions = {}): MinimalVitePlugi
           engine = createEngine(code);
           engines.set(id, engine);
         }
-        const { css } = engine.build(candidates, { minify });
+        const { css } = engine.build(allCandidates(), { minify });
         return { code: css, map: null };
       }
 
-      scanText(code, candidates);
+      fileCandidates.set(id, scanText(code));
       return null;
+    },
+    async handleHotUpdate(ctx) {
+      if (SKIP_EXT.test(ctx.file) || CSS_EXT.test(ctx.file) || ctx.file.includes('node_modules')) return undefined;
+      const content = await ctx.read();
+      fileCandidates.set(ctx.file, scanText(content));
+      const extra: unknown[] = [];
+      for (const cssId of engines.keys()) {
+        const mod = ctx.server.moduleGraph.getModuleById(cssId);
+        if (mod) {
+          ctx.server.moduleGraph.invalidateModule(mod);
+          extra.push(mod);
+        }
+      }
+      return extra.length > 0 ? [...ctx.modules, ...extra] : undefined;
     },
   };
 }
