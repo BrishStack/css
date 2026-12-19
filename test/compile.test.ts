@@ -571,4 +571,29 @@ describe('M3 directives and suggestions', () => {
       'Invalid @variants rule "123bad (&:active)"',
     ]);
   });
+
+  it('supports scoped @theme dark and @theme [selector] blocks inside @layer bs.theme', () => {
+    const css = `
+      ${IMPORT}
+      @theme {
+        --color-bg: white;
+      }
+      @theme dark {
+        --color-bg: black;
+      }
+      @theme [data-theme="ocean"] {
+        --color-bg: navy;
+      }
+    `;
+    const r = run(['bg-bg'], css);
+    expect(r.warnings).toEqual([]);
+    const themeStart = r.css.indexOf('@layer bs.theme');
+    const utilStart = r.css.indexOf('@layer bs.utilities');
+    const themeLayer = r.css.slice(themeStart, utilStart);
+    expect(themeLayer).toContain('--color-bg: white;');
+    expect(themeLayer).toContain('.dark {');
+    expect(themeLayer).toContain('--color-bg: black;');
+    expect(themeLayer).toContain('[data-theme="ocean"] {');
+    expect(themeLayer).toContain('--color-bg: navy;');
+  });
 });

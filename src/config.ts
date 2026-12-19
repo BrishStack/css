@@ -21,6 +21,7 @@ export interface Config {
   prefix: string | null;
   sources: string[];
   theme: [string, string][];
+  themeScopes: [selector: string, decls: [string, string][]][];
   base: string[];
   utilities: [string, [string, string][]][];
   components: [string, ComponentRuleInput[]][];
@@ -182,6 +183,7 @@ export function readConfig(css: string): Config {
     prefix: null,
     sources: [],
     theme: [],
+    themeScopes: [],
     base: [],
     utilities: [],
     components: [],
@@ -241,10 +243,15 @@ export function readConfig(css: string): Config {
       if (m && CUSTOM_NAME.test(m[1] as string)) config.variants.push([m[1] as string, (m[2] as string).trim()]);
       else config.warnings.push(`Invalid ${name} "${s.prelude}"`);
     } else if (name === '@theme' && s.block !== null) {
-      themed = true;
-      // plain `--name: value` entries only
-      for (const [k, v] of declarations(s.block)) {
-        if (k.startsWith('--') && !v.includes('{')) config.theme.push([k, v]);
+      const scope = s.prelude.slice(6).trim();
+      const vars = declarations(s.block).filter(([k, v]) => k.startsWith('--') && !v.includes('{'));
+      if (!scope) {
+        themed = true;
+        // plain `--name: value` entries only
+        config.theme.push(...vars);
+      } else if (vars.length > 0) {
+        const selector = /^[a-z][a-z0-9-]*$/i.test(scope) ? `.${scope}` : scope;
+        config.themeScopes.push([selector, vars]);
       }
     } else if (name === '@charset' && s.block === null) config.hoisted.push(s.text);
     else config.rest.push(s.block === null ? s.text : dropNestedTheme(s.text, config.warnings));

@@ -252,6 +252,10 @@ export function compile(css: string, options: CompileOptions = {}): CompileResul
     .filter(([name]) => new RegExp(`\\b${name}\\b`).test(animText))
     .map(([, block]) => block);
   const customBase = config.base.length ? config.base.flatMap(toBlocks) : [];
+  const themeBlocks: Block[] = [
+    { head: ':root, :host', declarations: usedTheme },
+    ...config.themeScopes.map(([head, decls]) => ({ head, declarations: decls })),
+  ];
   const layers: Block[] = [
     {
       head: '@layer bs.base',
@@ -262,7 +266,7 @@ export function compile(css: string, options: CompileOptions = {}): CompileResul
         { head: NO_PROPERTY, children: [{ head: '*, ::before, ::after, ::backdrop', declarations: fallback }] },
       ],
     },
-    { head: '@layer bs.theme', children: [{ head: ':root, :host', declarations: usedTheme }] },
+    { head: '@layer bs.theme', children: themeBlocks },
     componentBlocks.length
       ? { head: '@layer bs.components', children: componentBlocks }
       : { head: '@layer bs.components' },
