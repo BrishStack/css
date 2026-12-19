@@ -1,8 +1,6 @@
 import { startRuntime } from '../../../dist/runtime.js';
 
-startRuntime({
-  css: '@import "@brishstack/css";\n@custom-variant dark (&:where(.dark, .dark *));',
-});
+startRuntime({ darkMode: 'class' });
 requestAnimationFrame(() => {
   requestAnimationFrame(() => {
     document.documentElement.classList.add('bs-ready');

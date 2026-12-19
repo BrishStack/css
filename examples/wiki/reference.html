@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>API &amp; Token Reference — Field Manual</title>
+    <style>html{background:#fff;color:#171717;color-scheme:light}html.dark{background:#0a0a0a;color:#f5f5f5;color-scheme:dark}html:not(.bs-ready) body{visibility:hidden}</style>
     <script>
       try {
         const t = localStorage.getItem('field_manual_theme_v1');
@@ -12,11 +13,10 @@
         }
       } catch {}
     </script>
-    <link rel="stylesheet" href="styles/theme.css" />
     <script type="module">
       import { startRuntime } from '../../dist/runtime.js';
-      startRuntime();
-      document.documentElement.classList.add('bs-ready');
+      startRuntime({ darkMode: 'class' });
+      requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.add('bs-ready')));
     </script>
   </head>
   <body class="min-h-screen bg-white font-sans text-neutral-900 antialiased dark:bg-neutral-950 dark:text-neutral-100">

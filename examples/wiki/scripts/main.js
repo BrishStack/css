@@ -54,10 +54,16 @@ function highlightActiveSidebarLink() {
     const isActive = file === path && !href.includes('#');
     if (isActive) {
       link.setAttribute('aria-current', 'page');
-      link.classList.add('fm-sidebar-link-active');
+      link.classList.add('bg-blue-50', 'text-blue-600', 'font-semibold', 'dark:bg-blue-950/50', 'dark:text-blue-400');
     } else {
       link.removeAttribute('aria-current');
-      link.classList.remove('fm-sidebar-link-active');
+      link.classList.remove(
+        'bg-blue-50',
+        'text-blue-600',
+        'font-semibold',
+        'dark:bg-blue-950/50',
+        'dark:text-blue-400',
+      );
     }
   });
 }
