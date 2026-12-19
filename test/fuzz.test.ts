@@ -164,6 +164,22 @@ const SHAPES: ((p: string) => string)[] = [
   (p) => `text-shadow-[${p}]/[${p}]`,
   (p) => `tab-[${p}]`,
   (p) => `align-[${p}]`,
+  // M3 variants (bracketed & named)
+  (p) => `data-[${p}]:flex`,
+  (p) => `aria-[${p}]:flex`,
+  (p) => `supports-[${p}]:flex`,
+  (p) => `has-[${p}]:flex`,
+  (p) => `not-[${p}]:flex`,
+  (p) => `in-[${p}]:flex`,
+  (p) => `nth-[${p}]:flex`,
+  (p) => `min-[${p}]:flex`,
+  (p) => `max-[${p}]:flex`,
+  (p) => `@min-[${p}]:flex`,
+  (p) => `@md/${p}:flex`,
+  (p) => `group-hover/${p}:flex`,
+  (p) => `peer-checked/${p}:flex`,
+  (p) => `[&>${p}]:flex`,
+  (p) => `[@media(${p})]:flex`,
 ];
 
 it('never lets a hostile class escape its declaration (20,000 seeded cases)', () => {

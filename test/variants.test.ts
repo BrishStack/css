@@ -108,9 +108,58 @@ describe('variants, as Tailwind 4.3.5 writes them', () => {
   });
   it('has() and rejection of anything else', () => {
     expect(variants.has('hover')).toBe(true);
-    for (const n of ['foo', '[&_}body{x]', 'data-[a;}]', 'max-', '']) {
+    for (const n of ['foo', '[&_}body{x]', 'data-[a;}]', 'max-', '', 'group-hover/bad name', '@md/bad name']) {
       expect(variants.has(n)).toBe(false);
       expect(variants.apply(n, base(), theme())).toBeNull();
     }
+  });
+  it('supports the full M3 variant set', () => {
+    expect(run('*')?.selector).toBe(':is(.x > *)');
+    expect(run('**')?.selector).toBe(':is(.x *)');
+    expect(run('group-hover')?.selector).toBe(':is(:where(.group):hover .x)');
+    expect(run('group-hover')?.atRules).toEqual(['@media (hover: hover)']);
+    expect(run('group-hover/card')?.selector).toBe(':is(:where(.group\\/card):hover .x)');
+    expect(run('peer-checked/nav')?.selector).toBe(':is(:where(.peer\\/nav):checked ~ .x)');
+    expect(run('not-hover')?.selector).toBe('.x:not(:hover)');
+    expect(run('not-supports-gap')?.atRules).toEqual(['@supports not (gap: var(--bs))']);
+    expect(run('in-focus')?.selector).toBe(':where(:focus) .x');
+    expect(run('has-[>img]')?.selector).toBe('.x:has(>img)');
+    expect(run('aria-checked')?.selector).toBe('.x[aria-checked="true"]');
+    expect(run('aria-[sort=ascending]')?.selector).toBe('.x[aria-sort="ascending"]');
+    expect(run('data-[open]')?.selector).toBe('.x[data-open]');
+    expect(run('data-[state=active]')?.selector).toBe('.x[data-state="active"]');
+    expect(run('nth-2')?.selector).toBe('.x:nth-child(2)');
+    expect(run('nth-last-[2n+1]')?.selector).toBe('.x:nth-last-child(2n+1)');
+    expect(run('nth-of-type-odd')?.selector).toBe('.x:nth-of-type(odd)');
+    expect(run('nth-last-of-type-even')?.selector).toBe('.x:nth-last-of-type(even)');
+    expect(run('supports-gap')?.atRules).toEqual(['@supports (gap: var(--bs))']);
+    expect(variants.apply('supports-[display:grid]', base(), theme())?.atRules).toEqual(['@supports (display:grid)']);
+    expect(run('min-[320px]')?.atRules).toEqual(['@media (width >= 320px)']);
+    expect(run('max-[640px]')?.atRules).toEqual(['@media (width < 640px)']);
+    expect(run('max-[invalid]')?.atRules).toBeUndefined();
+    expect(run('@sm')?.atRules).toEqual(['@container (width >= 24rem)']);
+    expect(run('@md/sidebar')?.atRules).toEqual(['@container sidebar (width >= 28rem)']);
+    expect(run('@min-[400px]')?.atRules).toEqual(['@container (width >= 400px)']);
+    expect(run('@max-lg')?.atRules).toEqual(['@container (width < 32rem)']);
+    expect(run('ltr')?.selector).toBe('.x:where(:dir(ltr), [dir="ltr"], [dir="ltr"] *)');
+    expect(run('rtl')?.selector).toBe('.x:where(:dir(rtl), [dir="rtl"], [dir="rtl"] *)');
+    expect(run('motion-safe')?.atRules).toEqual(['@media (prefers-reduced-motion: no-preference)']);
+    expect(run('motion-reduce')?.atRules).toEqual(['@media (prefers-reduced-motion: reduce)']);
+    expect(run('contrast-more')?.atRules).toEqual(['@media (prefers-contrast: more)']);
+    expect(run('portrait')?.atRules).toEqual(['@media (orientation: portrait)']);
+    expect(run('landscape')?.atRules).toEqual(['@media (orientation: landscape)']);
+    expect(run('starting')?.atRules).toEqual(['@starting-style']);
+    expect(run('print')?.atRules).toEqual(['@media print']);
+    expect(run('forced-colors')?.atRules).toEqual(['@media (forced-colors: active)']);
+    expect(run('inverted-colors')?.atRules).toEqual(['@media (inverted-colors: inverted)']);
+    expect(run('pointer-coarse')?.atRules).toEqual(['@media (pointer: coarse)']);
+    expect(run('any-pointer-fine')?.atRules).toEqual(['@media (any-pointer: fine)']);
+    expect(run('noscript')?.atRules).toEqual(['@media (scripting: none)']);
+    expect(run('[&>p]')?.selector).toBe('.x>p');
+    expect(run('[@media(print)]')?.atRules).toEqual(['@media(print)']);
+    expect(run('first-letter')?.selector).toBe('.x::first-letter');
+    expect(run('file')?.selector).toBe('.x::file-selector-button');
+    expect(run('open')?.selector).toBe('.x:is([open], :popover-open, :open)');
+    expect(run('inert')?.selector).toBe('.x:is([inert], [inert] *)');
   });
 });

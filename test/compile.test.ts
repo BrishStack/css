@@ -66,7 +66,7 @@ describe('compile', () => {
     expect(r.css).not.toContain('p-foo');
   });
 
-  it.each(['p-', 'p-foo', 'hover:', '-', '[', 'bg-red-500/', 'md:', 'w-[', 'foo:p-1', '[&_p]:p-1'])(
+  it.each(['p-', 'p-foo', 'hover:', '-', '[', 'bg-red-500/', 'md:', 'w-[', 'foo:p-1', '[&_}p]:p-1'])(
     'warns on %s without throwing',
     (raw) => {
       const r = run([raw, 'p-1']);
