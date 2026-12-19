@@ -4,14 +4,13 @@ Tailwind's vocabulary, in one small TypeScript engine with zero dependencies: cl
 
 ## Status
 
-Milestone 2 of 10. Not published.
+Milestone 3 of 10. Not published.
 
 | Works today | Not yet |
 |---|---|
 | The common Tailwind 4.3.5 vocabulary: layout, flexbox, grid, spacing, sizing, typography, colour, backgrounds & gradients, borders & logical edges, effects & shadows, transforms, transitions, animations, filters, backdrop filters, and blend modes (14,669 / 23,286 classes, 63.0%) | The remaining rare families (masks, scrollbars, etc.) |
-| The core variants: state and structural pseudo-classes, `before`, `after`, `placeholder`, `sm` to `2xl`, `max-*`, `dark` | Full variant set and arbitrary variants (milestone 3) |
-| `@theme` overrides and `@keyframes` emission, with only used variables and animations emitted | The full preflight, `@utility`, and build command |
-| The programmatic `compile()` | The Vite plugin, the browser runtime, class merging |
+| All 88 Tailwind variants, including `group-*`/`peer-*` (named), `not-*`, `in-*`, `has-*`, `aria-*`, `data-*`, `nth-*`, `supports-*`, `@container` queries, arbitrary variants, and validation/fuzzing | Component classes, `@component`, `bx()`, and `variants()` (milestone 5) |
+| Complete preflight, `@theme` overrides, `@keyframes`, `@utility`, `@custom-variant`/`@variant`, `@prefix`, and "did you mean" warnings | Typed tokens, `bscss` CLI, Vite plugin, browser runtime |
 
 ## Quick example
 
