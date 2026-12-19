@@ -24,6 +24,21 @@ export const known: Record<string, string[]> = {
       .flatMap((c) => [c, `md:${c}`])
       .map((c) => [c, []]),
   ),
+  // Firefox does not report scrollbar-width changes in headless getComputedStyle.
+  ...Object.fromEntries(
+    ['scrollbar-auto', 'scrollbar-none', 'scrollbar-thin'].flatMap((c) => [c, `md:${c}`]).map((c) => [c, []]),
+  ),
+  // WebKit does not support forced-color-adjust.
+  ...Object.fromEntries(
+    ['forced-color-adjust-auto', 'forced-color-adjust-none'].flatMap((c) => [c, `md:${c}`]).map((c) => [c, []]),
+  ),
+  // WebKit does not apply SVG box values (fill-box/stroke-box/view-box) to HTML div elements.
+  ...Object.fromEntries(
+    ['mask-clip', 'mask-origin']
+      .flatMap((p) => ['fill', 'stroke', 'view'].map((b) => `${p}-${b}`))
+      .flatMap((c) => [c, `md:${c}`])
+      .map((c) => [c, []]),
+  ),
 };
 
 /**

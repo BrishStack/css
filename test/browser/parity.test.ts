@@ -181,6 +181,7 @@ const ALT = [
   '--P-gradient-via-stops:var(--P-gradient-position), var(--P-gradient-from) var(--P-gradient-from-position), var(--P-gradient-via) var(--P-gradient-via-position), var(--P-gradient-to) var(--P-gradient-to-position)',
   '--P-gradient-stops:var(--P-gradient-via-stops)',
   '--P-shadow-color:rgb(7, 8, 9)',
+  '--P-inset-shadow-color:rgb(7, 8, 9)',
   '--P-text-shadow-color:rgb(7, 8, 9)',
   'text-shadow:3px 3px 3px var(--P-text-shadow-color, rgb(4, 5, 6))',
   '--P-ring-color:rgb(7, 8, 9)',
@@ -191,7 +192,36 @@ const ALT = [
   '--P-ring-shadow:var(--P-ring-inset, ) 0 0 0 1px var(--P-ring-color, rgb(4, 5, 6))',
   '--P-inset-ring-shadow:inset 0 0 0 1px var(--P-inset-ring-color, rgb(4, 5, 6))',
   '--P-ring-offset-shadow:var(--P-ring-inset, ) 0 0 0 var(--P-ring-offset-width) var(--P-ring-offset-color, rgb(4, 5, 6))',
-  'box-shadow:3px 3px 3px 3px var(--P-shadow-color, rgb(4, 5, 6)), var(--P-inset-ring-shadow), var(--P-ring-offset-shadow), var(--P-ring-shadow)',
+  'box-shadow:inset 3px 3px 3px var(--P-inset-shadow-color, rgb(4, 5, 6)), 3px 3px 3px 3px var(--P-shadow-color, rgb(4, 5, 6)), var(--P-inset-ring-shadow), var(--P-ring-offset-shadow), var(--P-ring-shadow)',
+  'container-type:inline-size',
+  '-webkit-appearance:menulist',
+  'appearance:menulist',
+  'caption-side:bottom',
+  'contain:strict',
+  'cursor:pointer',
+  'field-sizing:content',
+  'forced-color-adjust:none',
+  'pointer-events:none',
+  'resize:both',
+  'color-scheme:dark',
+  'scroll-behavior:smooth',
+  'scrollbar-width:thin',
+  'scrollbar-gutter:stable',
+  '-webkit-user-select:none',
+  'user-select:none',
+  'touch-action:none',
+  'zoom:2',
+  '-webkit-mask-composite:source-out',
+  'mask-composite:subtract',
+  'mask-mode:alpha',
+  'mask-type:alpha',
+  'mask-size:cover',
+  'mask-repeat:no-repeat',
+  'mask-position:center',
+  '-webkit-mask-origin:content-box',
+  'mask-origin:content-box',
+  '-webkit-mask-clip:content-box',
+  'mask-clip:content-box',
 ].join(';');
 // The ALT probe's children: margins and borders that read the reverse variables, so `space-x-reverse` and a zero
 // space or divide width alone have an effect.
@@ -233,6 +263,21 @@ const TARGETED: [test: RegExp, name: string, styles: string][] = [
     'snap strict',
     'scroll-snap-type: x var(--P-scroll-snap-strictness); --P-scroll-snap-strictness: mandatory',
   ],
+  [
+    /(?:^|:)mask-none$/,
+    'mnone',
+    'mask-image: linear-gradient(red, red); -webkit-mask-image: linear-gradient(red, red)',
+  ],
+  [
+    /(?:^|:)mask-ellipse$/,
+    'mellipse',
+    'mask-image: radial-gradient(var(--P-mask-radial-shape) farthest-corner at 10% 20%, black, transparent); --P-mask-radial-shape: circle',
+  ],
+  [
+    /(?:^|:)mask-(?:circle|radial-(?:at-|closest-|farthest-))/,
+    'mradial',
+    'mask-image: radial-gradient(var(--P-mask-radial-shape) var(--P-mask-radial-size) at var(--P-mask-radial-position), black, transparent); --P-mask-radial-shape: ellipse; --P-mask-radial-size: 3px 3px; --P-mask-radial-position: 10% 20%',
+  ],
 ];
 const targeted = (c: string) => TARGETED.find(([re]) => re.test(c));
 const altSheet = (layer: string, system: System) => {
@@ -266,7 +311,7 @@ const plainColour = /-(?:current|inherit|transparent|black|white)$/;
 const isColour = (p: string) => /(^|-)color$/.test(p) || p === 'fill' || p === 'stroke';
 // Shadows and gradients: compared with their colours removed.
 const isShadow = (p: string) =>
-  /^(?:box-shadow|text-shadow|background-image|text-decoration|filter|-webkit-backdrop-filter|backdrop-filter)$/.test(
+  /^(?:box-shadow|text-shadow|background-image|mask-image|-webkit-mask-image|text-decoration|filter|-webkit-backdrop-filter|backdrop-filter)$/.test(
     p,
   );
 const withoutColours = (v: string) =>
@@ -274,15 +319,10 @@ const withoutColours = (v: string) =>
     .replace(/\b(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch|color)\([^)]*\)/g, 'C')
     .replace(/\b(?:transparent|currentcolor)\b/gi, 'C');
 
-/** The text of every @property rule in a rule list, at any depth. */
-const atProperties = (rules: CSSRuleList): string[] =>
-  [...rules].flatMap((r) =>
-    r.constructor.name === 'CSSPropertyRule'
-      ? [r.cssText]
-      : 'cssRules' in r
-        ? atProperties((r as CSSGroupingRule).cssRules)
-        : [],
-  );
+const atPropertyText: Record<System, string> = {
+  ours: (systems.ours.match(/@property\s+[^{]+\{[^}]*\}/g) ?? []).join('\n'),
+  tailwind: (systems.tailwind.match(/@property\s+[^{]+\{[^}]*\}/g) ?? []).join('\n'),
+};
 
 /** Renders every class of `list` into one iframe of `width`, once per system, then reads each effect. */
 function effects(list: string[], width: number): Record<System, Effect[]> {
@@ -294,7 +334,7 @@ function effects(list: string[], width: number): Record<System, Effect[]> {
   const doc = frame.contentDocument as Document;
   const out = {} as Record<System, Effect[]>;
   try {
-    const roots = {} as Record<System, { probes: HTMLElement[][]; plain: HTMLElement[] }>;
+    const roots = {} as Record<System, { probes: HTMLElement[][]; plain: HTMLElement[]; root: ShadowRoot }>;
     for (const system of Object.keys(systems) as System[]) {
       const host = doc.createElement('div');
       doc.body.append(host);
@@ -307,7 +347,7 @@ function effects(list: string[], width: number): Record<System, Effect[]> {
       // Browsers ignore @property in a shadow tree, so register each system's at document level.
       // The names cannot clash: ours are --bs-*, Tailwind's --tw-*.
       const registrations = new win.CSSStyleSheet();
-      registrations.replaceSync(atProperties(sheet.cssRules).join('\n'));
+      registrations.replaceSync(atPropertyText[system]);
       doc.adoptedStyleSheets = [...doc.adoptedStyleSheets, registrations];
       const probe = (cls: string, tag = 'div', kids?: string) => {
         const parent = doc.createElement('div');
@@ -323,6 +363,7 @@ function effects(list: string[], width: number): Record<System, Effect[]> {
       };
       const tag = (c: string) => (readsPlaceholder && placeholder.test(c) ? 'input' : 'div');
       roots[system] = {
+        root,
         plain: [
           probe(''),
           probe('alt'),
@@ -377,6 +418,11 @@ function effects(list: string[], width: number): Record<System, Effect[]> {
       });
     }
   } finally {
+    for (const host of doc.body.children) {
+      if (host.shadowRoot) host.shadowRoot.adoptedStyleSheets = [];
+    }
+    doc.adoptedStyleSheets = [];
+    doc.body.innerHTML = '';
     frame.remove();
   }
   return out;
