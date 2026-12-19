@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aarav &amp; Maya — Wedding Invitation (@brishstack/css)</title>
+    <link rel="stylesheet" href="./dist/main.css" />
+  </head>
+  <body class="antialiased">
+    <main class="mx-auto max-w-3xl px-6 py-20 text-center">
+      <p class="font-mono text-xs uppercase tracking-widest text-sage">Together with their families</p>
+      <h1 class="font-display mt-4 text-5xl font-normal tracking-tight md:text-7xl">Aarav &amp; Maya</h1>
+      <p class="mt-4 text-sm uppercase tracking-widest text-neutral-500">March 14, 2027 · The Botanical Pavilion</p>
+
+      <div class="my-12 border-y border-ivory py-10">
+        <h2 class="font-display text-2xl">Schedule</h2>
+        <div class="mt-6 grid gap-6 text-sm sm:grid-cols-3">
+          <div><div class="font-mono text-xs text-sage">4:00 PM</div><div class="mt-1 font-semibold">Ceremony</div><div class="text-neutral-500">Garden Terrace</div></div>
+          <div><div class="font-mono text-xs text-sage">5:30 PM</div><div class="mt-1 font-semibold">Cocktail Hour</div><div class="text-neutral-500">Glass Conservatory</div></div>
+          <div><div class="font-mono text-xs text-sage">7:00 PM</div><div class="mt-1 font-semibold">Dinner &amp; Toast</div><div class="text-neutral-500">Main Pavilion</div></div>
+        </div>
+      </div>
+
+      <section class="mx-auto max-w-md rounded-2xl border border-ivory bg-white/70 p-8 text-left">
+        <h2 class="font-display text-center text-2xl">RSVP</h2>
+        <p class="mt-1 text-center text-xs text-neutral-500">Kindly respond by February 1, 2027</p>
+        <form id="rsvp-form" class="mt-6 space-y-4">
+          <input type="text" required placeholder="Your full name" class="w-full rounded-lg border border-ivory bg-white px-4 py-2.5 text-sm outline-none" />
+          <select class="w-full rounded-lg border border-ivory bg-white px-4 py-2.5 text-sm outline-none">
+            <option>Joyfully accepts</option>
+            <option>Regretfully declines</option>
+          </select>
+          <button type="submit" class="w-full rounded-full bg-sage py-2.5 text-sm font-medium text-white">Send RSVP</button>
+          <p id="rsvp-msg" class="hidden text-center font-mono text-xs text-sage">Thank you — RSVP received (demo mode).</p>
+        </form>
+      </section>
+    </main>
+    <footer class="py-8 text-center font-mono text-xs text-neutral-400">With love · Built with @brishstack/css</footer>
+    <script type="module" src="./scripts/main.js"></script>
+  </body>
+</html>

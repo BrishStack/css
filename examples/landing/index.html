@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Relay — Marketing Landing Page (@brishstack/css + Vite)</title>
+  </head>
+  <body class="bg-white text-neutral-900 antialiased">
+    <header class="border-b border-neutral-200">
+      <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+        <span class="text-lg font-bold">Relay</span>
+        <nav class="hidden gap-6 text-sm text-neutral-600 md:flex">
+          <a href="#features">Features</a>
+          <a href="#pricing">Pricing</a>
+        </nav>
+        <a href="#pricing" class="rounded-full bg-neutral-900 px-4 py-2 text-xs font-medium text-white">Start free</a>
+      </div>
+    </header>
+    <main>
+      <section class="mx-auto max-w-5xl px-6 py-24 text-center">
+        <span class="rounded-full border border-neutral-200 bg-neutral-50 px-3 py-1 font-mono text-xs text-neutral-600">Now in public beta</span>
+        <h1 class="mx-auto mt-6 max-w-3xl text-5xl font-bold tracking-tight md:text-6xl">Ship customer updates without switching tools.</h1>
+        <p class="mx-auto mt-5 max-w-2xl text-lg text-neutral-600">Relay turns pull requests, Linear issues, and release notes into crisp changelogs your customers actually read.</p>
+        <div class="mt-8 flex justify-center gap-3">
+          <a href="#pricing" class="rounded-full bg-brand px-6 py-3 text-sm font-semibold text-white">Get started free</a>
+          <a href="#features" class="rounded-full border border-neutral-300 px-6 py-3 text-sm font-semibold">See how it works</a>
+        </div>
+      </section>
+      <section id="features" class="mx-auto grid max-w-6xl gap-6 px-6 py-16 md:grid-cols-3">
+        <div class="rounded-2xl border border-neutral-200 p-6"><h2 class="font-semibold">Instant sync</h2><p class="mt-2 text-sm text-neutral-600">Connect GitHub in 30 seconds and auto-draft every release.</p></div>
+        <div class="rounded-2xl border border-neutral-200 p-6"><h2 class="font-semibold">Custom domains</h2><p class="mt-2 text-sm text-neutral-600">Publish changelogs on your own domain with zero CLS.</p></div>
+        <div class="rounded-2xl border border-neutral-200 p-6"><h2 class="font-semibold">Email digests</h2><p class="mt-2 text-sm text-neutral-600">Notify subscribers automatically on every major ship.</p></div>
+      </section>
+      <section id="pricing" class="mx-auto max-w-4xl px-6 py-16">
+        <div class="mb-8 flex items-center justify-between">
+          <h2 class="text-3xl font-bold">Simple pricing</h2>
+          <button id="billing-toggle" type="button" class="rounded-full border border-neutral-300 px-4 py-1.5 text-xs font-medium">Monthly</button>
+        </div>
+        <div class="grid gap-6 md:grid-cols-2">
+          <div class="rounded-2xl border border-neutral-200 p-8"><h3 class="font-semibold">Starter</h3><div class="mt-2 text-4xl font-bold">$0</div><p class="mt-2 text-sm text-neutral-600">For solo builders and open-source teams.</p></div>
+          <div class="rounded-2xl border-2 border-neutral-900 p-8"><h3 class="font-semibold">Pro</h3><div class="mt-2 text-4xl font-bold"><span id="price-pro">$24</span><span class="text-base font-normal text-neutral-500">/mo</span></div><p class="mt-2 text-sm text-neutral-600">Custom domains, digests, and analytics.</p></div>
+        </div>
+      </section>
+    </main>
+    <footer class="border-t border-neutral-200 py-8 text-center text-xs text-neutral-500">© 2026 Relay · @brishstack/css + Vite (port 2747)</footer>
+    <script type="module" src="./scripts/main.js"></script>
+  </body>
+</html>

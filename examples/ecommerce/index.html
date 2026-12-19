@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Looma — Minimal Home Goods (@brishstack/css)</title>
+    <link rel="stylesheet" href="./dist/main.css" />
+  </head>
+  <body class="bg-shop text-shop antialiased">
+    <header class="sticky top-0 z-40 border-b border-shop bg-shop/90 backdrop-blur-md">
+      <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+        <a href="./" class="text-lg font-bold tracking-tight">LOOMA</a>
+        <nav class="hidden gap-6 text-sm text-shop-muted md:flex">
+          <a href="#catalog" class="hover:text-fg">Shop</a>
+          <a href="#featured" class="hover:text-fg">Collections</a>
+          <a href="#story" class="hover:text-fg">Journal</a>
+        </nav>
+        <div class="flex items-center gap-3">
+          <button id="theme-btn" type="button" class="rounded-full border border-shop px-3 py-1.5 text-xs">Theme</button>
+          <button id="cart-open" type="button" class="shop-btn py-1.5 text-xs">Cart (<span id="cart-count">0</span>)</button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="mx-auto grid max-w-6xl items-center gap-10 px-6 py-16 md:grid-cols-2 md:py-24">
+        <div class="flex flex-col items-start gap-5">
+          <span class="rounded-full border border-shop px-3 py-1 font-mono text-xs text-shop-muted">Autumn / Winter 2026</span>
+          <h1 class="text-4xl font-semibold tracking-tight md:text-6xl">Objects built for quiet daily rituals.</h1>
+          <p class="max-w-lg text-base text-shop-muted">
+            Small-batch stoneware, linen textiles, and solid oak essentials crafted to age gracefully in modern homes.
+          </p>
+          <div class="flex gap-3">
+            <a href="#catalog" class="shop-btn">Shop collection</a>
+            <a href="#story" class="rounded-full border border-shop px-5 py-2.5 text-sm font-medium">Our craft</a>
+          </div>
+        </div>
+        <div id="featured" class="grid grid-cols-2 gap-4">
+          <div class="h-64 rounded-2xl bg-stone-200 dark:bg-stone-800"></div>
+          <div class="mt-8 h-64 rounded-2xl bg-taupe-200 dark:bg-taupe-900"></div>
+        </div>
+      </section>
+
+      <section id="catalog" class="mx-auto max-w-6xl px-6 py-12">
+        <div class="mb-8 flex flex-wrap items-center justify-between gap-4">
+          <h2 class="text-2xl font-semibold tracking-tight">Catalog</h2>
+          <div class="flex gap-2">
+            <button type="button" data-cat="all" class="shop-btn px-4 py-1.5 text-xs">All</button>
+            <button type="button" data-cat="ceramic" class="rounded-full border border-shop px-4 py-1.5 text-xs">Ceramic</button>
+            <button type="button" data-cat="linen" class="rounded-full border border-shop px-4 py-1.5 text-xs">Linen</button>
+            <button type="button" data-cat="wood" class="rounded-full border border-shop px-4 py-1.5 text-xs">Wood</button>
+          </div>
+        </div>
+        <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <article class="shop-card" data-category="ceramic">
+            <div class="h-56 bg-stone-200 dark:bg-stone-800"></div>
+            <div class="flex flex-1 flex-col gap-2 p-5">
+              <div class="flex items-center justify-between"><h3 class="font-semibold">Pour-Over Carafe</h3><span class="font-mono text-sm">$64</span></div>
+              <p class="text-xs text-shop-muted">Matte glazed stoneware, 600 ml.</p>
+              <button type="button" class="shop-btn mt-auto w-full text-xs" data-add="Pour-Over Carafe" data-price="64">Add to cart</button>
+            </div>
+          </article>
+          <article class="shop-card" data-category="linen">
+            <div class="h-56 bg-taupe-200 dark:bg-taupe-900"></div>
+            <div class="flex flex-1 flex-col gap-2 p-5">
+              <div class="flex items-center justify-between"><h3 class="font-semibold">Woven Table Runner</h3><span class="font-mono text-sm">$48</span></div>
+              <p class="text-xs text-shop-muted">Washed Belgian flax linen, oat.</p>
+              <button type="button" class="shop-btn mt-auto w-full text-xs" data-add="Woven Table Runner" data-price="48">Add to cart</button>
+            </div>
+          </article>
+          <article class="shop-card" data-category="wood">
+            <div class="h-56 bg-olive-200 dark:bg-olive-900"></div>
+            <div class="flex flex-1 flex-col gap-2 p-5">
+              <div class="flex items-center justify-between"><h3 class="font-semibold">Oak Serving Tray</h3><span class="font-mono text-sm">$85</span></div>
+              <p class="text-xs text-shop-muted">Hand-oiled solid white oak.</p>
+              <button type="button" class="shop-btn mt-auto w-full text-xs" data-add="Oak Serving Tray" data-price="85">Add to cart</button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="story" class="mx-auto max-w-6xl px-6 py-16">
+        <div class="rounded-2xl border border-shop bg-stone-100 p-8 md:p-12 dark:bg-stone-900">
+          <h2 class="mb-3 text-2xl font-semibold">Made slowly, shipped plastic-free.</h2>
+          <p class="max-w-2xl text-sm text-shop-muted">Every Looma object is produced in small numbered runs with independent workshops, wrapped in recycled kraft paper, and backed by a lifetime repair promise.</p>
+        </div>
+      </section>
+    </main>
+
+    <aside id="cart-drawer" class="fixed inset-y-0 right-0 z-50 hidden w-full max-w-sm border-l border-shop bg-shop p-6 shadow-xl">
+      <div class="flex items-center justify-between border-b border-shop pb-4">
+        <h2 class="font-semibold">Your Cart</h2>
+        <button id="cart-close" type="button" class="rounded-full border border-shop px-3 py-1 text-xs">Close</button>
+      </div>
+      <ul id="cart-items" class="my-6 space-y-3 text-sm"></ul>
+      <div class="border-t border-shop pt-4">
+        <div class="mb-4 flex justify-between font-semibold"><span>Total</span><span id="cart-total">$0</span></div>
+        <button type="button" class="shop-btn w-full">Checkout (demo)</button>
+      </div>
+    </aside>
+
+    <footer class="border-t border-shop py-8 text-center text-xs text-shop-muted">
+      © 2026 Looma Studio · Built with @brishstack/css
+    </footer>
+    <script type="module" src="./scripts/main.js"></script>
+  </body>
+</html>

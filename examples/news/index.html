@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Meridian — Independent Journalism (@brishstack/css)</title>
+    <link rel="stylesheet" href="./dist/main.css" />
+  </head>
+  <body class="antialiased">
+    <header class="border-b-2 border-neutral-900">
+      <div class="mx-auto max-w-6xl px-6 py-4 text-center">
+        <div class="font-mono text-xs uppercase tracking-widest text-neutral-500">Saturday, December 19, 2026 · Global Edition</div>
+        <h1 class="font-headline mt-2 text-4xl font-bold tracking-tight md:text-6xl">The Meridian</h1>
+        <nav class="mt-4 flex justify-center gap-6 border-t border-rule pt-3 text-xs font-semibold uppercase tracking-wider">
+          <a href="#top">World</a>
+          <a href="#tech">Technology</a>
+          <a href="#tech">Design</a>
+          <a href="#opinion">Opinion</a>
+        </nav>
+      </div>
+    </header>
+    <main class="mx-auto grid max-w-6xl gap-8 px-6 py-10 lg:grid-cols-12">
+      <article id="top" class="border-b border-rule pb-8 lg:col-span-8 lg:border-b-0 lg:border-r lg:pr-8">
+        <span class="font-mono text-xs font-bold uppercase text-crimson">Lead Story</span>
+        <h2 class="font-headline mt-2 text-3xl font-bold leading-tight md:text-5xl">The Quiet Return of Zero-Dependency Web Engineering</h2>
+        <p class="mt-4 text-base leading-relaxed text-neutral-700">Across newsrooms and independent software teams, engineers are trading sprawling native toolchains for lean TypeScript engines that run identically on servers, edges, and browsers.</p>
+        <div class="mt-6 h-64 rounded-sm bg-mist-200"></div>
+        <p class="mt-3 font-mono text-xs text-neutral-500">By Staff Reporter · 6 min read</p>
+      </article>
+      <aside id="tech" class="space-y-6 lg:col-span-4">
+        <div class="border-b border-rule pb-5"><span class="font-mono text-xs uppercase text-neutral-500">Technology</span><h3 class="font-headline mt-1 text-xl font-bold">Browser engines reach parity on cascade layers</h3><p class="mt-1 text-sm text-neutral-600">Chromium, Firefox, and WebKit now offer predictable styling isolation.</p></div>
+        <div class="border-b border-rule pb-5"><span class="font-mono text-xs uppercase text-neutral-500">Design</span><h3 class="font-headline mt-1 text-xl font-bold">Why OKLCH palettes simplify dark mode</h3><p class="mt-1 text-sm text-neutral-600">Perceptual lightness keeps contrast balanced without guesswork.</p></div>
+        <div id="opinion"><span class="font-mono text-xs uppercase text-neutral-500">Opinion</span><h3 class="font-headline mt-1 text-xl font-bold">Small sites should load like plain paper</h3><p class="mt-1 text-sm text-neutral-600">A case for keeping stylesheets under 10 KB gzipped.</p></div>
+      </aside>
+    </main>
+    <footer class="border-t border-rule py-8 text-center font-mono text-xs text-neutral-500">© 2026 The Meridian · Built with @brishstack/css</footer>
+  </body>
+</html>

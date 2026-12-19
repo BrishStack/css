@@ -1,0 +1,11 @@
+@import "@brishstack/css";
+
+@theme {
+  --color-brand: oklch(0.55 0.22 265);
+}
+
+@base {
+  body {
+    font-family: var(--font-sans);
+  }
+}

@@ -1,0 +1,31 @@
+@import "@brishstack/css";
+
+@theme {
+  --color-ivory: oklch(0.985 0.01 85);
+  --color-sage: oklch(0.45 0.05 125);
+  --color-ink: oklch(0.26 0.015 80);
+  --color-line: oklch(0.88 0.015 85);
+}
+
+@base {
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-ivory);
+    color: var(--color-ink);
+  }
+}
+
+@utilities {
+  .font-display {
+    font-family: var(--font-serif);
+  }
+  .text-sage {
+    color: var(--color-sage);
+  }
+  .bg-sage {
+    background-color: var(--color-sage);
+  }
+  .border-ivory {
+    border-color: var(--color-line);
+  }
+}

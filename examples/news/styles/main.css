@@ -1,0 +1,28 @@
+@import "@brishstack/css";
+
+@theme {
+  --color-paper: oklch(0.99 0.005 90);
+  --color-ink: oklch(0.16 0.01 60);
+  --color-rule: oklch(0.82 0.008 80);
+  --color-crimson: oklch(0.48 0.19 25);
+}
+
+@base {
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+  }
+}
+
+@utilities {
+  .font-headline {
+    font-family: var(--font-serif);
+  }
+  .border-rule {
+    border-color: var(--color-rule);
+  }
+  .text-crimson {
+    color: var(--color-crimson);
+  }
+}

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Indie Index — Curated Directory (@brishstack/css/runtime)</title>
+    <script type="module">
+      import { startRuntime } from '/@brishstack/css/runtime.js';
+      startRuntime();
+    </script>
+  </head>
+  <body class="bg-neutral-50 font-sans text-neutral-900 antialiased">
+    <header class="border-b border-neutral-200 bg-white">
+      <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+        <span class="text-lg font-bold tracking-tight">Indie Index</span>
+        <span class="rounded-full bg-neutral-100 px-3 py-1 font-mono text-xs text-neutral-600">No-build runtime</span>
+      </div>
+    </header>
+    <main class="mx-auto max-w-6xl px-6 py-12">
+      <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <h1 class="text-3xl font-bold tracking-tight">Independent web tools</h1>
+          <p class="mt-1 text-sm text-neutral-600">Hand-picked software with zero bloat.</p>
+        </div>
+        <input id="dir-search" type="search" placeholder="Filter tools..." class="w-full rounded-full border border-neutral-300 bg-white px-4 py-2 text-sm outline-none sm:w-64" />
+      </div>
+      <div id="dir-grid" class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <article class="rounded-xl border border-neutral-200 bg-white p-5" data-name="brishstack css styling engine">
+          <div class="mb-2 flex items-center justify-between"><h2 class="font-semibold">@brishstack/css</h2><span class="rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs text-emerald-800">CSS</span></div>
+          <p class="text-sm text-neutral-600">Zero-dependency utility CSS engine with safe browser runtime.</p>
+        </article>
+        <article class="rounded-xl border border-neutral-200 bg-white p-5" data-name="brishstack js signals reactive">
+          <div class="mb-2 flex items-center justify-between"><h2 class="font-semibold">@brishstack/js</h2><span class="rounded-full bg-blue-100 px-2.5 py-0.5 text-xs text-blue-800">JS</span></div>
+          <p class="text-sm text-neutral-600">Fine-grained reactive UI library without a virtual DOM.</p>
+        </article>
+        <article class="rounded-xl border border-neutral-200 bg-white p-5" data-name="field notes reader publishing">
+          <div class="mb-2 flex items-center justify-between"><h2 class="font-semibold">Field Notes</h2><span class="rounded-full bg-amber-100 px-2.5 py-0.5 text-xs text-amber-800">Writing</span></div>
+          <p class="text-sm text-neutral-600">Fast, calm publishing tool for long-form essays.</p>
+        </article>
+        <article class="rounded-xl border border-neutral-200 bg-white p-5" data-name="pulse dashboard analytics saas">
+          <div class="mb-2 flex items-center justify-between"><h2 class="font-semibold">Pulse Analytics</h2><span class="rounded-full bg-purple-100 px-2.5 py-0.5 text-xs text-purple-800">Analytics</span></div>
+          <p class="text-sm text-neutral-600">Privacy-first metrics with zero cookie banners.</p>
+        </article>
+        <article class="rounded-xl border border-neutral-200 bg-white p-5" data-name="kestrel deploy edge workers">
+          <div class="mb-2 flex items-center justify-between"><h2 class="font-semibold">Kestrel</h2><span class="rounded-full bg-sky-100 px-2.5 py-0.5 text-xs text-sky-800">Infra</span></div>
+          <p class="text-sm text-neutral-600">Single-command edge worker deployments in TypeScript.</p>
+        </article>
+        <article class="rounded-xl border border-neutral-200 bg-white p-5" data-name="looma storefront commerce">
+          <div class="mb-2 flex items-center justify-between"><h2 class="font-semibold">Looma Store</h2><span class="rounded-full bg-stone-200 px-2.5 py-0.5 text-xs text-stone-800">Commerce</span></div>
+          <p class="text-sm text-neutral-600">Minimal static storefront template under 5 KB gzipped.</p>
+        </article>
+      </div>
+    </main>
+    <script type="module">
+      document.getElementById('dir-search')?.addEventListener('input', (e) => {
+        const q = e.target.value.trim().toLowerCase();
+        document.querySelectorAll('#dir-grid [data-name]').forEach((card) => {
+          card.classList.toggle('hidden', q && !card.dataset.name.includes(q));
+        });
+      });
+    </script>
+  </body>
+</html>

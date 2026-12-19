@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Field Manual — No-Build Wiki (@brishstack/css/runtime)</title>
+    <script type="module">
+      import { startRuntime } from '/@brishstack/css/runtime.js';
+      startRuntime();
+    </script>
+  </head>
+  <body class="bg-white font-sans text-neutral-900 antialiased">
+    <div class="mx-auto grid min-h-screen max-w-6xl grid-cols-12">
+      <aside class="hidden border-r border-neutral-200 p-6 md:col-span-3 md:block">
+        <div class="mb-4 font-bold">Field Manual</div>
+        <nav class="space-y-4 text-sm">
+          <div>
+            <div class="mb-1 font-mono text-xs uppercase text-neutral-400">Getting Started</div>
+            <ul class="space-y-1 text-neutral-600">
+              <li><a href="#intro" class="font-medium text-neutral-900">Introduction</a></li>
+              <li><a href="#install">No-build setup</a></li>
+              <li><a href="#layers">Cascade layers</a></li>
+            </ul>
+          </div>
+          <div>
+            <div class="mb-1 font-mono text-xs uppercase text-neutral-400">Security</div>
+            <ul class="space-y-1 text-neutral-600">
+              <li><a href="#safety">URL allow-list</a></li>
+            </ul>
+          </div>
+        </nav>
+      </aside>
+      <main class="col-span-12 px-6 py-10 md:col-span-9 md:px-12">
+        <div class="mb-4 font-mono text-xs text-neutral-500">Docs / Getting Started / Introduction</div>
+        <h1 id="intro" class="text-4xl font-bold tracking-tight">No-Build Wiki</h1>
+        <p class="mt-4 max-w-2xl text-base leading-relaxed text-neutral-600">
+          This entire wiki runs directly in the browser using <code class="rounded bg-neutral-100 px-1.5 py-0.5 font-mono text-sm">@brishstack/css/runtime</code> with zero bundler or build step.
+        </p>
+        <section id="install" class="mt-8">
+          <h2 class="text-2xl font-semibold">No-build setup</h2>
+          <p class="mt-2 text-sm text-neutral-600">Import <code>startRuntime()</code> in <code>&lt;head&gt;</code>. Classes are styled synchronously via <code>adoptedStyleSheets</code>.</p>
+        </section>
+        <section id="layers" class="mt-8 rounded-lg border border-blue-200 bg-blue-50 p-5 text-sm text-blue-900">
+          <strong>Cascade layers:</strong> <code>bs.base</code>, <code>bs.theme</code>, <code>bs.components</code>, and <code>bs.utilities</code> ensure utilities always override components cleanly.
+        </section>
+        <section id="safety" class="mt-8">
+          <h2 class="text-2xl font-semibold">Safety by default</h2>
+          <p class="mt-2 text-sm text-neutral-600">External <code>url()</code> values are blocked by default unless explicitly permitted via <code>allowedUrls</code>, and class count is bounded to protect memory.</p>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>
