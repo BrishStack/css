@@ -140,6 +140,7 @@ function initTheme() {
     }
   })();
   const apply = (theme) => {
+    document.documentElement.classList.toggle('dark', theme === 'dark');
     document.documentElement.setAttribute('data-theme', theme);
     document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
       btn.textContent = theme === 'dark' ? 'Light' : 'Dark';
@@ -234,7 +235,7 @@ function initArticlePage() {
       .slice(0, 3)
       .map(
         (a) => `
-        <a href="article.html?id=${encodeURIComponent(a.id)}" class="news-card block hover:border-fg">
+        <a href="article.html?id=${encodeURIComponent(a.id)}" class="news-card news-card-link block">
           <div class="news-kicker">${escapeHtml(a.category)}</div>
           <h3 class="mt-1 font-serif text-lg font-bold leading-snug">${escapeHtml(a.title)}</h3>
           <p class="mt-2 text-xs text-news-muted">${escapeHtml(a.date)} · ${escapeHtml(a.readTime)}</p>
@@ -323,8 +324,25 @@ function initSubscribePage() {
   });
 }
 
+function initActiveNav() {
+  const path = window.location.pathname.split('/').pop() || 'index.html';
+  const cat = new URLSearchParams(window.location.search).get('cat');
+  document.querySelectorAll('[data-news-nav] a[href]').forEach((link) => {
+    const href = link.getAttribute('href') ?? '';
+    const isMatch =
+      (path === 'index.html' && href === 'index.html') ||
+      (path === 'opinion.html' && href === 'opinion.html') ||
+      (path === 'subscribe.html' && href === 'subscribe.html') ||
+      (path === 'section.html' && cat && href === `section.html?cat=${cat}`);
+    link.classList.toggle('news-nav-link-active', Boolean(isMatch));
+    if (isMatch) link.setAttribute('aria-current', 'page');
+    else link.removeAttribute('aria-current');
+  });
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   initTheme();
+  initActiveNav();
   initArticlePage();
   initSectionPage();
   initNewsletterForms();

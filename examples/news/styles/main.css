@@ -38,10 +38,15 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: 0.48rem 1.05rem;
+    height: 2.5rem;
+    padding: 0 1.1rem;
+    border: 1px solid transparent;
     border-radius: 0.25rem;
-    font-size: 0.85rem;
+    font-size: 0.875rem;
     font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+    box-sizing: border-box;
     background-color: var(--color-fg);
     color: var(--color-bg);
     cursor: pointer;
@@ -58,10 +63,14 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: 0.45rem 0.95rem;
+    height: 2.5rem;
+    padding: 0 1.1rem;
     border-radius: 0.25rem;
-    font-size: 0.82rem;
+    font-size: 0.875rem;
     font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+    box-sizing: border-box;
     border: 1px solid var(--color-line);
     background-color: var(--color-card);
     color: var(--color-fg);
@@ -69,6 +78,11 @@
     &:hover {
       border-color: var(--color-fg);
     }
+  }
+  .news-btn-sm {
+    height: 2rem;
+    padding: 0 0.85rem;
+    font-size: 0.78rem;
   }
   .news-kicker {
     font-size: 0.72rem;
@@ -82,13 +96,37 @@
     background-color: var(--color-card);
     padding: 1.25rem;
   }
+  .news-card-link {
+    transition: border-color 140ms ease;
+    &:hover {
+      border-color: var(--color-fg);
+    }
+  }
+  .news-nav-link {
+    padding-bottom: 0.15rem;
+    border-bottom: 2px solid transparent;
+    transition:
+      border-color 140ms ease,
+      color 140ms ease;
+    &:hover {
+      border-bottom-color: var(--color-line);
+    }
+  }
+  .news-nav-link-active {
+    font-weight: 700;
+    border-bottom-color: var(--color-accent);
+  }
   .news-input {
     width: 100%;
-    padding: 0.55rem 0.8rem;
+    height: 2.5rem;
+    padding: 0 0.85rem;
     border: 1px solid var(--color-line);
+    border-radius: 0.25rem;
     background-color: var(--color-card);
     color: var(--color-fg);
-    font-size: 0.9rem;
+    font-size: 0.875rem;
+    line-height: 1;
+    box-sizing: border-box;
     outline: none;
     &:focus {
       border-color: var(--color-fg);

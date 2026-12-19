@@ -8,6 +8,7 @@ function initThemeToggle() {
   const toggleBtn = document.getElementById('theme-toggle');
 
   function applyTheme(theme) {
+    root.classList.toggle('dark', theme === 'dark');
     root.setAttribute('data-theme', theme);
     if (!toggleBtn) return;
     const isDark = theme === 'dark';

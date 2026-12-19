@@ -17,6 +17,7 @@ function setStoredTheme(theme) {
 }
 
 function applyTheme(theme) {
+  document.documentElement.classList.toggle('dark', theme === 'dark');
   document.documentElement.setAttribute('data-theme', theme);
   const toggle = document.getElementById('theme-toggle');
   if (toggle) {

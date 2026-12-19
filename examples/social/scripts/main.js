@@ -244,6 +244,7 @@ function initTheme() {
   const saved = readStore(STORAGE_KEYS.theme, null);
   const prefersDark = window.matchMedia?.('(prefers-color-scheme: dark)').matches;
   const apply = (theme) => {
+    document.documentElement.classList.toggle('dark', theme === 'dark');
     document.documentElement.setAttribute('data-theme', theme);
     document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
       const isDark = theme === 'dark';

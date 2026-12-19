@@ -171,6 +171,7 @@ function addHistory(query) {
 function applyTheme(pref) {
   const prefersDark = window.matchMedia?.('(prefers-color-scheme: dark)').matches;
   const theme = pref === 'dark' || pref === 'light' ? pref : prefersDark ? 'dark' : 'light';
+  document.documentElement.classList.toggle('dark', theme === 'dark');
   document.documentElement.setAttribute('data-theme', theme);
   document.body.classList.toggle('bg-neutral-950', theme === 'dark');
   document.body.classList.toggle('text-neutral-100', theme === 'dark');

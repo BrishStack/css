@@ -9,14 +9,25 @@
   <body>
     <header class="news-masthead">
       <div class="mx-auto max-w-6xl px-5">
-        <div class="flex items-center justify-between py-3">
-          <a href="index.html" class="font-serif text-2xl font-bold">The Meridian</a>
+        <div class="flex items-center justify-between border-b border-news py-2 text-xs text-news-muted">
+          <span>Saturday, December 19, 2026</span>
           <div class="flex items-center gap-3">
-            <a href="section.html" class="text-sm hover:underline">Sections</a>
-            <button type="button" class="news-btn-outline py-1 text-xs" data-theme-toggle>Dark</button>
-            <a href="subscribe.html" class="news-btn news-btn-accent py-1 text-xs">Subscribe</a>
+            <button type="button" class="news-btn-outline news-btn-sm" data-theme-toggle>Dark</button>
+            <a href="subscribe.html" class="news-btn news-btn-accent news-btn-sm">Subscribe</a>
           </div>
         </div>
+        <div class="py-5 text-center">
+          <a href="index.html" class="font-serif text-4xl font-bold tracking-tight md:text-5xl">The Meridian</a>
+          <p class="mt-1 text-xs uppercase tracking-widest text-news-muted">Independent Reporting &amp; Analysis</p>
+        </div>
+        <nav data-news-nav class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 border-t border-news py-2.5 text-sm font-medium" aria-label="Sections">
+          <a href="index.html" class="news-nav-link">Front Page</a>
+          <a href="section.html?cat=World" class="news-nav-link">World</a>
+          <a href="section.html?cat=Technology" class="news-nav-link">Technology</a>
+          <a href="section.html?cat=Business" class="news-nav-link">Business</a>
+          <a href="section.html?cat=Climate" class="news-nav-link">Climate</a>
+          <a href="opinion.html" class="news-nav-link">Opinion</a>
+        </nav>
       </div>
     </header>
 
@@ -30,7 +41,12 @@
 
     <footer class="border-t border-news py-8">
       <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-5 text-xs text-news-muted">
-        <a href="index.html" class="hover:underline">&larr; Back to Front Page</a>
+        <a href="index.html" class="font-serif text-base font-bold" style="color: var(--color-fg)">The Meridian</a>
+        <div class="flex flex-wrap gap-5">
+          <a href="section.html" class="hover:underline">All Sections</a>
+          <a href="opinion.html" class="hover:underline">Opinion</a>
+          <a href="subscribe.html" class="hover:underline">Subscribe</a>
+        </div>
         <span>&copy; 2026 The Meridian Media</span>
       </div>
     </footer>
