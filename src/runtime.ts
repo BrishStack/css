@@ -17,6 +17,8 @@ export interface RuntimeOptions {
   maxClassLength?: number;
   /** Classes already rendered by the server (warm-up); tracked without duplicating rules. */
   initialClasses?: Iterable<string>;
+  /** Strategy for `dark:*` utilities: `'media'` (default, `prefers-color-scheme`) or `'class'` (`.dark` selector). */
+  darkMode?: 'media' | 'class';
 }
 
 export interface RuntimeHandle {
@@ -84,7 +86,11 @@ function collectSubtreeClasses(node: ParentNode, out: string[]): void {
  */
 export function startRuntime(options: RuntimeOptions = {}): RuntimeHandle {
   const root = options.root ?? document;
-  const css = options.css ?? '@import "@brishstack/css";';
+  const baseCss = options.css ?? '@import "@brishstack/css";';
+  const css =
+    options.darkMode === 'class' && !/@(?:custom-variant|variant)\s+dark\b/.test(baseCss)
+      ? `${baseCss}\n@custom-variant dark (&:where(.dark, .dark *));`
+      : baseCss;
   const maxClasses = options.maxClasses ?? 4096;
   const maxClassLength = options.maxClassLength ?? 200;
   const allowedUrls = options.allowedUrls;

@@ -119,6 +119,12 @@ describe('startRuntime() in Node with DOM stubs', () => {
     expect(rt2.classes.has('block')).toBe(true);
     rt2.destroy();
 
+    // Class-based dark mode via darkMode: 'class'.
+    const rt3 = startRuntime({ root, observe: false, darkMode: 'class' });
+    rt3.update(['dark:bg-black']);
+    expect(sheets.at(-1)?.css).toContain(':where(.dark,.dark *)');
+    rt3.destroy();
+
     rt.destroy();
     rt.destroy();
     expect(disconnected).toHaveBeenCalledTimes(1);
