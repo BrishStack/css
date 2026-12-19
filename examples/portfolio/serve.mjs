@@ -4,7 +4,7 @@ import { extname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = resolve(fileURLToPath(new URL('.', import.meta.url)));
-const port = Number(process.env.PORT ?? 4173);
+const port = Number(process.env.PORT ?? 2747);
 
 const TYPES = {
   '.html': 'text/html; charset=utf-8',

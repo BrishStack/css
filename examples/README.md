@@ -12,7 +12,7 @@ From `css/examples/portfolio`:
 
 ```sh
 npm run build   # compiles src/app.css -> dist/app.css via bscss
-npm start       # serves http://localhost:4173/
+npm start       # serves http://localhost:2747/
 npm run watch   # rebuilds dist/app.css whenever files change
 ```
 
