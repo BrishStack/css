@@ -2,7 +2,6 @@ export { type CompileOptions, type CompileResult, compile } from './compile.js';
 export { COMPONENTS, type ComponentDef, type ComponentRule, componentNames } from './components.js';
 export { createEngine, type Engine, type EngineBuildOptions } from './engine.js';
 export { escapeClass } from './escape.js';
-export { scanText, scanTexts } from './scan.js';
 export {
   bx,
   type ClassDictionary,
@@ -14,6 +13,8 @@ export {
   type VariantsOptions,
   variants,
 } from './merge.js';
+export { prettierPlugin, sortMarkupClasses } from './prettier.js';
+export { scanText, scanTexts } from './scan.js';
 export {
   type AnimateToken,
   type BreakpointToken,
@@ -30,3 +31,12 @@ export {
   tokenNames,
   tokenVar,
 } from './tokens.js';
+export {
+  type CompletionItem,
+  type Diagnostic,
+  getCompletions,
+  getDiagnostics,
+  getHover,
+  type HoverInfo,
+  sortClasses,
+} from './tooling.js';

@@ -31,6 +31,14 @@
       "types": "./dist/runtime.d.ts",
       "default": "./dist/runtime.js"
     },
+    "./tooling": {
+      "types": "./dist/tooling.d.ts",
+      "default": "./dist/tooling.js"
+    },
+    "./prettier": {
+      "types": "./dist/prettier.d.ts",
+      "default": "./dist/prettier.js"
+    },
     "./index.css": "./src/index.css"
   },
   "files": [
