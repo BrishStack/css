@@ -6,109 +6,106 @@
     <title>Contact — Relay</title>
     <link rel="stylesheet" href="dist/main.css" />
   </head>
-  <body>
-    <header class="relay-header">
-      <div class="relay-container relay-header-inner">
-        <a href="index.html" class="relay-logo">
+  <body class="antialiased">
+    <header class="sticky top-0 z-40 border-b border-relay bg-relay/90 backdrop-blur-md">
+      <div class="mx-auto flex min-h-16 max-w-6xl flex-wrap items-center justify-between gap-4 px-6 py-2">
+        <a href="index.html" class="flex items-center gap-2 text-lg font-bold tracking-tight">
           <span class="relay-logo-mark" aria-hidden="true">R</span>
           <span>Relay</span>
         </a>
-        <nav class="relay-nav" aria-label="Main navigation">
-          <a href="features.html" class="relay-nav-link">Features</a>
-          <a href="pricing.html" class="relay-nav-link">Pricing</a>
-          <a href="customers.html" class="relay-nav-link">Customers</a>
-          <a href="contact.html" class="relay-nav-link is-active" aria-current="page">Contact</a>
+        <nav class="flex flex-wrap items-center gap-6 text-sm font-medium text-relay-muted" aria-label="Main navigation">
+          <a href="features.html" class="hover:opacity-80">Features</a>
+          <a href="pricing.html" class="hover:opacity-80">Pricing</a>
+          <a href="customers.html" class="hover:opacity-80">Customers</a>
+          <a href="contact.html" class="font-semibold text-relay-brand" aria-current="page">Contact</a>
         </nav>
-        <div class="relay-header-actions">
-          <button id="theme-toggle" type="button" class="theme-toggle" aria-label="Switch to dark mode">
+        <div class="flex items-center gap-2.5">
+          <button id="theme-toggle" type="button" class="relay-btn relay-btn-sm px-2.5" aria-label="Switch to dark mode">
             <span data-icon="moon" aria-hidden="true">☾</span>
-            <span data-icon="sun" class="is-hidden" aria-hidden="true">☀</span>
+            <span data-icon="sun" class="hidden" aria-hidden="true">☀</span>
           </button>
-          <a href="pricing.html" class="btn-relay btn-relay-primary btn-relay-sm">Start free</a>
+          <a href="pricing.html" class="relay-btn relay-btn-primary relay-btn-sm">Start free</a>
         </div>
       </div>
     </header>
 
     <main>
-      <section class="relay-page-hero">
-        <div class="relay-container">
-          <p class="relay-eyebrow">Contact</p>
-          <h1 class="relay-page-title">Talk to our team.</h1>
-          <p class="relay-page-subtitle">Book a tailored demo, ask about enterprise security, or plan a migration.</p>
+      <section class="border-b border-relay bg-relay-alt py-16 text-center">
+        <div class="mx-auto max-w-3xl px-6">
+          <p class="text-xs font-bold uppercase tracking-widest text-relay-brand">Contact</p>
+          <h1 class="mt-2 text-4xl font-extrabold tracking-tight sm:text-5xl">Talk to our team.</h1>
+          <p class="mt-4 text-lg text-relay-muted">Book a tailored demo, ask about enterprise security, or plan a migration.</p>
         </div>
       </section>
 
-      <section class="relay-section">
-        <div class="relay-container-narrow">
-          <div id="contact-form-card" class="relay-card">
-            <form id="contact-form" class="relay-form-grid" novalidate>
-              <div class="relay-field">
-                <label class="relay-label" for="contact-name">Full name</label>
-                <input id="contact-name" name="name" type="text" class="relay-input" placeholder="Alex Rivera" required />
-              </div>
-              <div class="relay-field">
-                <label class="relay-label" for="contact-email">Work email</label>
-                <input id="contact-email" name="email" type="email" class="relay-input" placeholder="alex@company.com" required />
-              </div>
-              <div class="relay-field">
-                <label class="relay-label" for="contact-company">Company</label>
-                <input id="contact-company" name="company" type="text" class="relay-input" placeholder="Northstar Labs" required />
-              </div>
-              <div class="relay-field">
-                <label class="relay-label" for="contact-size">Team size</label>
-                <select id="contact-size" name="size" class="relay-select">
-                  <option value="1-20">1–20</option>
-                  <option value="21-100">21–100</option>
-                  <option value="101-500">101–500</option>
-                  <option value="500+">500+</option>
-                </select>
-              </div>
-              <div class="relay-field relay-field-full">
-                <label class="relay-label" for="contact-message">What would you like to automate?</label>
-                <textarea id="contact-message" name="message" class="relay-textarea" placeholder="Tell us about your tools and current workflows..."></textarea>
-              </div>
-              <p id="contact-error" class="relay-error relay-field-full is-hidden" role="alert"></p>
-              <div class="relay-field-full">
-                <button type="submit" class="btn-relay btn-relay-primary btn-relay-lg">Request demo</button>
-              </div>
-            </form>
-          </div>
+      <section class="mx-auto max-w-3xl px-6 py-16">
+        <div id="contact-form-card" class="relay-card p-6 sm:p-8">
+          <form id="contact-form" class="grid gap-5 sm:grid-cols-2" novalidate>
+            <label class="flex flex-col gap-1.5 text-sm">
+              <span class="font-semibold">Full name</span>
+              <input id="contact-name" name="name" type="text" class="relay-field" placeholder="Alex Rivera" required />
+            </label>
+            <label class="flex flex-col gap-1.5 text-sm">
+              <span class="font-semibold">Work email</span>
+              <input id="contact-email" name="email" type="email" class="relay-field" placeholder="alex@company.com" required />
+            </label>
+            <label class="flex flex-col gap-1.5 text-sm">
+              <span class="font-semibold">Company</span>
+              <input id="contact-company" name="company" type="text" class="relay-field" placeholder="Northstar Labs" required />
+            </label>
+            <label class="flex flex-col gap-1.5 text-sm">
+              <span class="font-semibold">Team size</span>
+              <select id="contact-size" name="size" class="relay-field relay-select">
+                <option value="1-20">1–20</option>
+                <option value="21-100">21–100</option>
+                <option value="101-500">101–500</option>
+                <option value="500+">500+</option>
+              </select>
+            </label>
+            <label class="flex flex-col gap-1.5 text-sm sm:col-span-2">
+              <span class="font-semibold">What would you like to automate?</span>
+              <textarea id="contact-message" name="message" class="relay-field relay-textarea" placeholder="Tell us about your tools and current workflows..."></textarea>
+            </label>
+            <p id="contact-error" class="hidden rounded-lg border border-red-200 bg-red-50 px-4 py-2.5 text-sm font-medium text-red-700 sm:col-span-2" role="alert"></p>
+            <div class="sm:col-span-2">
+              <button type="submit" class="relay-btn relay-btn-primary h-11 px-6">Request demo</button>
+            </div>
+          </form>
+        </div>
 
-          <div id="contact-success" class="relay-card text-center is-hidden">
-            <span class="relay-badge relay-badge-success">Request received</span>
-            <h2 class="mt-2">We will be in touch shortly.</h2>
-            <p id="contact-success-text" class="text-muted mt-1"></p>
-            <button id="contact-reset-btn" type="button" class="btn-relay btn-relay-secondary mt-3">Send another message</button>
-          </div>
+        <div id="contact-success" class="relay-card hidden p-8 text-center">
+          <span class="relay-badge relay-badge-success">Request received</span>
+          <h2 class="mt-3 text-2xl font-bold">We will be in touch shortly.</h2>
+          <p id="contact-success-text" class="mt-2 text-sm text-relay-muted"></p>
+          <button id="contact-reset-btn" type="button" class="relay-btn mt-6">Send another message</button>
+        </div>
 
-          <div class="relay-grid-3 mt-4">
-            <div class="relay-card">
-              <h3>Sales</h3>
-              <p class="text-muted mt-1" style="font-size: 0.9rem">sales@relay.example</p>
-            </div>
-            <div class="relay-card">
-              <h3>Support</h3>
-              <p class="text-muted mt-1" style="font-size: 0.9rem">support@relay.example</p>
-            </div>
-            <div class="relay-card">
-              <h3>Press</h3>
-              <p class="text-muted mt-1" style="font-size: 0.9rem">press@relay.example</p>
-            </div>
+        <div class="mt-8 grid gap-4 sm:grid-cols-3">
+          <div class="relay-card">
+            <h3 class="text-sm font-bold">Sales</h3>
+            <p class="mt-1 text-sm text-relay-muted">sales@relay.example</p>
+          </div>
+          <div class="relay-card">
+            <h3 class="text-sm font-bold">Support</h3>
+            <p class="mt-1 text-sm text-relay-muted">support@relay.example</p>
+          </div>
+          <div class="relay-card">
+            <h3 class="text-sm font-bold">Press</h3>
+            <p class="mt-1 text-sm text-relay-muted">press@relay.example</p>
           </div>
         </div>
       </section>
     </main>
 
-    <footer class="relay-footer">
-      <div class="relay-container">
-        <div class="relay-footer-bottom" style="border-top: 0; padding-top: 0">
-          <span>&copy; 2026 Relay Software Inc.</span>
-          <div class="flex-row">
-            <a href="features.html">Features</a>
-            <a href="pricing.html">Pricing</a>
-            <a href="customers.html">Customers</a>
-          </div>
+    <footer class="border-t border-relay bg-relay-surface py-10">
+      <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-6 text-sm text-relay-muted">
+        <span class="font-bold">Relay</span>
+        <div class="flex flex-wrap gap-6">
+          <a href="features.html" class="hover:underline">Features</a>
+          <a href="pricing.html" class="hover:underline">Pricing</a>
+          <a href="customers.html" class="hover:underline">Customers</a>
         </div>
+        <span class="text-xs">&copy; 2026 Relay Software Inc.</span>
       </div>
     </footer>
 

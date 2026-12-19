@@ -6,167 +6,196 @@
     <title>Pricing — Relay</title>
     <link rel="stylesheet" href="dist/main.css" />
   </head>
-  <body>
-    <header class="relay-header">
-      <div class="relay-container relay-header-inner">
-        <a href="index.html" class="relay-logo">
+  <body class="antialiased">
+    <header class="sticky top-0 z-40 border-b border-relay bg-relay/90 backdrop-blur-md">
+      <div class="mx-auto flex min-h-16 max-w-6xl flex-wrap items-center justify-between gap-4 px-6 py-2">
+        <a href="index.html" class="flex items-center gap-2 text-lg font-bold tracking-tight">
           <span class="relay-logo-mark" aria-hidden="true">R</span>
           <span>Relay</span>
         </a>
-        <nav class="relay-nav" aria-label="Main navigation">
-          <a href="features.html" class="relay-nav-link">Features</a>
-          <a href="pricing.html" class="relay-nav-link is-active" aria-current="page">Pricing</a>
-          <a href="customers.html" class="relay-nav-link">Customers</a>
-          <a href="contact.html" class="relay-nav-link">Contact</a>
+        <nav class="flex flex-wrap items-center gap-6 text-sm font-medium text-relay-muted" aria-label="Main navigation">
+          <a href="features.html" class="hover:opacity-80">Features</a>
+          <a href="pricing.html" class="font-semibold text-relay-brand" aria-current="page">Pricing</a>
+          <a href="customers.html" class="hover:opacity-80">Customers</a>
+          <a href="contact.html" class="hover:opacity-80">Contact</a>
         </nav>
-        <div class="relay-header-actions">
-          <button id="theme-toggle" type="button" class="theme-toggle" aria-label="Switch to dark mode">
+        <div class="flex items-center gap-2.5">
+          <button id="theme-toggle" type="button" class="relay-btn relay-btn-sm px-2.5" aria-label="Switch to dark mode">
             <span data-icon="moon" aria-hidden="true">☾</span>
-            <span data-icon="sun" class="is-hidden" aria-hidden="true">☀</span>
+            <span data-icon="sun" class="hidden" aria-hidden="true">☀</span>
           </button>
-          <a href="contact.html" class="btn-relay btn-relay-primary btn-relay-sm">Talk to sales</a>
+          <a href="contact.html" class="relay-btn relay-btn-primary relay-btn-sm">Talk to sales</a>
         </div>
       </div>
     </header>
 
     <main>
-      <section class="relay-page-hero">
-        <div class="relay-container">
-          <p class="relay-eyebrow">Pricing</p>
-          <h1 class="relay-page-title">Predictable plans that grow with your team.</h1>
-          <p class="relay-page-subtitle">Start free for 14 days. Upgrade, downgrade, or cancel anytime.</p>
-          <div class="billing-toggle-wrap">
-            <button type="button" class="billing-btn" data-billing-btn="monthly" aria-pressed="false">Monthly</button>
-            <button type="button" class="billing-btn is-active" data-billing-btn="annual" aria-pressed="true">Annual</button>
+      <section class="border-b border-relay bg-relay-alt py-16 text-center">
+        <div class="mx-auto max-w-3xl px-6">
+          <p class="text-xs font-bold uppercase tracking-widest text-relay-brand">Pricing</p>
+          <h1 class="mt-2 text-4xl font-extrabold tracking-tight sm:text-5xl">Predictable plans that grow with your team.</h1>
+          <p class="mt-4 text-lg text-relay-muted">Start free for 14 days. Upgrade, downgrade, or cancel anytime.</p>
+          <div class="mt-6 inline-flex gap-1 rounded-full border border-relay bg-relay-surface p-1">
+            <button type="button" class="relay-chip border-0" data-billing-btn="monthly" aria-pressed="false">Monthly</button>
+            <button type="button" class="relay-chip border-0 is-active" data-billing-btn="annual" aria-pressed="true">Annual</button>
           </div>
-          <p id="annual-savings-badge" class="mt-2 text-brand" style="font-size: 0.85rem; font-weight: 600">Saving 20% with annual billing</p>
+          <p id="annual-savings-badge" class="mt-3 text-sm font-semibold text-relay-brand">Saving 20% with annual billing</p>
         </div>
       </section>
 
-      <section class="relay-section">
-        <div class="relay-container relay-grid-3">
-          <article class="relay-card pricing-card">
+      <section class="mx-auto max-w-6xl px-6 py-16">
+        <div class="grid gap-6 md:grid-cols-3">
+          <article class="relay-card flex flex-col justify-between gap-6">
             <div>
-              <h3>Starter</h3>
-              <p class="text-muted mt-1">For small teams shipping their first automations.</p>
-              <div class="mt-3">
-                <span class="price-amount" data-price-monthly="$24" data-price-annual="$19">$19</span>
-                <p class="text-muted mt-1" style="font-size: 0.82rem" data-billing-suffix>/ seat / mo · billed annually</p>
+              <h2 class="text-xl font-bold">Starter</h2>
+              <p class="mt-1 text-sm text-relay-muted">For small teams shipping their first automations.</p>
+              <div class="mt-5">
+                <span class="text-4xl font-extrabold" data-price-monthly="$24" data-price-annual="$19">$19</span>
+                <p class="mt-1 text-xs text-relay-muted" data-billing-suffix>/ seat / mo · billed annually</p>
               </div>
-              <ul class="relay-check-list">
-                <li><span class="check-icon" aria-hidden="true">✓</span><span>50,000 workflow runs / mo</span></li>
-                <li><span class="check-icon" aria-hidden="true">✓</span><span>14-day run log retention</span></li>
-                <li><span class="check-icon" aria-hidden="true">✓</span><span>Standard integrations</span></li>
+              <ul class="mt-6 space-y-2 text-sm">
+                <li>✓ 50,000 workflow runs / mo</li>
+                <li>✓ 14-day run log retention</li>
+                <li>✓ Standard integrations</li>
               </ul>
             </div>
-            <a href="contact.html" class="btn-relay btn-relay-secondary">Start free trial</a>
+            <a href="contact.html" class="relay-btn w-full">Start free trial</a>
           </article>
 
-          <article class="relay-card relay-card-highlight pricing-card">
+          <article class="relay-card flex flex-col justify-between gap-6 shadow-lg" style="border-color: var(--color-brand)">
             <div>
-              <div class="flex-between">
-                <h3>Pro</h3>
+              <div class="flex items-center justify-between gap-2">
+                <h2 class="text-xl font-bold">Pro</h2>
                 <span class="relay-badge">Most popular</span>
               </div>
-              <p class="text-muted mt-1">For scaling product and operations teams.</p>
-              <div class="mt-3">
-                <span class="price-amount" data-price-monthly="$59" data-price-annual="$47">$47</span>
-                <p class="text-muted mt-1" style="font-size: 0.82rem" data-billing-suffix>/ seat / mo · billed annually</p>
+              <p class="mt-1 text-sm text-relay-muted">For scaling product and operations teams.</p>
+              <div class="mt-5">
+                <span class="text-4xl font-extrabold" data-price-monthly="$59" data-price-annual="$47">$47</span>
+                <p class="mt-1 text-xs text-relay-muted" data-billing-suffix>/ seat / mo · billed annually</p>
               </div>
-              <ul class="relay-check-list">
-                <li><span class="check-icon" aria-hidden="true">✓</span><span>500,000 workflow runs / mo</span></li>
-                <li><span class="check-icon" aria-hidden="true">✓</span><span>90-day log retention &amp; replay</span></li>
-                <li><span class="check-icon" aria-hidden="true">✓</span><span>Human approvals &amp; RBAC</span></li>
-                <li><span class="check-icon" aria-hidden="true">✓</span><span>Priority email &amp; Slack support</span></li>
+              <ul class="mt-6 space-y-2 text-sm">
+                <li>✓ 500,000 workflow runs / mo</li>
+                <li>✓ 90-day log retention &amp; replay</li>
+                <li>✓ Human approvals &amp; RBAC</li>
+                <li>✓ Priority email &amp; Slack support</li>
               </ul>
             </div>
-            <a href="contact.html" class="btn-relay btn-relay-primary">Start 14-day trial</a>
+            <a href="contact.html" class="relay-btn relay-btn-primary w-full">Start 14-day trial</a>
           </article>
 
-          <article class="relay-card pricing-card">
+          <article class="relay-card flex flex-col justify-between gap-6">
             <div>
-              <h3>Enterprise</h3>
-              <p class="text-muted mt-1">For regulated orgs needing custom SLAs.</p>
-              <div class="mt-3">
-                <span class="price-amount">Custom</span>
-                <p class="text-muted mt-1" style="font-size: 0.82rem">Annual contract · volume pricing</p>
+              <h2 class="text-xl font-bold">Enterprise</h2>
+              <p class="mt-1 text-sm text-relay-muted">For regulated orgs needing custom SLAs.</p>
+              <div class="mt-5">
+                <span class="text-4xl font-extrabold">Custom</span>
+                <p class="mt-1 text-xs text-relay-muted">Annual contract · volume pricing</p>
               </div>
-              <ul class="relay-check-list">
-                <li><span class="check-icon" aria-hidden="true">✓</span><span>Unlimited workflow runs</span></li>
-                <li><span class="check-icon" aria-hidden="true">✓</span><span>SSO/SAML, SCIM, EU residency</span></li>
-                <li><span class="check-icon" aria-hidden="true">✓</span><span>Dedicated solutions engineer</span></li>
+              <ul class="mt-6 space-y-2 text-sm">
+                <li>✓ Unlimited workflow runs</li>
+                <li>✓ SSO/SAML, SCIM, EU residency</li>
+                <li>✓ Dedicated solutions engineer</li>
               </ul>
             </div>
-            <a href="contact.html" class="btn-relay btn-relay-secondary">Contact sales</a>
+            <a href="contact.html" class="relay-btn w-full">Contact sales</a>
           </article>
         </div>
       </section>
 
-      <section class="relay-section relay-section-alt">
-        <div class="relay-container">
-          <h2 class="relay-section-title text-center mb-3">Compare plans</h2>
-          <div class="compare-table-wrap">
-            <table class="compare-table">
+      <section class="border-y border-relay bg-relay-alt py-16">
+        <div class="mx-auto max-w-6xl px-6">
+          <h2 class="mb-8 text-center text-3xl font-bold tracking-tight">Compare plans</h2>
+          <div class="overflow-x-auto rounded-2xl border border-relay bg-relay-surface shadow-sm">
+            <table class="w-full min-w-160 border-collapse text-sm">
               <thead>
-                <tr>
-                  <th>Capability</th>
-                  <th>Starter</th>
-                  <th>Pro</th>
-                  <th>Enterprise</th>
+                <tr class="border-b border-relay bg-relay-alt">
+                  <th class="px-5 py-4 text-left font-semibold">Capability</th>
+                  <th class="px-5 py-4 text-center font-semibold">Starter</th>
+                  <th class="bg-relay-soft px-5 py-4 text-center font-bold text-relay-brand">
+                    Pro <span class="relay-badge ml-1">Popular</span>
+                  </th>
+                  <th class="px-5 py-4 text-center font-semibold">Enterprise</th>
                 </tr>
               </thead>
-              <tbody>
-                <tr><td>Monthly workflow runs</td><td>50,000</td><td>500,000</td><td>Unlimited</td></tr>
-                <tr><td>Log retention</td><td>14 days</td><td>90 days</td><td>Custom (up to 7 yrs)</td></tr>
-                <tr><td>Dead-letter replay</td><td>Manual</td><td>Bulk &amp; automated</td><td>Bulk &amp; automated</td></tr>
-                <tr><td>SSO / SAML &amp; SCIM</td><td>—</td><td>Add-on</td><td>Included</td></tr>
-                <tr><td>Uptime SLA</td><td>99.9%</td><td>99.95%</td><td>99.99%</td></tr>
+              <tbody class="divide-y divide-neutral-200">
+                <tr>
+                  <td class="px-5 py-3.5 font-medium">Monthly workflow runs</td>
+                  <td class="px-5 py-3.5 text-center">50,000</td>
+                  <td class="bg-relay-soft/40 px-5 py-3.5 text-center font-semibold">500,000</td>
+                  <td class="px-5 py-3.5 text-center">Unlimited</td>
+                </tr>
+                <tr>
+                  <td class="px-5 py-3.5 font-medium">Log retention</td>
+                  <td class="px-5 py-3.5 text-center">14 days</td>
+                  <td class="bg-relay-soft/40 px-5 py-3.5 text-center">90 days</td>
+                  <td class="px-5 py-3.5 text-center">Up to 7 yrs</td>
+                </tr>
+                <tr>
+                  <td class="px-5 py-3.5 font-medium">Dead-letter replay</td>
+                  <td class="px-5 py-3.5 text-center">Manual</td>
+                  <td class="bg-relay-soft/40 px-5 py-3.5 text-center">Bulk &amp; automated</td>
+                  <td class="px-5 py-3.5 text-center">Bulk &amp; automated</td>
+                </tr>
+                <tr>
+                  <td class="px-5 py-3.5 font-medium">RBAC &amp; audit logs</td>
+                  <td class="px-5 py-3.5 text-center text-relay-muted">—</td>
+                  <td class="bg-relay-soft/40 px-5 py-3.5 text-center"><span class="relay-badge relay-badge-success">Included</span></td>
+                  <td class="px-5 py-3.5 text-center"><span class="relay-badge relay-badge-success">Included</span></td>
+                </tr>
+                <tr>
+                  <td class="px-5 py-3.5 font-medium">SSO / SAML &amp; SCIM</td>
+                  <td class="px-5 py-3.5 text-center text-relay-muted">—</td>
+                  <td class="bg-relay-soft/40 px-5 py-3.5 text-center"><span class="relay-badge">Add-on</span></td>
+                  <td class="px-5 py-3.5 text-center"><span class="relay-badge relay-badge-success">Included</span></td>
+                </tr>
+                <tr>
+                  <td class="px-5 py-3.5 font-medium">EU data residency</td>
+                  <td class="px-5 py-3.5 text-center text-relay-muted">—</td>
+                  <td class="bg-relay-soft/40 px-5 py-3.5 text-center text-relay-muted">—</td>
+                  <td class="px-5 py-3.5 text-center"><span class="relay-badge relay-badge-success">Included</span></td>
+                </tr>
+                <tr>
+                  <td class="px-5 py-3.5 font-medium">Uptime SLA</td>
+                  <td class="px-5 py-3.5 text-center">99.9%</td>
+                  <td class="bg-relay-soft/40 px-5 py-3.5 text-center">99.95%</td>
+                  <td class="px-5 py-3.5 text-center font-semibold">99.99%</td>
+                </tr>
               </tbody>
             </table>
           </div>
         </div>
       </section>
 
-      <section id="faq" class="relay-section">
-        <div class="relay-container-narrow">
-          <h2 class="relay-section-title text-center mb-3">Frequently asked questions</h2>
-          <div class="relay-accordion">
-            <div class="relay-accordion-item">
-              <button type="button" class="relay-accordion-trigger" aria-expanded="false" aria-controls="faq-1">
-                <span>What counts as a workflow run?</span>
-                <span class="relay-accordion-icon" aria-hidden="true">▾</span>
-              </button>
-              <div id="faq-1" class="relay-accordion-panel is-hidden">Each triggered execution of a workflow counts as one run, regardless of how many steps or branches execute inside it.</div>
-            </div>
-            <div class="relay-accordion-item">
-              <button type="button" class="relay-accordion-trigger" aria-expanded="false" aria-controls="faq-2">
-                <span>Can we switch from monthly to annual later?</span>
-                <span class="relay-accordion-icon" aria-hidden="true">▾</span>
-              </button>
-              <div id="faq-2" class="relay-accordion-panel is-hidden">Yes. Any remaining balance on your monthly cycle is automatically prorated toward your annual invoice.</div>
-            </div>
-            <div class="relay-accordion-item">
-              <button type="button" class="relay-accordion-trigger" aria-expanded="false" aria-controls="faq-3">
-                <span>Do you offer startup or open-source discounts?</span>
-                <span class="relay-accordion-icon" aria-hidden="true">▾</span>
-              </button>
-              <div id="faq-3" class="relay-accordion-panel is-hidden">Yes — verified open-source maintainers receive Pro free, and seed-stage startups qualify for 50% off year one.</div>
-            </div>
+      <section id="faq" class="mx-auto max-w-3xl px-6 py-16">
+        <h2 class="mb-8 text-center text-3xl font-bold tracking-tight">Frequently asked questions</h2>
+        <div class="space-y-3">
+          <div class="overflow-hidden rounded-xl border border-relay bg-relay-surface">
+            <button type="button" class="relay-accordion-trigger flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-sm font-semibold" aria-expanded="false" aria-controls="faq-1">
+              <span>What counts as a workflow run?</span>
+              <span class="relay-accordion-icon text-relay-brand transition-transform" aria-hidden="true">▾</span>
+            </button>
+            <div id="faq-1" class="hidden px-5 pb-4 text-sm text-relay-muted">Each triggered execution of a workflow counts as one run, regardless of how many steps execute inside it.</div>
+          </div>
+          <div class="overflow-hidden rounded-xl border border-relay bg-relay-surface">
+            <button type="button" class="relay-accordion-trigger flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-sm font-semibold" aria-expanded="false" aria-controls="faq-2">
+              <span>Can we switch from monthly to annual later?</span>
+              <span class="relay-accordion-icon text-relay-brand transition-transform" aria-hidden="true">▾</span>
+            </button>
+            <div id="faq-2" class="hidden px-5 pb-4 text-sm text-relay-muted">Yes. Any remaining balance on your monthly cycle is prorated automatically toward your annual invoice.</div>
           </div>
         </div>
       </section>
     </main>
 
-    <footer class="relay-footer">
-      <div class="relay-container">
-        <div class="relay-footer-bottom" style="border-top: 0; padding-top: 0">
-          <span>&copy; 2026 Relay Software Inc.</span>
-          <div class="flex-row">
-            <a href="features.html">Features</a>
-            <a href="customers.html">Customers</a>
-            <a href="contact.html">Contact</a>
-          </div>
+    <footer class="border-t border-relay bg-relay-surface py-10">
+      <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-6 text-sm text-relay-muted">
+        <span class="font-bold">Relay</span>
+        <div class="flex flex-wrap gap-6">
+          <a href="features.html" class="hover:underline">Features</a>
+          <a href="customers.html" class="hover:underline">Customers</a>
+          <a href="contact.html" class="hover:underline">Contact</a>
         </div>
+        <span class="text-xs">&copy; 2026 Relay Software Inc.</span>
       </div>
     </footer>
 

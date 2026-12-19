@@ -6,109 +6,98 @@
     <title>Relay — Automate Product Operations Without Glue Code</title>
     <link rel="stylesheet" href="dist/main.css" />
   </head>
-  <body>
-    <header class="relay-header">
-      <div class="relay-container relay-header-inner">
-        <a href="index.html" class="relay-logo">
+  <body class="antialiased">
+    <header class="sticky top-0 z-40 border-b border-relay bg-relay/90 backdrop-blur-md">
+      <div class="mx-auto flex min-h-16 max-w-6xl flex-wrap items-center justify-between gap-4 px-6 py-2">
+        <a href="index.html" class="flex items-center gap-2 text-lg font-bold tracking-tight">
           <span class="relay-logo-mark" aria-hidden="true">R</span>
           <span>Relay</span>
         </a>
-        <nav class="relay-nav" aria-label="Main navigation">
-          <a href="features.html" class="relay-nav-link">Features</a>
-          <a href="pricing.html" class="relay-nav-link">Pricing</a>
-          <a href="customers.html" class="relay-nav-link">Customers</a>
-          <a href="contact.html" class="relay-nav-link">Contact</a>
+        <nav class="flex flex-wrap items-center gap-6 text-sm font-medium text-relay-muted" aria-label="Main navigation">
+          <a href="features.html" class="hover:opacity-80">Features</a>
+          <a href="pricing.html" class="hover:opacity-80">Pricing</a>
+          <a href="customers.html" class="hover:opacity-80">Customers</a>
+          <a href="contact.html" class="hover:opacity-80">Contact</a>
         </nav>
-        <div class="relay-header-actions">
-          <button id="theme-toggle" type="button" class="theme-toggle" aria-label="Switch to dark mode">
+        <div class="flex items-center gap-2.5">
+          <button id="theme-toggle" type="button" class="relay-btn relay-btn-sm px-2.5" aria-label="Switch to dark mode">
             <span data-icon="moon" aria-hidden="true">☾</span>
-            <span data-icon="sun" class="is-hidden" aria-hidden="true">☀</span>
+            <span data-icon="sun" class="hidden" aria-hidden="true">☀</span>
           </button>
-          <a href="pricing.html" class="btn-relay btn-relay-primary btn-relay-sm">Start free</a>
+          <a href="pricing.html" class="relay-btn relay-btn-primary relay-btn-sm">Start free</a>
         </div>
       </div>
     </header>
 
     <main>
-      <section class="relay-hero">
-        <div class="relay-container relay-hero-grid">
-          <div>
-            <span class="relay-badge">New · Workflow Approvals v2</span>
-            <h1 class="relay-hero-title">Move work from trigger to shipped in seconds.</h1>
-            <p class="relay-hero-subtitle">
-              Relay connects your engineering, support, and revenue tools into reliable, auditable workflows — without brittle scripts or endless handoffs.
-            </p>
-            <div class="flex-row flex-wrap">
-              <a href="pricing.html" class="btn-relay btn-relay-primary btn-relay-lg">Start 14-day free trial</a>
-              <a href="contact.html" class="btn-relay btn-relay-secondary btn-relay-lg">Book a demo</a>
-            </div>
-            <p class="mt-2 text-muted" style="font-size: 0.85rem">No credit card required · SOC 2 Type II certified</p>
+      <section class="mx-auto grid max-w-6xl items-center gap-12 px-6 py-16 lg:grid-cols-12 lg:py-24">
+        <div class="lg:col-span-6">
+          <span class="relay-badge">New · Workflow Approvals v2</span>
+          <h1 class="mt-4 text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl lg:text-6xl">
+            Move work from trigger to shipped in seconds.
+          </h1>
+          <p class="mt-5 max-w-xl text-lg text-relay-muted">
+            Relay connects your engineering, support, and revenue tools into reliable, auditable workflows — without brittle scripts or endless handoffs.
+          </p>
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a href="pricing.html" class="relay-btn relay-btn-primary h-11 px-6">Start 14-day free trial</a>
+            <a href="contact.html" class="relay-btn h-11 px-6">Book a demo</a>
           </div>
-
-          <section class="workflow-mock" aria-label="Example automated workflow">
-            <div class="mock-topbar">
-              <div class="mock-dots" aria-hidden="true">
-                <span class="mock-dot"></span>
-                <span class="mock-dot"></span>
-                <span class="mock-dot"></span>
-              </div>
-              <span class="font-mono">incident-triage.relay</span>
-              <span class="relay-badge relay-badge-success">Live</span>
-            </div>
-            <div class="mock-body">
-              <div class="mock-step">
-                <div class="mock-step-left">
-                  <span class="mock-icon" aria-hidden="true">1</span>
-                  <div>
-                    <div class="mock-step-title">Webhook received from PagerDuty</div>
-                    <div class="mock-step-meta">Severity: P1 · service: billing-api</div>
-                  </div>
-                </div>
-                <span class="mock-step-meta font-mono">12ms</span>
-              </div>
-              <div class="mock-connector" aria-hidden="true"></div>
-              <div class="mock-step">
-                <div class="mock-step-left">
-                  <span class="mock-icon" aria-hidden="true">2</span>
-                  <div>
-                    <div class="mock-step-title">Create incident room &amp; Linear ticket</div>
-                    <div class="mock-step-meta">#inc-204 · Assigned to on-call lead</div>
-                  </div>
-                </div>
-                <span class="mock-step-meta font-mono">84ms</span>
-              </div>
-              <div class="mock-connector" aria-hidden="true"></div>
-              <div class="mock-step">
-                <div class="mock-step-left">
-                  <span class="mock-icon mock-icon-success" aria-hidden="true">✓</span>
-                  <div>
-                    <div class="mock-step-title">Post executive summary to status page</div>
-                    <div class="mock-step-meta">Audit log signed &amp; archived</div>
-                  </div>
-                </div>
-                <span class="mock-step-meta font-mono">41ms</span>
-              </div>
-              <div class="mock-stat-row">
-                <div class="mock-stat-box">
-                  <div class="mock-stat-val">99.98%</div>
-                  <div class="mock-stat-lbl">Run success</div>
-                </div>
-                <div class="mock-stat-box">
-                  <div class="mock-stat-val">137ms</div>
-                  <div class="mock-stat-lbl">Median run</div>
-                </div>
-                <div class="mock-stat-box">
-                  <div class="mock-stat-val">4.8K</div>
-                  <div class="mock-stat-lbl">Runs / week</div>
-                </div>
-              </div>
-            </div>
-          </section>
+          <p class="mt-4 text-xs text-relay-muted">No credit card required · SOC 2 Type II certified</p>
         </div>
+
+        <section class="overflow-hidden rounded-2xl border border-relay bg-relay-surface shadow-xl lg:col-span-6" aria-label="Example automated workflow">
+          <div class="flex items-center justify-between border-b border-relay bg-relay-alt px-4 py-3 text-xs text-relay-muted">
+            <div class="flex gap-1.5" aria-hidden="true">
+              <span class="h-2.5 w-2.5 rounded-full bg-neutral-300"></span>
+              <span class="h-2.5 w-2.5 rounded-full bg-neutral-300"></span>
+              <span class="h-2.5 w-2.5 rounded-full bg-neutral-300"></span>
+            </div>
+            <span class="font-mono">incident-triage.relay</span>
+            <span class="relay-badge relay-badge-success">Live</span>
+          </div>
+          <div class="space-y-3 p-5">
+            <div class="flex items-center justify-between gap-3 rounded-xl border border-relay bg-relay p-3.5">
+              <div>
+                <div class="text-sm font-semibold">1. Webhook received from PagerDuty</div>
+                <div class="text-xs text-relay-muted">Severity: P1 · service: billing-api</div>
+              </div>
+              <span class="font-mono text-xs text-relay-muted">12ms</span>
+            </div>
+            <div class="flex items-center justify-between gap-3 rounded-xl border border-relay bg-relay p-3.5">
+              <div>
+                <div class="text-sm font-semibold">2. Create incident room &amp; Linear ticket</div>
+                <div class="text-xs text-relay-muted">#inc-204 · Assigned to on-call lead</div>
+              </div>
+              <span class="font-mono text-xs text-relay-muted">84ms</span>
+            </div>
+            <div class="flex items-center justify-between gap-3 rounded-xl border border-relay bg-relay p-3.5">
+              <div>
+                <div class="text-sm font-semibold">3. Post summary to status page</div>
+                <div class="text-xs text-relay-muted">Audit log signed &amp; archived</div>
+              </div>
+              <span class="font-mono text-xs text-relay-success">41ms</span>
+            </div>
+            <div class="grid grid-cols-3 gap-2 border-t border-relay pt-4">
+              <div class="rounded-lg bg-relay-alt p-2.5">
+                <div class="text-base font-bold">99.98%</div>
+                <div class="text-xs text-relay-muted">Success</div>
+              </div>
+              <div class="rounded-lg bg-relay-alt p-2.5">
+                <div class="text-base font-bold">137ms</div>
+                <div class="text-xs text-relay-muted">Median</div>
+              </div>
+              <div class="rounded-lg bg-relay-alt p-2.5">
+                <div class="text-base font-bold">4.8K</div>
+                <div class="text-xs text-relay-muted">Runs / wk</div>
+              </div>
+            </div>
+          </div>
+        </section>
       </section>
 
-      <section class="logo-strip" aria-label="Trusted companies">
-        <div class="relay-container logo-row">
+      <section class="border-y border-relay bg-relay-surface py-7" aria-label="Trusted companies">
+        <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-6 px-6 text-sm font-bold tracking-wide text-relay-muted">
           <span>NORTHSTAR</span>
           <span>MERIDIAN</span>
           <span>COBALT LABS</span>
@@ -118,143 +107,62 @@
         </div>
       </section>
 
-      <section class="relay-section">
-        <div class="relay-container">
-          <div class="relay-section-head">
-            <p class="relay-eyebrow">Platform</p>
-            <h2 class="relay-section-title">Everything your ops team needs to scale calmly.</h2>
-            <p class="text-muted">Replace one-off cron jobs and fragile webhooks with visual, versioned automations everyone can inspect.</p>
-          </div>
-          <div class="relay-grid-3">
-            <article class="relay-card">
-              <div class="feature-icon" aria-hidden="true">⚡</div>
-              <h3>Event-driven triggers</h3>
-              <p class="text-muted mt-1">Kick off workflows from webhooks, schedules, Slack commands, GitHub events, or database changes.</p>
-            </article>
-            <article class="relay-card">
-              <div class="feature-icon" aria-hidden="true">⇄</div>
-              <h3>Retries &amp; dead letters</h3>
-              <p class="text-muted mt-1">Built-in exponential backoff, idempotency keys, and one-click replay keep critical runs from dropping.</p>
-            </article>
-            <article class="relay-card">
-              <div class="feature-icon" aria-hidden="true">◎</div>
-              <h3>Full run observability</h3>
-              <p class="text-muted mt-1">Inspect every payload, step duration, and status code in real time with searchable execution logs.</p>
-            </article>
-            <article class="relay-card">
-              <div class="feature-icon" aria-hidden="true">✓</div>
-              <h3>Human approvals</h3>
-              <p class="text-muted mt-1">Pause sensitive deploys, refunds, or access grants until the right lead approves in Slack or email.</p>
-            </article>
-            <article class="relay-card">
-              <div class="feature-icon" aria-hidden="true">⛨</div>
-              <h3>Role-based access</h3>
-              <p class="text-muted mt-1">Granular workspace permissions, SSO/SAML, and immutable audit trails out of the box.</p>
-            </article>
-            <article class="relay-card">
-              <div class="feature-icon" aria-hidden="true">{}</div>
-              <h3>Code when you need it</h3>
-              <p class="text-muted mt-1">Drop in sandboxed TypeScript transforms right alongside 120+ native app connectors.</p>
-            </article>
-          </div>
+      <section class="mx-auto max-w-6xl px-6 py-20">
+        <div class="mx-auto max-w-2xl text-center">
+          <p class="text-xs font-bold uppercase tracking-widest text-relay-brand">Platform</p>
+          <h2 class="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">Everything your ops team needs to scale calmly.</h2>
+          <p class="mt-3 text-relay-muted">Replace one-off cron jobs and fragile webhooks with visual, versioned automations everyone can inspect.</p>
+        </div>
+        <div class="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          <article class="relay-card">
+            <h3 class="text-base font-bold">Event-driven triggers</h3>
+            <p class="mt-2 text-sm text-relay-muted">Kick off workflows from webhooks, schedules, Slack commands, GitHub events, or database changes.</p>
+          </article>
+          <article class="relay-card">
+            <h3 class="text-base font-bold">Retries &amp; dead letters</h3>
+            <p class="mt-2 text-sm text-relay-muted">Built-in exponential backoff, idempotency keys, and one-click replay keep critical runs from dropping.</p>
+          </article>
+          <article class="relay-card">
+            <h3 class="text-base font-bold">Full run observability</h3>
+            <p class="mt-2 text-sm text-relay-muted">Inspect every payload, step duration, and status code in real time with searchable execution logs.</p>
+          </article>
+          <article class="relay-card">
+            <h3 class="text-base font-bold">Human approvals</h3>
+            <p class="mt-2 text-sm text-relay-muted">Pause sensitive deploys, refunds, or access grants until the right lead approves in Slack or email.</p>
+          </article>
+          <article class="relay-card">
+            <h3 class="text-base font-bold">Role-based access</h3>
+            <p class="mt-2 text-sm text-relay-muted">Granular workspace permissions, SSO/SAML, and immutable audit trails out of the box.</p>
+          </article>
+          <article class="relay-card">
+            <h3 class="text-base font-bold">Code when you need it</h3>
+            <p class="mt-2 text-sm text-relay-muted">Drop in sandboxed TypeScript transforms right alongside 120+ native app connectors.</p>
+          </article>
         </div>
       </section>
 
-      <section class="metrics-band">
-        <div class="relay-container relay-grid-4 text-center">
-          <div>
-            <div class="metric-value">14,000+</div>
-            <div class="metric-label">Teams automating daily</div>
-          </div>
-          <div>
-            <div class="metric-value">99.98%</div>
-            <div class="metric-label">Workflow uptime SLA</div>
-          </div>
-          <div>
-            <div class="metric-value">12 hrs</div>
-            <div class="metric-label">Saved per engineer / month</div>
-          </div>
-          <div>
-            <div class="metric-value">120+</div>
-            <div class="metric-label">Native integrations</div>
-          </div>
-        </div>
-      </section>
-
-      <section class="relay-section">
-        <div class="relay-container">
-          <div class="relay-section-head">
-            <p class="relay-eyebrow">Customers</p>
-            <h2 class="relay-section-title">Loved by engineering and operations leaders.</h2>
-          </div>
-          <div class="relay-grid-3">
-            <blockquote class="relay-card">
-              <p>“Relay replaced 19 brittle Lambda scripts in a single week. Our on-call handoffs are finally boring.”</p>
-              <footer class="mt-2 text-muted" style="font-size: 0.85rem"><strong>Hannah Park</strong> · VP Engineering, Northstar</footer>
-            </blockquote>
-            <blockquote class="relay-card">
-              <p>“Finance and ops can actually read our approval workflows without waiting on a sprint ticket.”</p>
-              <footer class="mt-2 text-muted" style="font-size: 0.85rem"><strong>Omar Farooq</strong> · Head of Ops, Strata</footer>
-            </blockquote>
-            <blockquote class="relay-card">
-              <p>“The audit log paid for our annual plan during our first SOC 2 renewal.”</p>
-              <footer class="mt-2 text-muted" style="font-size: 0.85rem"><strong>Claire Bennett</strong> · CTO, Harborline</footer>
-            </blockquote>
-          </div>
-        </div>
-      </section>
-
-      <section class="relay-section relay-section-alt">
-        <div class="relay-container text-center">
-          <h2 class="relay-section-title">Ready to retire your glue code?</h2>
-          <p class="text-muted mt-1">Launch your first workflow in under five minutes. No credit card required.</p>
-          <div class="mt-3 flex-row flex-wrap" style="justify-content: center">
-            <a href="pricing.html" class="btn-relay btn-relay-primary btn-relay-lg">Start free trial</a>
-            <a href="features.html" class="btn-relay btn-relay-secondary btn-relay-lg">Explore features</a>
+      <section class="border-t border-relay bg-relay-alt py-16">
+        <div class="mx-auto max-w-4xl px-6 text-center">
+          <h2 class="text-3xl font-bold tracking-tight">Ready to retire your glue code?</h2>
+          <p class="mt-2 text-relay-muted">Launch your first workflow in under five minutes. No credit card required.</p>
+          <div class="mt-7 flex flex-wrap justify-center gap-3">
+            <a href="pricing.html" class="relay-btn relay-btn-primary h-11 px-6">Start free trial</a>
+            <a href="features.html" class="relay-btn h-11 px-6">Explore features</a>
           </div>
         </div>
       </section>
     </main>
 
-    <footer class="relay-footer">
-      <div class="relay-container">
-        <div class="relay-footer-grid">
-          <div>
-            <a href="index.html" class="relay-logo">
-              <span class="relay-logo-mark" aria-hidden="true">R</span>
-              <span>Relay</span>
-            </a>
-            <p class="mt-2 text-muted" style="font-size: 0.9rem; max-width: 18rem">
-              Reliable workflow automation for modern product and operations teams.
-            </p>
-          </div>
-          <div>
-            <div class="relay-footer-heading">Product</div>
-            <ul class="relay-footer-list">
-              <li><a href="features.html">Features</a></li>
-              <li><a href="pricing.html">Pricing</a></li>
-              <li><a href="customers.html">Customers</a></li>
-            </ul>
-          </div>
-          <div>
-            <div class="relay-footer-heading">Company</div>
-            <ul class="relay-footer-list">
-              <li><a href="customers.html">Case studies</a></li>
-              <li><a href="contact.html">Contact sales</a></li>
-            </ul>
-          </div>
-          <div>
-            <div class="relay-footer-heading">Trust</div>
-            <ul class="relay-footer-list">
-              <li><a href="features.html#security">Security</a></li>
-              <li><a href="pricing.html#faq">FAQ</a></li>
-            </ul>
-          </div>
+    <footer class="border-t border-relay bg-relay-surface py-10">
+      <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-6 text-sm text-relay-muted">
+        <span class="font-bold">Relay</span>
+        <div class="flex flex-wrap gap-6">
+          <a href="features.html" class="hover:underline">Features</a>
+          <a href="pricing.html" class="hover:underline">Pricing</a>
+          <a href="customers.html" class="hover:underline">Customers</a>
+          <a href="contact.html" class="hover:underline">Contact</a>
         </div>
-        <div class="relay-footer-bottom">
-          <span>&copy; 2026 Relay Software Inc.</span>
-          <span>Built with @brishstack/css</span>
-        </div>
+        <span class="text-xs">&copy; 2026 Relay Software Inc.</span>
       </div>
     </footer>
 
