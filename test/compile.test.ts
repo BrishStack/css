@@ -534,4 +534,41 @@ describe('M3 directives and suggestions', () => {
       'Unknown class "blockk" (did you mean "block"?)',
     ]);
   });
+
+  it('supports unified @base, @components (flat for iOS 16.4), @utilities and @variants blocks', () => {
+    const css = `
+      ${IMPORT}
+      @base {
+        body { font-family: var(--font-sans); }
+      }
+      @components {
+        .chip-brand {
+          padding: 4px 12px;
+          &:hover { opacity: 0.9; }
+        }
+        BadName { color: red; }
+      }
+      @utilities {
+        .content-auto { content-visibility: auto; }
+        BadUtil { color: blue; }
+      }
+      @variants {
+        hocus (&:hover, &:focus-visible);
+        123bad (&:active);
+      }
+    `;
+    const r = run(['chip-brand', 'content-auto', 'hocus:content-auto', 'content-auto!'], css);
+    expect(r.classes).toEqual(['chip-brand', 'content-auto', 'content-auto!', 'hocus:content-auto']);
+    expect(r.css).toContain('body {');
+    expect(r.css).toContain('.chip-brand {');
+    expect(r.css).toContain('.chip-brand:hover {');
+    expect(r.css).not.toContain('&:hover');
+    expect(r.css).toContain('content-visibility: auto !important;');
+    expect(r.css).toContain('.hocus\\:content-auto:hover, .hocus\\:content-auto:focus-visible');
+    expect(r.warnings).toEqual([
+      'Invalid @components rule "BadName"',
+      'Invalid @utilities rule "BadUtil"',
+      'Invalid @variants rule "123bad (&:active)"',
+    ]);
+  });
 });

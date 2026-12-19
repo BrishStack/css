@@ -21,6 +21,7 @@ export interface Config {
   prefix: string | null;
   sources: string[];
   theme: [string, string][];
+  base: string[];
   utilities: [string, [string, string][]][];
   components: [string, ComponentRuleInput[]][];
   variants: [string, string][];
@@ -181,6 +182,7 @@ export function readConfig(css: string): Config {
     prefix: null,
     sources: [],
     theme: [],
+    base: [],
     utilities: [],
     components: [],
     variants: [],
@@ -206,6 +208,26 @@ export function readConfig(css: string): Config {
       const unquoted = (raw[0] === '"' || raw[0] === "'") && raw.at(-1) === raw[0] ? raw.slice(1, -1) : raw;
       if (unquoted) config.sources.push(unquoted);
       else config.warnings.push('Invalid @source path');
+    } else if (name === '@base' && s.block !== null) {
+      config.base.push(s.block);
+    } else if (name === '@components' && s.block !== null) {
+      for (const child of scan(s.block)) {
+        const cmp = child.block !== null && child.prelude.startsWith('.') ? child.prelude.slice(1).trim() : '';
+        if (CUSTOM_NAME.test(cmp)) config.components.push([cmp, parseComponentRules(child.block!)]);
+        else config.warnings.push(`Invalid @components rule "${child.prelude}"`);
+      }
+    } else if (name === '@utilities' && s.block !== null) {
+      for (const child of scan(s.block)) {
+        const u = child.block !== null && child.prelude.startsWith('.') ? child.prelude.slice(1).trim() : '';
+        if (CUSTOM_NAME.test(u)) config.utilities.push([u, declarations(child.block!)]);
+        else config.warnings.push(`Invalid @utilities rule "${child.prelude}"`);
+      }
+    } else if (name === '@variants' && s.block !== null) {
+      for (const child of scan(s.block)) {
+        const m = child.block === null ? /^(\S+)\s*\((.+)\)$/.exec(child.prelude) : null;
+        if (m && CUSTOM_NAME.test(m[1] as string)) config.variants.push([m[1] as string, (m[2] as string).trim()]);
+        else config.warnings.push(`Invalid @variants rule "${child.prelude}"`);
+      }
     } else if (name === '@utility' && s.block !== null) {
       const u = s.prelude.slice(8).trim();
       if (CUSTOM_NAME.test(u)) config.utilities.push([u, declarations(s.block)]);

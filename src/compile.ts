@@ -251,11 +251,13 @@ export function compile(css: string, options: CompileOptions = {}): CompileResul
   const keyframes = Object.entries(KEYFRAMES)
     .filter(([name]) => new RegExp(`\\b${name}\\b`).test(animText))
     .map(([, block]) => block);
+  const customBase = config.base.length ? config.base.flatMap(toBlocks) : [];
   const layers: Block[] = [
     {
       head: '@layer bs.base',
       children: [
         ...PREFLIGHT,
+        ...customBase,
         ...registrations,
         { head: NO_PROPERTY, children: [{ head: '*, ::before, ::after, ::backdrop', declarations: fallback }] },
       ],
