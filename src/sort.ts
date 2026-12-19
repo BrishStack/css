@@ -3,6 +3,8 @@
  * renamed): shorthands before their longhands, so `p-4 px-2` lets `px-2` win.
  */
 const PROPERTY_ORDER = [
+  'container-type',
+  'pointer-events',
   'visibility',
   'position',
   'inset',
@@ -41,6 +43,7 @@ const PROPERTY_ORDER = [
   'margin-left',
   'box-sizing',
   'display',
+  'field-sizing',
   'aspect-ratio',
   'height',
   'max-height',
@@ -53,6 +56,7 @@ const PROPERTY_ORDER = [
   'flex-grow',
   'flex-basis',
   'table-layout',
+  'caption-side',
   'border-collapse',
   'border-spacing',
   'transform-origin',
@@ -71,7 +75,14 @@ const PROPERTY_ORDER = [
   '--bs-skew-x',
   '--bs-skew-y',
   'transform',
+  'zoom',
   'animation',
+  'cursor',
+  'touch-action',
+  '--bs-pan-x',
+  '--bs-pan-y',
+  '--bs-pinch-zoom',
+  'resize',
   'scroll-snap-type',
   '--bs-scroll-snap-strictness',
   'scroll-snap-align',
@@ -98,9 +109,13 @@ const PROPERTY_ORDER = [
   'scroll-padding-right',
   'scroll-padding-bottom',
   'scroll-padding-left',
+  'scrollbar-width',
+  'scrollbar-color',
+  'scrollbar-gutter',
   'list-style-position',
   'list-style-type',
   'list-style-image',
+  'appearance',
   'columns',
   'break-before',
   'break-inside',
@@ -137,6 +152,7 @@ const PROPERTY_ORDER = [
   'overscroll-behavior',
   'overscroll-behavior-x',
   'overscroll-behavior-y',
+  'scroll-behavior',
   'border-radius',
   'border-start-start-radius',
   'border-start-end-radius',
@@ -190,6 +206,47 @@ const PROPERTY_ORDER = [
   '--bs-gradient-via-position',
   '--bs-gradient-to',
   '--bs-gradient-to-position',
+  'mask-image',
+  '--bs-mask-top',
+  '--bs-mask-top-from-color',
+  '--bs-mask-top-from-position',
+  '--bs-mask-top-to-color',
+  '--bs-mask-top-to-position',
+  '--bs-mask-right',
+  '--bs-mask-right-from-color',
+  '--bs-mask-right-from-position',
+  '--bs-mask-right-to-color',
+  '--bs-mask-right-to-position',
+  '--bs-mask-bottom',
+  '--bs-mask-bottom-from-color',
+  '--bs-mask-bottom-from-position',
+  '--bs-mask-bottom-to-color',
+  '--bs-mask-bottom-to-position',
+  '--bs-mask-left',
+  '--bs-mask-left-from-color',
+  '--bs-mask-left-from-position',
+  '--bs-mask-left-to-color',
+  '--bs-mask-left-to-position',
+  '--bs-mask-linear',
+  '--bs-mask-linear-position',
+  '--bs-mask-linear-from-color',
+  '--bs-mask-linear-from-position',
+  '--bs-mask-linear-to-color',
+  '--bs-mask-linear-to-position',
+  '--bs-mask-radial',
+  '--bs-mask-radial-shape',
+  '--bs-mask-radial-size',
+  '--bs-mask-radial-position',
+  '--bs-mask-radial-from-color',
+  '--bs-mask-radial-from-position',
+  '--bs-mask-radial-to-color',
+  '--bs-mask-radial-to-position',
+  '--bs-mask-conic',
+  '--bs-mask-conic-position',
+  '--bs-mask-conic-from-color',
+  '--bs-mask-conic-from-position',
+  '--bs-mask-conic-to-color',
+  '--bs-mask-conic-to-position',
   'box-decoration-break',
   'background-size',
   'background-attachment',
@@ -197,6 +254,14 @@ const PROPERTY_ORDER = [
   'background-position',
   'background-repeat',
   'background-origin',
+  'mask-composite',
+  'mask-mode',
+  'mask-type',
+  'mask-size',
+  'mask-clip',
+  'mask-position',
+  'mask-repeat',
+  'mask-origin',
   'fill',
   'stroke',
   'stroke-width',
@@ -242,6 +307,7 @@ const PROPERTY_ORDER = [
   'placeholder-color',
   'caret-color',
   'accent-color',
+  'color-scheme',
   'opacity',
   'background-blend-mode',
   'mix-blend-mode',
@@ -286,7 +352,9 @@ const PROPERTY_ORDER = [
   'transition-duration',
   'transition-timing-function',
   'will-change',
+  'contain',
   'content',
+  'forced-color-adjust',
 ];
 const INDEX = new Map(PROPERTY_ORDER.map((p, i) => [p, i]));
 
@@ -302,14 +370,14 @@ interface Key extends SortKey {
   order: number[];
 }
 
-/** Tailwind's sort key: the sorted, distinct indexes of the listed properties. */
+/** Tailwind's sort key: the sorted indexes of the listed properties. */
 export const sortKey = <T extends SortKey>(k: T): T & Key => {
-  const order = new Set<number>();
+  const order: number[] = [];
   for (const p of k.properties) {
     const i = INDEX.get(p);
-    if (i !== undefined) order.add(i);
+    if (i !== undefined) order.push(i);
   }
-  return { ...k, order: [...order].sort((a, b) => a - b) };
+  return { ...k, order: order.sort((a, b) => a - b) };
 };
 
 /** Tailwind's name order: runs of digits compare as numbers. */

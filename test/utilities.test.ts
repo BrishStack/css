@@ -169,7 +169,16 @@ const edges =
   contrast-foo saturate-foo invert-foo sepia-foo backdrop-blur-foo drop-shadow-none/50 drop-shadow-sm/25
   drop-shadow-[var(--x)] blur hue-rotate drop-shadow drop-shadow-(--x) drop-shadow-red-500/foo
   drop-shadow-[0_1px_1px_rgba(0,0,0,0.5)] drop-shadow-[0_1px_1px_rgb(255,0,0)]
-  drop-shadow-[0_1px_1px_rgba(0,0,0,0.5),0_2px_2px_rgb(1,2,3)]`.split(/\s+/);
+  drop-shadow-[0_1px_1px_rgba(0,0,0,0.5),0_2px_2px_rgb(1,2,3)] cursor-[pointer] cursor-foo zoom-[1.5] zoom-foo
+  scrollbar-thumb-foo scrollbar-track-[red] touch-pan-x-4 touch-pan-y-4 touch-pinch-zoom-4 contain-size-4
+  contain-layout-4 contain-paint-4 contain-style-4 inset-shadow inset-shadow-[inset_0_1px_1px_red]
+  inset-shadow-[inset_0_1px_1px_red]/50 inset-shadow-red-500/50 inset-shadow-sm/25 inset-shadow-none/50
+  inset-shadow-foo mask-t-from-4 mask-t-from-red-500 mask-t-from-[10px] mask-t-from-[red] -mask-t-from-50%
+  mask-t-from-foo mask-linear-45 -mask-linear-45 mask-linear-[45deg] mask-linear-foo mask-linear-from-red-500
+  mask-linear-from-foo mask-radial-[circle] mask-radial-foo mask-radial-from-red-500 mask-radial-from-foo
+  mask-conic-45 -mask-conic-45 mask-conic-[45deg] mask-conic-foo mask-conic-from-red-500 mask-conic-from-foo`.split(
+    /\s+/,
+  );
 
 describe('parity with Tailwind 4.3.5', () => {
   const classes = [...new Set([...registry.list(), ...edges])];

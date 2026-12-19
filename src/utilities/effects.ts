@@ -164,4 +164,49 @@ export function effects(r: Registry): void {
       atProperties: () => ['--bs-text-shadow-color', '--bs-text-shadow-alpha'],
     },
   );
+
+  // Like `shadow`, targeting `--bs-inset-shadow` and `--bs-inset-shadow-color`.
+  r.functionalUtility(
+    'inset-shadow',
+    (c, theme) => {
+      const v = c.value;
+      const m = c.modifier;
+      const alpha = alphaOf(m);
+      if (!v) return null;
+      let shadow: string | undefined;
+      if (v.kind === 'arbitrary') {
+        if (!isShadowColour(v)) shadow = v.value;
+      } else if (v.value === 'none' || v.value === 'inherit' || v.value === 'initial') {
+        if (m) return null;
+        return v.value === 'none'
+          ? [
+              ['--bs-inset-shadow', 'inset 0 0 #0000'],
+              ['box-shadow', BOX_SHADOW],
+            ]
+          : [['--bs-inset-shadow-color', v.value]];
+      } else shadow = theme.resolveValue(['--inset-shadow'], v.value);
+      if (shadow === undefined) {
+        const out = color(c, theme);
+        return out
+          ? [['--bs-inset-shadow-color', `color-mix(in oklab, ${out} var(--bs-inset-shadow-alpha), transparent)`]]
+          : null;
+      }
+      if (!shadow || (m && !alpha)) return null;
+      return [
+        ...(alpha ? [['--bs-inset-shadow-alpha', alpha] as [string, string]] : []),
+        [
+          '--bs-inset-shadow',
+          shadow === '0 0 #0000' || shadow === 'none'
+            ? shadow
+            : `${v.kind === 'arbitrary' ? 'inset ' : ''}${colorable(shadow, alpha ?? undefined, '--bs-inset-shadow-color')}`,
+        ],
+        ['box-shadow', BOX_SHADOW],
+      ];
+    },
+    {
+      modifier: true,
+      values: ['none', 'inherit', 'initial', ...keys('--inset-shadow'), 'black', 'red-500', 'current'],
+      atProperties: SHADOW_GROUP,
+    },
+  );
 }

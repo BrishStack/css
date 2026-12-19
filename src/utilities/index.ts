@@ -7,7 +7,9 @@ import { effects } from './effects.js';
 import { filters } from './filters.js';
 import { flexbox } from './flexbox.js';
 import { grid } from './grid.js';
+import { interactivity } from './interactivity.js';
 import { layout } from './layout.js';
+import { masks } from './masks.js';
 import { motion } from './motion.js';
 import { sizing } from './sizing.js';
 import { spacing } from './spacing.js';
@@ -29,6 +31,8 @@ export function createRegistry(): Registry {
     edges,
     effects,
     filters,
+    interactivity,
+    masks,
     motion,
   ])
     family(r);
