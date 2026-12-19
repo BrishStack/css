@@ -6,18 +6,21 @@
 
 | Module | Job |
 |---|---|
-| `config.ts` | Reads the input: the entry `@import`, `@theme` blocks, other statements, kept as written |
-| `theme/*` | The default theme and palette, and the `Theme` that tracks which variables are used |
+| `config.ts` | Reads the input: `@import`, `@theme` (including scoped `@theme dark` / `@theme [selector]`), `@base`, `@components`, `@utilities`, `@variants`, legacy single-item directives, `@prefix`, `@source`, and warnings |
+| `theme/*` | The default theme and palette (including `mauve`, `mist`, `olive`, `taupe`), and the `Theme` that tracks which variables are used |
 | `parse.ts` | Splits a candidate into variants, root, value, modifier, `!` and `-` |
 | `registry.ts`, `utilities/*` | Maps a root and value to declarations; one file per utility family |
 | `variants.ts` | Wraps a rule in a selector or at-rule for each variant, and gives each variant an order |
 | `sort.ts` | Orders the rules |
 | `compile.ts` | Drives the steps above for each candidate, and collects `@property` rules and warnings |
-| `emit.ts` | Prints the blocks, minified or not |
+| `emit.ts` | Prints the blocks, minified or not (flat CSS output compatible with iOS 16.4) |
+| `cli.ts` | `bscss` CLI (`build`, `list`, `--watch`, `--minify`) with config warnings printed to `stderr` |
+| `vite.ts` | Vite plugin with HMR (default dev server port `2747`) |
+| `runtime.ts` | Safe browser runtime (`adoptedStyleSheets`, `MutationObserver`, `darkMode: 'class' \| 'media'`, URL allow-list) |
 
 ## Layers
 
-Output is in four layers, declared first: `bs.base, bs.theme, bs.components, bs.utilities`. Base holds the preflight, theme holds only the variables the classes used, and utilities holds the rules. `bs.components` is declared and empty, so your own CSS can sit there. `@property` rules sit in the base layer; used `@keyframes` (from `KEYFRAMES` in `src/utilities/motion.ts`) are emitted once each at the top level after the layers.
+Output is in four layers, declared first: `bs.base, bs.theme, bs.components, bs.utilities`. `bs.base` holds the preflight plus user `@base` rules, `bs.theme` holds only the variables the classes used plus scoped `@theme` overrides (such as `@theme dark` → `.dark`), `bs.components` holds the 50+ built-in components plus user `@components`/`@component` rules (with nested `&:pseudo` rules flattened for iOS 16.4), and `bs.utilities` holds the utility rules. `@property` rules sit in the base layer; used `@keyframes` (from `KEYFRAMES` in `src/utilities/motion.ts`) are emitted once each at the top level after the layers.
 
 ## Sort order
 

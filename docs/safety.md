@@ -27,7 +27,9 @@ In `@brishstack/css/runtime`, `isUrlAllowed()` rejects **every** candidate conta
 
 ## Threat model & honest limitations
 - **What this protects against:** CSS rule/declaration breakout via hostile class names, unexpected external resource fetches (`url()`) from untrusted classes in the runtime, ReDoS/exponential parser blowups, and unbounded class-cache growth.
-- **What this does NOT protect against:** untrusted raw CSS input passed directly into `compile(css, ...)`, `@theme`, `@utility`, `@component`, or unescaped HTML/JS injection (XSS). Always sanitize HTML separately and treat stylesheet source files as trusted code.
+- **What this does NOT protect against:** untrusted raw CSS input passed directly into `compile(css, ...)`, `@theme`, `@base`, `@components`, `@utilities`, `@variants`, or unescaped HTML/JS injection (XSS). Always sanitize HTML separately and treat stylesheet source files as trusted code.
+- **Invalid `@components` rules:** `@components` accepts single plain class selectors with nested `&:pseudo` rules. Invalid selectors (comma lists, separate `:hover` rules, descendant selectors, nested `@media`) are skipped and reported as warnings on `stderr` by the `bscss` CLI.
+- **Runtime `darkMode`:** `startRuntime({ darkMode: 'class' })` only appends `@custom-variant dark (&:where(.dark, .dark *));` into the trusted base stylesheet when no `dark` variant is already declared.
 - **Unlayered CSS precedence:** built-in component classes use bare names (`.btn`, `.card`) inside `@layer bs.components`. Unlayered page CSS overrides our layers by design without warnings.
 
 ## Reproducing the safety tests

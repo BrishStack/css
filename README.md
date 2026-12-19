@@ -10,11 +10,11 @@ Milestone 10 of 10. All milestones implemented and verified locally. Not yet pub
 |---|---|
 | Vocabulary | All 171 Tailwind 4.3.5 utility families (**23,286 / 23,286 classes, 100.0%**, including `mauve`, `mist`, `olive`, and `taupe`) |
 | Variants | All 88 Tailwind variants (`group-*`/`peer-*` named, `not-*`, `in-*`, `has-*`, `aria-*`, `data-*`, `nth-*`, `supports-*`, `@container`, arbitrary variants), validated & fuzzed |
-| Components & merging | 50+ bare-name components in `@layer bs.components`, `@component` (with flat `&:pseudo` rules), `bx()` conflict-resolving merger, typed `variants()` (`@brishstack/css/merge`) |
-| Directives & base | Complete preflight, `@theme`, `@keyframes`, `@utility`, `@component`, `@custom-variant`/`@variant`, `@prefix`, `@source`, typo suggestions |
+| Components & merging | 50+ bare-name components in `@layer bs.components`, unified block directives (`@base`, `@components`, `@utilities`, `@variants`) plus legacy `@component`/`@utility`/`@custom-variant`, flat `&:pseudo` output for iOS 16.4, `bx()` conflict-resolving merger, typed `variants()` (`@brishstack/css/merge`) |
+| Directives & base | Complete preflight, `@theme` (including scoped `@theme dark` / `@theme [selector]`), `@keyframes`, `@base`, `@components`, `@utilities`, `@variants`, `@prefix`, `@source`, typo suggestions |
 | Typed tokens | `src/theme/tokens.d.ts`, `generateTokensDts()`, `tokenNames()`, `tokenVar()` (`@brishstack/css/tokens`, `npm run tokens`) |
-| Build tools | `bscss` CLI (`build`/`list`/`--watch`/`--minify`), `scanText()`/`scanTexts()`, per-candidate cached `createEngine()`, `@brishstack/css/vite` plugin with HMR |
-| Safe runtime | `@brishstack/css/runtime`: `adoptedStyleSheets`, sync initial pass, `MutationObserver`, server warm-up, `url()` blocked by default with `allowedUrls`, bounded `maxClasses`/`maxClassLength` |
+| Build tools | `bscss` CLI (`build`/`list`/`--watch`/`--minify`, config warnings on `stderr`), `scanText()`/`scanTexts()`, per-candidate cached `createEngine()`, `@brishstack/css/vite` plugin with HMR (default port `2747`) |
+| Safe runtime | `@brishstack/css/runtime`: `adoptedStyleSheets`, sync initial pass, `MutationObserver`, server warm-up, `darkMode: 'class' \| 'media'`, `url()` blocked by default with `allowedUrls`, bounded `maxClasses`/`maxClassLength` |
 | Editor tooling | `@brishstack/css/tooling` (`sortClasses`, `getCompletions`, `getHover`, `getDiagnostics`), `@brishstack/css/prettier` (`sortMarkupClasses`, `prettierPlugin`) |
 
 ## Quick example
@@ -87,7 +87,7 @@ Measured against Tailwind 4.3.5 on Apple M1, Node v26.15.0 (3 warm-ups, 15 runs 
 
 ### Safety & tests
 
-- **Node tests:** 21 / 21 files, **327 / 327 passed**.
+- **Node tests:** 21 / 21 files, **330 / 330 passed**.
 - **Coverage:** **98.10% statements / 95.10% branches / 100% functions / 99.80% lines**.
 - **Browser tests:** Chromium, Firefox, and WebKit (`runtime.test.ts`, `layers.test.ts`, `selectors.test.ts` — 54 / 54 passed; full 21,042-class `parity.test.ts` passed across all 3 browsers).
 - **Fuzzing:** 20,000 seeded hostile candidates in `test/fuzz.test.ts` plus linear-time hostile-input tests in `test/compile.test.ts`.
@@ -130,6 +130,7 @@ startRuntime({ darkMode: 'class' });
 
 ## More
 
+- [examples/README.md](examples/README.md): 11 pure HTML multi-page examples (`bscss` CLI and no-build runtime).
 - [docs/safety.md](docs/safety.md): threat model, URL allow-list, fuzzing, and limitations.
 - [docs/engine.md](docs/engine.md): the pipeline, and how to add a utility.
 - [bench/README.md](bench/README.md): benchmark methodology and figures.
