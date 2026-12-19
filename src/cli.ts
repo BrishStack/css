@@ -96,7 +96,8 @@ export function runCli(argv: string[], cwd = process.cwd()): CliResult {
       ...contentDirs.map((d) => resolve(cwd, d)),
       ...cfg.sources.map((s) => resolve(dirname(fullInput), s)),
     ];
-    const scanRoots = roots.length > 0 ? roots : [dirname(fullInput)];
+    const defaultRoot = fullInput.startsWith(resolve(cwd)) ? resolve(cwd) : dirname(fullInput);
+    const scanRoots = roots.length > 0 ? roots : [defaultRoot];
     const engine = createEngine(inputCss);
 
     const buildOnce = (): string => {

@@ -33,7 +33,13 @@
         "noNonNullAssertion": "off"
       },
       "suspicious": {
-        "noAssignInExpressions": "off"
+        "noAssignInExpressions": "off",
+        "noUnknownAtRules": {
+          "level": "error",
+          "options": {
+            "ignore": ["base", "components", "utilities", "variants"]
+          }
+        }
       }
     }
   },

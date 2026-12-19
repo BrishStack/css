@@ -1,0 +1,12 @@
+{
+  "name": "@brishstack/css-example-portfolio",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node ../../dist/cli.js build src/app.css -o dist/app.css --minify",
+    "build:dev": "node ../../dist/cli.js build src/app.css -o dist/app.css",
+    "watch": "node ../../dist/cli.js build src/app.css -o dist/app.css --watch",
+    "start": "node serve.mjs"
+  }
+}

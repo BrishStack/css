@@ -1,0 +1,32 @@
+import { existsSync, readFileSync } from 'node:fs';
+import { createServer } from 'node:http';
+import { extname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = resolve(fileURLToPath(new URL('.', import.meta.url)));
+const port = Number(process.env.PORT ?? 4173);
+
+const TYPES = {
+  '.html': 'text/html; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.js': 'text/javascript; charset=utf-8',
+  '.svg': 'image/svg+xml',
+  '.json': 'application/json; charset=utf-8',
+};
+
+const server = createServer((req, res) => {
+  const urlPath = (req.url ?? '/').split('?')[0];
+  const file = resolve(root, urlPath === '/' ? 'index.html' : urlPath.slice(1));
+  if (!file.startsWith(root) || !existsSync(file)) {
+    res.writeHead(404);
+    res.end('Not found');
+    return;
+  }
+  const type = TYPES[extname(file)] ?? 'application/octet-stream';
+  res.writeHead(200, { 'content-type': type });
+  res.end(readFileSync(file));
+});
+
+server.listen(port, () => {
+  console.log(`Portfolio example running at http://localhost:${port}/`);
+});
