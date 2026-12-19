@@ -4,9 +4,19 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Getting Started — Field Manual</title>
+    <script>
+      try {
+        const t = localStorage.getItem('field_manual_theme_v1');
+        if (t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.classList.add('dark');
+        }
+      } catch {}
+    </script>
+    <link rel="stylesheet" href="styles/theme.css" />
     <script type="module">
       import { startRuntime } from '/@brishstack/css/runtime.js';
       startRuntime();
+      document.documentElement.classList.add('bs-ready');
     </script>
   </head>
   <body class="min-h-screen bg-white font-sans text-neutral-900 antialiased dark:bg-neutral-950 dark:text-neutral-100">
@@ -78,7 +88,7 @@
 &lt;/script&gt;</pre>
           </div>
 
-          <div class="rounded-xl border border-blue-200 bg-blue-50 p-4 text-sm text-blue-950 dark:border-blue-900 dark:bg-blue-950/40 dark:text-blue-200">
+          <div class="rounded-xl border border-blue-200 bg-blue-50 p-4 text-sm text-blue-950">
             <strong>Tip:</strong> Start with the no-build runtime when prototyping docs or internal tools, then switch to <code>bscss --minify</code> for maximum production cacheability.
           </div>
 

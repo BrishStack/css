@@ -4,9 +4,19 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>FAQ — Field Manual</title>
+    <script>
+      try {
+        const t = localStorage.getItem('field_manual_theme_v1');
+        if (t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.classList.add('dark');
+        }
+      } catch {}
+    </script>
+    <link rel="stylesheet" href="styles/theme.css" />
     <script type="module">
       import { startRuntime } from '/@brishstack/css/runtime.js';
       startRuntime();
+      document.documentElement.classList.add('bs-ready');
     </script>
   </head>
   <body class="min-h-screen bg-white font-sans text-neutral-900 antialiased dark:bg-neutral-950 dark:text-neutral-100">
