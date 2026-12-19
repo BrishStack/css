@@ -107,6 +107,27 @@ npm run tokens                   # regenerate src/theme/tokens.d.ts
 npm run vocabulary               # Tailwind 4.3.5 coverage report
 ```
 
+## Authoring & runtime notes
+
+- **`@components` selectors:** `@components` accepts single plain class selectors (e.g. `.card { ... }`) with nested `&:hover`, `&:focus`, `&.is-active`, etc. (flattened automatically for iOS 16.4 Safari). Put element/descendant rules (like `.table th`, `.table td`, or `.a, .b`) in `@base` and media queries at top level. Invalid `@components` rules are reported as warnings on `stderr` by `bscss`.
+- **Class-based dark mode in the browser runtime:** By default, `dark:*` follows `@media (prefers-color-scheme: dark)`. Pass `darkMode: 'class'` to switch to the `.dark` class selector:
+
+```js
+import { startRuntime } from '@brishstack/css/runtime';
+startRuntime({ darkMode: 'class' });
+```
+
+- **Preventing FOUC with the no-build runtime:** Because `<script type="module">` is deferred, add a tiny inline `<style>` before your theme script and add `bs-ready` after `startRuntime()` finishes:
+
+```html
+<style>html{background:#fff;color-scheme:light}html.dark{background:#0a0a0a;color-scheme:dark}html:not(.bs-ready) body{visibility:hidden}</style>
+<script type="module">
+  import { startRuntime } from './dist/runtime.js';
+  startRuntime({ darkMode: 'class' });
+  requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.add('bs-ready')));
+</script>
+```
+
 ## More
 
 - [docs/safety.md](docs/safety.md): threat model, URL allow-list, fuzzing, and limitations.
