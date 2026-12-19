@@ -48,10 +48,9 @@
     font-size: 0.875rem;
     color: oklch(0.72 0.01 260);
     transition: color 150ms ease;
-  }
-
-  .kestrel-nav-link:hover {
-    color: oklch(0.97 0.004 260);
+    &:hover {
+      color: oklch(0.97 0.004 260);
+    }
   }
 
   .kestrel-nav-link-active {
@@ -88,10 +87,9 @@
       transform 150ms ease;
     cursor: pointer;
     border: 0;
-  }
-
-  .kestrel-btn-primary:hover {
-    background-color: var(--color-accent-bright);
+    &:hover {
+      background-color: var(--color-accent-bright);
+    }
   }
 
   .kestrel-btn-ghost {
@@ -110,11 +108,10 @@
       border-color 150ms ease,
       background-color 150ms ease;
     cursor: pointer;
-  }
-
-  .kestrel-btn-ghost:hover {
-    border-color: oklch(1 0 0 / 0.3);
-    background-color: oklch(1 0 0 / 0.07);
+    &:hover {
+      border-color: oklch(1 0 0 / 0.3);
+      background-color: oklch(1 0 0 / 0.07);
+    }
   }
 
   .kestrel-card {
@@ -123,10 +120,9 @@
     background-color: var(--color-surface);
     padding: 1.5rem;
     transition: border-color 180ms ease;
-  }
-
-  .kestrel-card:hover {
-    border-color: oklch(1 0 0 / 0.2);
+    &:hover {
+      border-color: oklch(1 0 0 / 0.2);
+    }
   }
 
   .kestrel-code-panel {
@@ -163,11 +159,10 @@
     transition:
       border-color 150ms ease,
       color 150ms ease;
-  }
-
-  .kestrel-copy-btn:hover {
-    border-color: var(--color-accent);
-    color: var(--color-accent-bright);
+    &:hover {
+      border-color: var(--color-accent);
+      color: var(--color-accent-bright);
+    }
   }
 
   .kestrel-input {
@@ -177,10 +172,9 @@
     padding: 0.625rem 1.25rem;
     font-size: 0.875rem;
     color: oklch(0.96 0.004 260);
-  }
-
-  .kestrel-input::placeholder {
-    color: oklch(0.55 0.01 260);
+    &::placeholder {
+      color: oklch(0.55 0.01 260);
+    }
   }
 
   .kestrel-tab {
@@ -195,10 +189,9 @@
     transition:
       color 150ms ease,
       border-color 150ms ease;
-  }
-
-  .kestrel-tab:hover {
-    color: oklch(0.92 0.006 260);
+    &:hover {
+      color: oklch(0.92 0.006 260);
+    }
   }
 
   .kestrel-tab-active {
@@ -215,11 +208,10 @@
     color: oklch(0.72 0.01 260);
     cursor: pointer;
     transition: all 150ms ease;
-  }
-
-  .kestrel-filter-btn:hover {
-    border-color: var(--color-hairline-strong);
-    color: oklch(0.95 0.004 260);
+    &:hover {
+      border-color: var(--color-hairline-strong);
+      color: oklch(0.95 0.004 260);
+    }
   }
 
   .kestrel-filter-btn-active {
@@ -247,29 +239,45 @@
     font-size: 0.875rem;
   }
 
-  .kestrel-table th {
-    border-bottom: 1px solid var(--color-hairline-strong);
-    padding: 0.75rem 1rem;
-    text-align: left;
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    font-weight: 500;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: oklch(0.65 0.01 260);
-  }
-
-  .kestrel-table td {
-    border-bottom: 1px solid var(--color-hairline);
-    padding: 0.875rem 1rem;
-    vertical-align: top;
-    color: oklch(0.84 0.008 260);
-  }
-
   .kestrel-range {
     width: 100%;
     accent-color: var(--color-accent);
     cursor: pointer;
+  }
+}
+
+@base {
+  .kestrel-table th {
+    border-bottom: 1px solid var(--color-hairline-strong);
+    background-color: oklch(1 0 0 / 0.03);
+    padding: 0.85rem 1.15rem;
+    text-align: left;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: oklch(0.68 0.01 260);
+    white-space: nowrap;
+  }
+
+  .kestrel-table td {
+    border-bottom: 1px solid var(--color-hairline);
+    padding: 0.9rem 1.15rem;
+    vertical-align: middle;
+    color: oklch(0.86 0.008 260);
+  }
+
+  .kestrel-table tbody tr {
+    transition: background-color 120ms ease;
+  }
+
+  .kestrel-table tbody tr:hover {
+    background-color: oklch(1 0 0 / 0.025);
+  }
+
+  .kestrel-table tbody tr:last-child td {
+    border-bottom: 0;
   }
 }
 
