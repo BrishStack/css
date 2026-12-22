@@ -4,7 +4,7 @@ Tailwind's vocabulary, in one small TypeScript engine with zero dependencies: cl
 
 ## Status
 
-Milestone 10 of 10. All milestones implemented and verified locally. Not yet published.
+All ten milestones are implemented. While the version is `0.x`, a minor release may contain breaking changes, each listed in the changelog.
 
 | Area | What ships |
 |---|---|
@@ -16,6 +16,20 @@ Milestone 10 of 10. All milestones implemented and verified locally. Not yet pub
 | Build tools | `bscss` CLI (`build`/`list`/`--watch`/`--minify`, config warnings on `stderr`), `scanText()`/`scanTexts()`, per-candidate cached `createEngine()`, `@brishstack/css/vite` plugin with HMR (default port `2747`) |
 | Safe runtime | `@brishstack/css/runtime`: `adoptedStyleSheets`, sync initial pass, `MutationObserver`, server warm-up, `darkMode: 'class' \| 'media'`, `url()` blocked by default with `allowedUrls`, bounded `maxClasses`/`maxClassLength` |
 | Editor tooling | `@brishstack/css/tooling` (`sortClasses`, `getCompletions`, `getHover`, `getDiagnostics`), `@brishstack/css/prettier` (`sortMarkupClasses`, `prettierPlugin`) |
+
+## Install
+
+```sh
+npm install @brishstack/css
+```
+
+Write an `input.css` holding `@import "@brishstack/css";`, then build the classes your files use:
+
+```sh
+npx bscss build input.css -o out.css
+```
+
+With Vite, use the plugin from `@brishstack/css/vite` instead.
 
 ## Quick example
 
