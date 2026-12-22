@@ -1,9 +1,8 @@
 name: Release
 
 # Publishes to npm after CI has passed on main, when the package carries a version that is not on
-# npm yet. Versions are bumped by a maintainer running `npm run changeset -- version` (or
-# `npx changeset version`) and committing the result, so every commit stays authored and signed off
-# by a person. See docs/releasing.md.
+# npm yet. Versions are bumped by a maintainer running `npm run version-packages` and committing
+# the result, so every commit stays authored and signed off by a person. See docs/releasing.md.
 
 on:
   workflow_run:
@@ -39,11 +38,11 @@ jobs:
         run: npm install --global npm@latest
       - run: npm ci
       - run: npm run build
-      - run: npm pack --dry-run
+      - run: npm run check:packed
       - name: Publish the version if it is not on npm yet
         run: |
           if ls .changeset/*.md 2>/dev/null | grep -qv '/README.md$'; then
-            echo "Unreleased changesets are pending; run 'npx changeset version' first."
+            echo "Unreleased changesets are pending; run 'npm run version-packages' first."
             exit 0
           fi
           name="$(node -p "require('./package.json').name")"

@@ -41,6 +41,7 @@ jobs:
       - run: npm run build
         env:
           TSC: ${{ runner.temp }}/ts/node_modules/.bin/tsc
+      - run: npm run check:packed
 
   latest-toolchain:
     name: Latest npm (release toolchain)
@@ -55,6 +56,7 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build
+      - run: npm run check:packed
       - run: npm pack --dry-run
 
   browser:

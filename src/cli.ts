@@ -1,6 +1,16 @@
 #!/usr/bin/env node
-import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, watch, writeFileSync } from 'node:fs';
+import {
+  existsSync,
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+  realpathSync,
+  statSync,
+  watch,
+  writeFileSync,
+} from 'node:fs';
 import { dirname, extname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { componentNames } from './components.js';
 import { readConfig } from './config.js';
 import { createEngine } from './engine.js';
@@ -138,7 +148,10 @@ export function runCli(argv: string[], cwd = process.cwd()): CliResult {
 }
 
 /* v8 ignore start */
-const isDirect = process.argv[1]?.endsWith('cli.js');
+// npm runs the command through a link named `bscss`, so compare the file it leads to, not its name.
+const script = process.argv[1];
+const isDirect =
+  script !== undefined && existsSync(script) && realpathSync(script) === realpathSync(fileURLToPath(import.meta.url));
 if (isDirect) {
   const res = runCli(process.argv.slice(2));
   if (res.stdout) process.stdout.write(res.stdout);

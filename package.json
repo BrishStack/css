@@ -2,7 +2,16 @@
   "name": "@brishstack/css",
   "version": "0.0.0",
   "description": "A utility-first CSS engine",
+  "keywords": [
+    "brishstack",
+    "css",
+    "utility-css",
+    "tailwind",
+    "design-tokens",
+    "vite-plugin"
+  ],
   "license": "MIT",
+  "author": "BrishStack",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/BrishStack/css.git"
@@ -70,7 +79,13 @@
     "lint": "biome lint .",
     "format": "biome format --write .",
     "check": "biome check --error-on-warnings .",
-    "changeset": "changeset"
+    "check:packed": "node scripts/check-packed.mjs",
+    "changeset": "changeset",
+    "version-packages": "changeset version && npm install --package-lock-only"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.10",
