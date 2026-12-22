@@ -24,6 +24,8 @@ export const known: Record<string, string[]> = {
       .flatMap((c) => [c, `md:${c}`])
       .map((c) => [c, []]),
   ),
+  // Firefox on Linux has no font smoothing (-moz-osx-font-smoothing is macOS only): no effect in either system there.
+  ...Object.fromEntries(['antialiased', 'subpixel-antialiased'].flatMap((c) => [c, `md:${c}`]).map((c) => [c, []])),
   // Firefox does not report scrollbar-width changes in headless getComputedStyle.
   ...Object.fromEntries(
     ['scrollbar-auto', 'scrollbar-none', 'scrollbar-thin'].flatMap((c) => [c, `md:${c}`]).map((c) => [c, []]),
