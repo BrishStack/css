@@ -13,7 +13,7 @@ Every class name passes through `escapeClass()` before reaching CSS output. Char
 - Unmatched braces, semicolons, quotes, comments (`/* */`), and CSS escape breakouts are rejected.
 
 ### 3. URL allow-list (off by default in the runtime)
-In `@brishstack/css/runtime`, `isUrlAllowed()` rejects **every** candidate containing `url(...)` unless the caller explicitly configures `allowedUrls` (either a list of allowed prefixes or a predicate function). Even with an allow-list enabled, `javascript:`, `vbscript:`, empty, and malformed `url(...)` expressions are always rejected.
+In `@brishstack/css/runtime`, `isUrlAllowed()` rejects **every** candidate that can load a URL unless the caller explicitly configures `allowedUrls` (a list of allowed prefixes, or a predicate). That covers `url(...)`, `src(...)`, and the quoted strings of `image-set()`, `cross-fade()` and `image()`, which take a URL with no `url(`. A prefix entry matches the URL itself, or a prefix that ends at `/`, `?` or `#`: `https://cdn.example.com` allows `https://cdn.example.com/a.png` but not `https://cdn.example.com.evil.net/a.png`. Even with an allow-list enabled, `javascript:`, `vbscript:`, empty, and malformed expressions are always rejected.
 
 ### 4. Bounded memory & linear-time parsing
 - `startRuntime()` bounds distinct tracked classes with `maxClasses` (default `4096`) and single token length with `maxClassLength` (default `200`).

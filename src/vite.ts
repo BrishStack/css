@@ -24,7 +24,7 @@ export interface HotUpdateContext {
 export interface MinimalVitePlugin {
   name: string;
   enforce?: 'pre' | 'post';
-  config?(): { server: { port: number } };
+  config?(user: { server?: { port?: number } }): { server: { port: number } } | undefined;
   configResolved?(config: { command: string; mode: string }): void;
   transform(code: string, id: string): { code: string; map: null } | null;
   handleHotUpdate?(ctx: HotUpdateContext): Promise<unknown[] | undefined>;
@@ -42,7 +42,7 @@ const CSS_EXT = /\.css(?:\?|$)/i;
 export function brishstackCss(options: VitePluginOptions = {}): MinimalVitePlugin {
   const staticCandidates = [...(options.candidates ?? [])];
   const fileCandidates = new Map<string, Set<string>>();
-  const engines = new Map<string, ReturnType<typeof createEngine>>();
+  const engines = new Map<string, { code: string; engine: ReturnType<typeof createEngine> }>();
   let minify = options.minify ?? false;
 
   const allCandidates = (): Set<string> => {
@@ -56,8 +56,9 @@ export function brishstackCss(options: VitePluginOptions = {}): MinimalVitePlugi
   return {
     name: '@brishstack/css',
     enforce: 'pre',
-    config() {
-      return { server: { port: 2747 } };
+    config(user) {
+      // A default only: a port the user chose (in the config or with --port) wins.
+      return user.server?.port === undefined ? { server: { port: 2747 } } : undefined;
     },
     configResolved(config) {
       if (options.minify === undefined) {
@@ -70,12 +71,13 @@ export function brishstackCss(options: VitePluginOptions = {}): MinimalVitePlugi
       if (CSS_EXT.test(id)) {
         const cfg = readConfig(code);
         if (!cfg.imported) return null;
-        let engine = engines.get(id);
-        if (!engine) {
-          engine = createEngine(code);
-          engines.set(id, engine);
+        // Compiled again when the stylesheet itself was edited: its @theme and @utility blocks are part of the engine.
+        let entry = engines.get(id);
+        if (!entry || entry.code !== code) {
+          entry = { code, engine: createEngine(code) };
+          engines.set(id, entry);
         }
-        const { css } = engine.build(allCandidates(), { minify });
+        const { css } = entry.engine.build(allCandidates(), { minify });
         return { code: css, map: null };
       }
 

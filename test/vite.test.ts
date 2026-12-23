@@ -5,7 +5,7 @@ describe('brishstackCss() Vite plugin', () => {
   it('collects classes from transformed modules and compiles @brishstack/css stylesheets', () => {
     const plugin = brishstackCss();
     expect(plugin.name).toBe('@brishstack/css');
-    expect(plugin.config?.()).toEqual({ server: { port: 2747 } });
+    expect(plugin.config?.({})).toEqual({ server: { port: 2747 } });
     plugin.configResolved?.({ command: 'serve', mode: 'development' });
 
     expect(plugin.transform('<div class="flex p-4 bg-blue-500"></div>', '/app/src/App.tsx')).toBeNull();
@@ -19,6 +19,22 @@ describe('brishstackCss() Vite plugin', () => {
     expect(res?.code).toContain('.p-4');
     expect(res?.code).toContain('.bg-blue-500');
     expect(res?.map).toBeNull();
+  });
+
+  it('keeps a dev server port the user has set', () => {
+    const plugin = brishstackCss();
+    expect(plugin.config?.({ server: { port: 5555 } })).toBeUndefined();
+    expect(plugin.config?.({ server: {} })).toEqual({ server: { port: 2747 } });
+  });
+
+  it('compiles an edited stylesheet again, not the version it first saw', () => {
+    const plugin = brishstackCss({ minify: true });
+    plugin.transform('<p class="text-brand"></p>', '/app/src/App.tsx');
+    const first = plugin.transform('@import "@brishstack/css";\n@theme { --color-brand: #ff0000; }', '/app/src/s.css');
+    const second = plugin.transform('@import "@brishstack/css";\n@theme { --color-brand: #00ff00; }', '/app/src/s.css');
+    expect(first?.code).toContain('#ff0000');
+    expect(second?.code).toContain('#00ff00');
+    expect(second?.code).not.toContain('#ff0000');
   });
 
   it('minifies in production builds and supports explicit candidates', () => {

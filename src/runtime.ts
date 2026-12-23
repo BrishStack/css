@@ -34,27 +34,44 @@ export interface RuntimeHandle {
   destroy(): void;
 }
 
-const URL_FN_RE = /url\(\s*(?:"([^"]*)"|'([^']*)'|([^)]*))\s*\)/gi;
+const URL_FN_RE = /\b(?:url|src)\(\s*(?:"([^"]*)"|'([^']*)'|([^)]*))\s*\)/gi;
+// These take a URL as a bare string, with no `url(`: `image-set("https://...")`.
+const STRING_URL_FN_RE = /(?:-webkit-)?(?:image-set|cross-fade|image)\(/i;
+const QUOTED_RE = /"([^"]*)"|'([^']*)'/g;
+
+/** An entry matches the URL itself, or a prefix of it that ends at `/`, `?` or `#` (so `https://a.com` is not `https://a.com.evil.net`). */
+function matchesPrefix(raw: string, prefix: string): boolean {
+  if (raw === prefix) return true;
+  if (!raw.startsWith(prefix)) return false;
+  return prefix.endsWith('/') || '/?#'.includes(raw.charAt(prefix.length));
+}
 
 /**
- * Checks whether all `url(...)` references inside a class candidate are permitted by `allowedUrls`.
- * Safe by default: when `allowedUrls` is omitted, any candidate containing `url(` is rejected.
+ * Checks whether all URLs inside a class candidate are permitted by `allowedUrls`: `url()` and
+ * `src()` arguments, and the quoted strings of `image-set()`, `cross-fade()` and `image()`.
+ * Safe by default: when `allowedUrls` is omitted, any candidate containing one of them is rejected.
  */
 export function isUrlAllowed(candidate: string, allowedUrls?: UrlPolicy): boolean {
-  if (!/url\s*\(/i.test(candidate)) return true;
-  if (!allowedUrls) return false;
+  const refs: string[] = [];
   let found = false;
   for (const match of candidate.matchAll(URL_FN_RE)) {
     found = true;
-    const raw = (match[1] ?? match[2] ?? match[3] ?? '').trim();
+    refs.push((match[1] ?? match[2] ?? match[3] ?? '').trim());
+  }
+  if (STRING_URL_FN_RE.test(candidate)) {
+    found = true;
+    for (const match of candidate.matchAll(QUOTED_RE)) refs.push((match[1] ?? match[2] ?? '').trim());
+  }
+  // A `url(` the pattern above could not read (malformed) is still a URL: reject it.
+  if (!found && !/(?:url|src)\s*\(/i.test(candidate)) return true;
+  if (!allowedUrls || refs.length === 0) return false;
+  for (const raw of refs) {
     if (!raw || /^(?:javascript|vbscript):/i.test(raw)) return false;
     const ok =
-      typeof allowedUrls === 'function'
-        ? allowedUrls(raw)
-        : allowedUrls.some((prefix) => raw === prefix || raw.startsWith(prefix));
+      typeof allowedUrls === 'function' ? allowedUrls(raw) : allowedUrls.some((prefix) => matchesPrefix(raw, prefix));
     if (!ok) return false;
   }
-  return found;
+  return true;
 }
 
 function readElementClasses(el: Element, out: string[]): void {

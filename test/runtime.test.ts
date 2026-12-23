@@ -25,6 +25,32 @@ describe('isUrlAllowed()', () => {
     expect(isUrlAllowed('bg-[url("https://other.test/img.png")]', fn)).toBe(false);
   });
 
+  it('treats image-set(), src(), cross-fade() and image() strings as URLs too', () => {
+    for (const c of [
+      'bg-[image-set("https://evil.example/a.png"_1x)]',
+      "bg-[image-set('https://evil.example/a.png'_1x)]",
+      'bg-[-webkit-image-set("https://evil.example/a.png"_1x)]',
+      'bg-[src(https://evil.example/a.png)]',
+      'bg-[cross-fade("https://evil.example/a.png",red)]',
+      'bg-[image("https://evil.example/a.png")]',
+    ]) {
+      expect(isUrlAllowed(c), c).toBe(false);
+    }
+    const allowed = ['https://cdn.example.com/'];
+    expect(isUrlAllowed('bg-[image-set("https://cdn.example.com/a.png"_1x)]', allowed)).toBe(true);
+    expect(
+      isUrlAllowed('bg-[image-set("https://cdn.example.com/a.png"_1x,"https://evil.example/b.png"_2x)]', allowed),
+    ).toBe(false);
+  });
+
+  it('matches an allow-list entry on a boundary, so a longer host does not slip through', () => {
+    const origin = ['https://cdn.example.com'];
+    expect(isUrlAllowed('bg-[url(https://cdn.example.com/a.png)]', origin)).toBe(true);
+    expect(isUrlAllowed('bg-[url(https://cdn.example.com)]', origin)).toBe(true);
+    expect(isUrlAllowed('bg-[url(https://cdn.example.com.evil.net/a.png)]', origin)).toBe(false);
+    expect(isUrlAllowed('bg-[url(https://cdn.example.com@evil.net/a.png)]', origin)).toBe(false);
+  });
+
   it('always rejects javascript: and vbscript: URLs and empty/malformed url()', () => {
     const allowAll = () => true;
     expect(isUrlAllowed('bg-[url(javascript:alert(1))]', allowAll)).toBe(false);
