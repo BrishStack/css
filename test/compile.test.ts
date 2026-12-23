@@ -527,6 +527,16 @@ describe('M3 directives and suggestions', () => {
     expect(r2.css).toContain('.tw\\:block {');
   });
 
+  it('accepts a quoted @prefix, as the decisions document writes it', () => {
+    for (const line of ['@prefix "bs";', "@prefix 'bs';"]) {
+      const r = run(['bs:flex', 'flex'], `${IMPORT}\n${line}`);
+      expect(r.classes, line).toEqual(['bs:flex']);
+      expect(r.warnings, line).toEqual([]);
+    }
+    expect(run(['flex'], `${IMPORT}\n@prefix "";`).warnings).toEqual(['Invalid @prefix ""']);
+    expect(run(['flex'], `${IMPORT}\n@prefix "1x";`).warnings).toEqual(['Invalid @prefix "1x"']);
+  });
+
   it('suggests close matches for misspelled unknown classes', () => {
     const r = run(['hiden', 'blockk']);
     expect(r.warnings).toEqual([

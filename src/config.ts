@@ -202,7 +202,8 @@ export function readConfig(css: string): Config {
         if (entry.prefix) config.prefix = entry.prefix;
       } else config.hoisted.push(s.text);
     } else if (name === '@prefix' && s.block === null) {
-      const p = s.prelude.slice(7).trim();
+      const raw = s.prelude.slice(7).trim();
+      const p = (raw[0] === '"' || raw[0] === "'") && raw.at(-1) === raw[0] ? raw.slice(1, -1) : raw;
       if (PREFIX_NAME.test(p)) config.prefix = p;
       else config.warnings.push(`Invalid @prefix "${p}"`);
     } else if (name === '@source' && s.block === null) {

@@ -101,8 +101,8 @@ Measured against Tailwind 4.3.5 on Apple M1, Node v26.15.0 (3 warm-ups, 15 runs 
 
 ### Safety & tests
 
-- **Node tests:** 21 / 21 files, **330 / 330 passed**.
-- **Coverage:** **98.10% statements / 95.10% branches / 100% functions / 99.80% lines**.
+- **Node tests:** 21 / 21 files, **336 / 336 passed**.
+- **Coverage:** **98.17% statements / 95.12% branches / 100% functions / 99.81% lines**.
 - **Browser tests:** Chromium, Firefox, and WebKit (`runtime.test.ts`, `layers.test.ts`, `selectors.test.ts` — 54 / 54 passed; full 21,042-class `parity.test.ts` passed across all 3 browsers).
 - **Fuzzing:** 20,000 seeded hostile candidates in `test/fuzz.test.ts` plus linear-time hostile-input tests in `test/compile.test.ts`.
 - **Dependencies:** zero runtime dependencies, zero native binaries.
@@ -141,6 +141,17 @@ startRuntime({ darkMode: 'class' });
   requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.add('bs-ready')));
 </script>
 ```
+
+## Project
+
+- [Architecture](ARCHITECTURE.md): how the engine is built, and why
+- [Roadmap](ROADMAP.md): where we are, what is next, and what we will not do
+- [Versioning and stability](VERSIONING.md): what a version number promises, and the public API
+- [Compatibility](COMPATIBILITY.md): how closely we follow Tailwind, browsers, runtimes and build tools, and how each is checked
+- [Benchmarks](BENCHMARKS.md): what we claim, what we do not, and how to reproduce it
+- [Governance](GOVERNANCE.md): who decides, and how
+- [Contributing](CONTRIBUTING.md): setup, scripts, and the rules for a change
+- [Security](SECURITY.md): how to report a vulnerability, and what is in scope
 
 ## More
 
