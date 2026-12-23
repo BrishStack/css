@@ -71,7 +71,12 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx playwright install --with-deps chromium firefox webkit
-      - run: npm run test:browser
+      # One browser at a time: all three together (23,286 classes each) used enough memory that the
+      # hosted runner was shut down mid-test.
+      - run: |
+          for browser in chromium firefox webkit; do
+            npx vitest run --project "browser ($browser)"
+          done
 
   check:
     name: Lint and format (Biome)
