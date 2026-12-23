@@ -43,11 +43,20 @@ try {
   const bscss = (...args) => spawnSync(join(app, 'node_modules/.bin/bscss'), args, { cwd: app, encoding: 'utf8' });
   const help = bscss('--help');
   report('bscss --help prints the usage', help.status === 0 && help.stdout.includes('Usage:'), help.stderr);
-  writeFileSync(join(app, 'input.css'), '@import "@brishstack/css";\n');
-  writeFileSync(join(app, 'index.html'), '<p class="flex">Hi</p>\n');
+  writeFileSync(
+    join(app, 'input.css'),
+    '@import "@brishstack/css";\n@import "@brishstack/css/presets/tailwind-colors.css";\n',
+  );
+  writeFileSync(join(app, 'index.html'), '<p class="flex bg-cobalt-600 text-blue-600">Hi</p>\n');
   const build = bscss('build', 'input.css', '-o', 'out.css');
   const css = readdirSync(app).includes('out.css') ? readFileSync(join(app, 'out.css'), 'utf8') : '';
   report('bscss build writes the stylesheet', build.status === 0 && css.includes('.flex'), build.stderr);
+  const colours = css.includes('--color-cobalt-600:') && css.includes('--color-blue-600: oklch(54.6% 0.245 262.881)');
+  report(
+    'bscss build knows our colours and the Tailwind preset',
+    colours && !css.includes('@import'),
+    css.slice(0, 300),
+  );
   report('bscss fails on an unknown command', bscss('bogus').status === 1);
 } finally {
   rmSync(temp, { recursive: true, force: true });

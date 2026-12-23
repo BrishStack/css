@@ -7,6 +7,7 @@ import { parseClass } from './parse.js';
 import { AT_PROPERTIES, type Declaration, isAtRule, SORT } from './registry.js';
 import { compareRules, type SortKey, sortKey } from './sort.js';
 import { defaultTheme } from './theme/defaults.js';
+import { tailwindColors } from './theme/tailwind-colors.js';
 import { Theme } from './theme/theme.js';
 import { createRegistry } from './utilities/index.js';
 import { KEYFRAMES } from './utilities/motion.js';
@@ -169,8 +170,14 @@ export function compile(css: string, options: CompileOptions = {}): CompileResul
           : registry.compile(c, theme)
         : null;
     if (!c || !rule || !decls) {
-      const hint = suggest(body);
-      const warning = hint ? `Unknown class "${raw}" (did you mean "${hint}"?)` : `Unknown class "${raw}"`;
+      let hint = '';
+      if (c && rule && registry.compile(c, theme.extend(tailwindColors)))
+        hint = ' (a Tailwind colour: add @import "@brishstack/css/presets/tailwind-colors.css";)';
+      else {
+        const near = suggest(body);
+        if (near) hint = ` (did you mean "${near}"?)`;
+      }
+      const warning = `Unknown class "${raw}"${hint}`;
       warnings.push(warning);
       cache?.set(raw, { warning });
       continue;

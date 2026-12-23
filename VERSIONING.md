@@ -39,7 +39,7 @@ Public, and covered by the rules above:
 Not public, and free to change in any release:
 
 - **The exact bytes of the generated CSS**: whitespace, the order of declarations inside a rule, how rules are grouped, names of internal custom properties (`--bs-*` helpers). What the CSS does when a browser applies it is stable; its text is not. Cascade order between rules follows [Tailwind's sort order](docs/engine.md) and is tested.
-- **Colour values in the default palette** may be retuned in a minor release. The names (`red-500`) stay. Use the Tailwind colour preset if you need Tailwind's exact values.
+- **Colour values in the default palette** may be retuned in a minor release. The names (`chili-500`) stay. Use the Tailwind colour preset if you need Tailwind's exact values.
 - **Warning and error message wording**, and the "did you mean" suggestions.
 - **Anything not exported** from an entry point, and anything under `src/` or `dist/` that you reach by a deep import.
 - **Benchmark and size figures.**

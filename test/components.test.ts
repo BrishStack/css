@@ -62,9 +62,9 @@ describe('built-in components', () => {
 describe('@component directive', () => {
   it('defines a custom component inside @layer bs.components', () => {
     const input = `${base}\n@component pill { display: inline-flex; padding: 0.25rem 0.75rem; border-radius: 9999px; }`;
-    const { css, classes, warnings } = compile(input, { candidates: ['pill', 'bg-blue-500'] });
+    const { css, classes, warnings } = compile(input, { candidates: ['pill', 'bg-cobalt-500'] });
     expect(warnings).toEqual([]);
-    expect(classes).toEqual(['pill', 'bg-blue-500']);
+    expect(classes).toEqual(['pill', 'bg-cobalt-500']);
     const start = css.indexOf('@layer bs.components');
     const utilStart = css.indexOf('@layer bs.utilities');
     expect(css.slice(start, utilStart)).toContain('.pill');

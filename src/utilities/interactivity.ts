@@ -199,7 +199,7 @@ export function interactivity(r: Registry): void {
             ]
           : null;
       },
-      { modifier: true, atProperties: () => SCROLLBAR_COLOR_PROPS, values: ['transparent', 'inherit', 'red-500'] },
+      { modifier: true, atProperties: () => SCROLLBAR_COLOR_PROPS, values: ['transparent', 'inherit', 'chili-500'] },
     );
   }
 }

@@ -6,7 +6,10 @@ import { uncompiled } from './parity/known.js';
 import { tailwindClasses } from './parity/tailwind-list.js';
 
 const all = tailwindClasses().filter((c) => ENABLED.includes(familyOf(c)));
-const ours = new Set(compile('@import "@brishstack/css";', { candidates: all }).classes);
+const ours = new Set(
+  compile('@import "@brishstack/css"; @import "@brishstack/css/presets/tailwind-colors.css";', { candidates: all })
+    .classes,
+);
 const skipped = (c: string) => uncompiled.some(([re]) => re.test(c));
 
 it('compiles every Tailwind class of each enabled family', () => {

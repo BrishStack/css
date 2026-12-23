@@ -16,7 +16,7 @@ What `@brishstack/css` is built for, how closely it follows Tailwind, and what i
 
 ### What differs, on purpose
 
-- **The default palette is our own** (OKLCH), with the same colour names as Tailwind. A class such as `bg-red-500` works, but its colour value is not Tailwind's. For Tailwind's exact values, add `@import "@brishstack/css/presets/tailwind-colors.css";`. The parity suite compares colour properties by which properties are set, not by value, for this reason. `current`, `inherit`, `transparent`, `black` and `white` match exactly.
+- **The default palette is our own**, with its own names: `chili`, `clay`, `mango`, `turmeric`, `moss`, `leaf`, `jade`, `lagoon`, `river`, `cobalt`, `dusk`, `iris`, `plum`, `orchid`, `lotus`, and the greys `ash`, `steel`, `heather`, `sage`, `sand`, each from `50` to `950` (OKLCH). Tailwind's colour names (`bg-red-500`) are not in the default theme. To use them, with Tailwind's exact values, add the preset next to the main import: `@import "@brishstack/css/presets/tailwind-colors.css";`. Both sets then work together. Without it, `bg-red-500` gives a warning that names the preset. `black`, `white`, `current`, `inherit` and `transparent` always work.
 - **Configuration is written in CSS.** `@theme`, `@base`, `@components`, `@utilities`, `@variants`, `@prefix` and `@source` are supported. These are **not**, and will not carry over:
   - `tailwind.config.js` and `@config`
   - the plugin API and `@plugin`

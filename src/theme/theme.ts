@@ -1,7 +1,7 @@
 export class Theme {
   readonly #entries: Map<string, string>;
 
-  constructor(entries: Iterable<[string, string]>) {
+  constructor(entries: Iterable<readonly [string, string]>) {
     this.#entries = new Map(entries);
   }
 
@@ -38,7 +38,7 @@ export class Theme {
     return [...this.#entries].filter(([name]) => used.has(name));
   }
 
-  extend(entries: Iterable<[string, string]>): Theme {
+  extend(entries: Iterable<readonly [string, string]>): Theme {
     return new Theme([...this.#entries, ...entries]);
   }
 

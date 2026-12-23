@@ -54,15 +54,21 @@ function highlightActiveSidebarLink() {
     const isActive = file === path && !href.includes('#');
     if (isActive) {
       link.setAttribute('aria-current', 'page');
-      link.classList.add('bg-blue-50', 'text-blue-600', 'font-semibold', 'dark:bg-blue-950/50', 'dark:text-blue-400');
+      link.classList.add(
+        'bg-cobalt-50',
+        'text-cobalt-600',
+        'font-semibold',
+        'dark:bg-cobalt-950/50',
+        'dark:text-cobalt-400',
+      );
     } else {
       link.removeAttribute('aria-current');
       link.classList.remove(
-        'bg-blue-50',
-        'text-blue-600',
+        'bg-cobalt-50',
+        'text-cobalt-600',
         'font-semibold',
-        'dark:bg-blue-950/50',
-        'dark:text-blue-400',
+        'dark:bg-cobalt-950/50',
+        'dark:text-cobalt-400',
       );
     }
   });

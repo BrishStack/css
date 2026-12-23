@@ -12,7 +12,7 @@
  * this over non-initial styles (ALT), so a class that sets an initial value shows an effect too;
  * every class must show one. Both systems must have the same
  * effect, and each class must declare the same properties in both sheets, except:
- * - colour-valued properties, where only the property set must match (our palette is our own),
+ * - colour-valued properties, where only the property set must match (the unit parity test compares the values),
  *   unless the class's colour is `current`, `inherit`, `transparent`, `black` or `white`;
  * - `box-shadow` and `text-shadow`, compared with their colours removed: same layers, offsets,
  *   blur and spread;

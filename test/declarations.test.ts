@@ -5,7 +5,9 @@ import { corpus } from './parity/corpus.js';
 // The browser reads a rule back with duplicates collapsed, so a property written twice (a wrong first value
 // hidden by a right one) is caught here, from the text we emit.
 it('declares no property twice in any rule of the parity corpus', () => {
-  const { css } = compile('@import "@brishstack/css";', { candidates: corpus });
+  const { css } = compile('@import "@brishstack/css"; @import "@brishstack/css/presets/tailwind-colors.css";', {
+    candidates: corpus,
+  });
   const utilities = css.slice(css.indexOf('@layer bs.utilities'));
   const twice: string[] = [];
   let rules = 0;

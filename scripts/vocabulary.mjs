@@ -5,7 +5,10 @@ import { familyOf } from '../test/parity/families.ts';
 import { tailwindClasses } from '../test/parity/tailwind-list.ts';
 
 const all = tailwindClasses();
-const ours = new Set(compile('@import "@brishstack/css";', { candidates: all }).classes);
+const ours = new Set(
+  compile('@import "@brishstack/css"; @import "@brishstack/css/presets/tailwind-colors.css";', { candidates: all })
+    .classes,
+);
 const families = new Map();
 for (const c of all) {
   const name = familyOf(c);

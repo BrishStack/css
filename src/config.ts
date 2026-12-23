@@ -1,3 +1,5 @@
+import { tailwindColors } from './theme/tailwind-colors.js';
+
 export interface Statement {
   /** Everything before the block or the `;`, trimmed. */
   prelude: string;
@@ -126,10 +128,12 @@ export function declarations(block: string): [string, string][] {
 }
 
 const ENTRY = '@brishstack/css';
+/** Built in, because the engine cannot read files. Named by its published path. */
+const TAILWIND_COLORS = '@brishstack/css/presets/tailwind-colors.css';
 const CUSTOM_NAME = /^[a-z][a-z0-9-]*$/;
 const PREFIX_NAME = /^[a-z][a-z0-9]*$/;
 
-function parseEntry(params: string): { imported: boolean; prefix: string | null } {
+function parseImport(params: string): { path: string; prefix: string | null } {
   let p = params.trim();
   let prefix: string | null = null;
   const pm = /\bprefix\(([^)]+)\)\s*$/.exec(p);
@@ -140,7 +144,7 @@ function parseEntry(params: string): { imported: boolean; prefix: string | null 
   }
   if (p.toLowerCase().startsWith('url(') && p.endsWith(')')) p = p.slice(4, -1).trim();
   if ((p[0] === '"' || p[0] === "'") && p.at(-1) === p[0]) p = p.slice(1, -1);
-  return { imported: p === ENTRY, prefix };
+  return { path: p, prefix };
 }
 
 /** Removes every `@theme` block nested in `css`, with a warning for each. */
@@ -193,14 +197,18 @@ export function readConfig(css: string): Config {
     warnings: [],
   };
   let themed = false;
+  let tailwind: string | null = null;
   for (const s of scan(css)) {
     const name = /^@[\w-]+/.exec(s.prelude)?.[0].toLowerCase();
     if (name === '@import' && s.block === null) {
-      const entry = parseEntry(s.prelude.slice(7));
-      if (entry.imported) {
+      const { path, prefix } = parseImport(s.prelude.slice(7));
+      if (path === ENTRY) {
         config.imported = true;
-        if (entry.prefix) config.prefix = entry.prefix;
-      } else config.hoisted.push(s.text);
+        if (prefix) config.prefix = prefix;
+      } else {
+        if (path === TAILWIND_COLORS) tailwind = s.text;
+        config.hoisted.push(s.text);
+      }
     } else if (name === '@prefix' && s.block === null) {
       const raw = s.prelude.slice(7).trim();
       const p = (raw[0] === '"' || raw[0] === "'") && raw.at(-1) === raw[0] ? raw.slice(1, -1) : raw;
@@ -256,6 +264,10 @@ export function readConfig(css: string): Config {
       }
     } else if (name === '@charset' && s.block === null) config.hoisted.push(s.text);
     else config.rest.push(s.block === null ? s.text : dropNestedTheme(s.text, config.warnings));
+  }
+  if (tailwind !== null && config.imported) {
+    config.hoisted = config.hoisted.filter((text) => text !== tailwind);
+    config.theme.unshift(...tailwindColors.map(([k, v]): [string, string] => [k, v])); // first, so @theme wins
   }
   if (themed && !config.imported) config.warnings.push('@theme needs @import "@brishstack/css"');
   return config;

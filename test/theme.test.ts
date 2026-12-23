@@ -4,7 +4,7 @@ import { defaultTheme } from '../src/theme/defaults.js';
 import { Theme } from '../src/theme/theme.js';
 
 const hues =
-  'red orange amber yellow lime green emerald teal cyan sky blue indigo violet purple fuchsia pink rose slate gray zinc neutral stone'.split(
+  'chili clay mango turmeric moss leaf jade lagoon river cobalt dusk iris plum orchid lotus ash steel heather sage sand'.split(
     ' ',
   );
 const steps = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950];
@@ -21,7 +21,7 @@ describe('defaultTheme', () => {
     expect(g('--font-weight-bold')).toBe('700');
   });
 
-  it('has black, white and 22 hues of 11 steps, colours first', () => {
+  it('has black, white and 20 hues of 11 steps, colours first', () => {
     expect(defaultTheme.get('--color-black')).toBe('#000');
     expect(defaultTheme.get('--color-white')).toBe('#fff');
     const keys = [...defaultTheme.keys()];
@@ -42,13 +42,15 @@ describe('defaultTheme', () => {
     }
   });
 
-  it("equals none of Tailwind's colours", () => {
+  it('shares no colour name or value with Tailwind', () => {
     const css = readFileSync('node_modules/tailwindcss/theme.css', 'utf8');
+    const values = [...defaultTheme.values()];
     let n = 0;
     for (const m of css.matchAll(/(--color-[\w-]+):\s*([^;]+);/g)) {
       if (m[1] === '--color-black' || m[1] === '--color-white') continue; // fixed by the brief
       n++;
-      expect(defaultTheme.get(m[1] as string)).not.toBe((m[2] as string).trim());
+      expect(defaultTheme.has(m[1] as string)).toBe(false);
+      expect(values).not.toContain((m[2] as string).trim());
     }
     expect(n).toBeGreaterThan(200);
   });

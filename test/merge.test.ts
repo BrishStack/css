@@ -8,15 +8,15 @@ describe('bx()', () => {
     expect(bx(null, undefined, false, '')).toBe('');
     expect(bx('flex', 'items-center')).toBe('flex items-center');
     expect(bx(['flex', ['items-center', false && 'hidden']])).toBe('flex items-center');
-    expect(bx('btn', { 'text-white': true, 'bg-red-500': false, 'px-8': 1 })).toBe('btn text-white px-8');
+    expect(bx('btn', { 'text-white': true, 'bg-chili-500': false, 'px-8': 1 })).toBe('btn text-white px-8');
     expect(bx('  flex   items-center  ')).toBe('flex items-center');
   });
 
   it('resolves exact property conflicts with last class winning', () => {
     expect(bx('p-2', 'p-4')).toBe('p-4');
     expect(bx('text-sm', 'text-lg')).toBe('text-lg');
-    expect(bx('bg-red-500', 'bg-blue-500')).toBe('bg-blue-500');
-    expect(bx('text-red-500', 'text-blue-500')).toBe('text-blue-500');
+    expect(bx('bg-chili-500', 'bg-cobalt-500')).toBe('bg-cobalt-500');
+    expect(bx('text-chili-500', 'text-cobalt-500')).toBe('text-cobalt-500');
     expect(bx('flex', 'grid')).toBe('grid');
     expect(bx('font-normal', 'font-bold')).toBe('font-bold');
     expect(bx('rounded-sm', 'rounded-lg')).toBe('rounded-lg');
@@ -31,8 +31,8 @@ describe('bx()', () => {
   });
 
   it('keeps non-conflicting utilities', () => {
-    expect(bx('text-sm', 'text-red-500')).toBe('text-sm text-red-500');
-    expect(bx('p-4', 'm-2', 'bg-blue-500', 'text-white')).toBe('p-4 m-2 bg-blue-500 text-white');
+    expect(bx('text-sm', 'text-chili-500')).toBe('text-sm text-chili-500');
+    expect(bx('p-4', 'm-2', 'bg-cobalt-500', 'text-white')).toBe('p-4 m-2 bg-cobalt-500 text-white');
     expect(bx('w-4', 'h-8')).toBe('w-4 h-8');
     expect(bx('text-sm', 'leading-tight')).toBe('text-sm leading-tight');
     expect(bx('leading-tight', 'text-sm')).toBe('text-sm');
@@ -56,9 +56,9 @@ describe('bx()', () => {
   it('scopes conflicts by variant and handles variant order', () => {
     expect(bx('md:p-2', 'p-4')).toBe('md:p-2 p-4');
     expect(bx('md:p-2', 'md:p-4')).toBe('md:p-4');
-    expect(bx('hover:bg-red-500', 'hover:bg-blue-500')).toBe('hover:bg-blue-500');
-    expect(bx('hover:bg-red-500', 'focus:bg-blue-500')).toBe('hover:bg-red-500 focus:bg-blue-500');
-    expect(bx('hover:focus:bg-red-500', 'focus:hover:bg-blue-500')).toBe('focus:hover:bg-blue-500');
+    expect(bx('hover:bg-chili-500', 'hover:bg-cobalt-500')).toBe('hover:bg-cobalt-500');
+    expect(bx('hover:bg-chili-500', 'focus:bg-cobalt-500')).toBe('hover:bg-chili-500 focus:bg-cobalt-500');
+    expect(bx('hover:focus:bg-chili-500', 'focus:hover:bg-cobalt-500')).toBe('focus:hover:bg-cobalt-500');
     expect(bx('dark:bg-black', 'bg-white')).toBe('dark:bg-black bg-white');
   });
 
@@ -85,8 +85,8 @@ describe('bx()', () => {
     expect(bx('w-1/2', 'w-[37px]')).toBe('w-[37px]');
     expect(bx('p-[10px]', 'p-4')).toBe('p-4');
     expect(bx('-mt-2', 'mt-4')).toBe('mt-4');
-    expect(bx('border-2', 'border-red-500')).toBe('border-2 border-red-500');
-    expect(bx('border-2', 'border-4', 'border-red-500', 'border-blue-500')).toBe('border-4 border-blue-500');
+    expect(bx('border-2', 'border-chili-500')).toBe('border-2 border-chili-500');
+    expect(bx('border-2', 'border-4', 'border-chili-500', 'border-cobalt-500')).toBe('border-4 border-cobalt-500');
     expect(bx('top-0', 'inset-4')).toBe('inset-4');
     expect(bx('inset-4', 'top-0')).toBe('inset-4 top-0');
     expect(bx('rotate-45', 'rotate-90')).toBe('rotate-90');

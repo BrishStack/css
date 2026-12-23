@@ -8,7 +8,8 @@ All ten milestones are implemented. While the version is `0.x`, a minor release 
 
 | Area | What ships |
 |---|---|
-| Vocabulary | All 171 Tailwind 4.3.5 utility families (**23,286 / 23,286 classes, 100.0%**, including `mauve`, `mist`, `olive`, and `taupe`) |
+| Vocabulary | All 171 Tailwind 4.3.5 utility families (**23,286 / 23,286 classes, 100.0%**, with the Tailwind colour preset) |
+| Colours | Our own palette of 15 colours and 5 greys (`bg-cobalt-600`, `text-ash-700`); Tailwind's names and exact values through `@import "@brishstack/css/presets/tailwind-colors.css";` |
 | Variants | All 88 Tailwind variants (`group-*`/`peer-*` named, `not-*`, `in-*`, `has-*`, `aria-*`, `data-*`, `nth-*`, `supports-*`, `@container`, arbitrary variants), validated & fuzzed |
 | Components & merging | 50+ bare-name components in `@layer bs.components`, unified block directives (`@base`, `@components`, `@utilities`, `@variants`) plus legacy `@component`/`@utility`/`@custom-variant`, flat `&:pseudo` output for iOS 16.4, `bx()` conflict-resolving merger, typed `variants()` (`@brishstack/css/merge`) |
 | Directives & base | Complete preflight, `@theme` (including scoped `@theme dark` / `@theme [selector]`), `@keyframes`, `@base`, `@components`, `@utilities`, `@variants`, `@prefix`, `@source`, typo suggestions |
@@ -57,32 +58,32 @@ const button = variants({
 `test/browser/parity.test.ts` compiles every Tailwind 4.3.5 class in all 171 enabled families (21,042 base classes), plus its `hover:`, `md:`, `dark:` and `before:` forms, with our engine and with Tailwind 4.3.5. It loads both sheets in Chromium, Firefox and WebKit and compares computed styles.
 
 - **Result:** zero actual CSS mismatches across Chromium, Firefox, and WebKit.
-- Colour-valued properties are compared by property set (our palette is our own), except `current`, `inherit`, `transparent`, `black` and `white`, which match exactly.
+- Colour-valued properties are compared by property set (the preset with Tailwind's colours is on for this suite), except `current`, `inherit`, `transparent`, `black` and `white`, which match exactly.
 - Shadows, gradients (`background-image`, `mask-image`), and filters are compared without their colours.
 - Unavoidable browser-engine differences are documented with reasons in `test/parity/known.ts`.
 
 ### Size
 
-Both outputs minified with esbuild, then gzipped at level 9 (Apple M1, Node v26.15.0):
+Both sides carry both palettes (ours and Tailwind's). Outputs minified with esbuild, then gzipped at level 9 (Apple M1, Node v26.15.0):
 
 | input | ours | Tailwind 4.3.5 | gate |
 |---|---|---|---|
-| small (2,663 classes) | 28,479 B | 30,366 B | pass |
-| large (13,315 classes) | 123,410 B | 126,854 B | pass |
+| small (2,611 classes) | 27,970 B | 28,223 B | pass |
+| large (13,055 classes) | 121,291 B | 123,017 B | pass |
 
 Per layer on `large` (gzip):
 
 | layer | ours | Tailwind |
 |---|---|---|
-| utilities | 118,318 B | 120,066 B |
-| theme | 2,261 B | 3,871 B |
+| utilities | 116,261 B | 117,982 B |
+| theme | 2,202 B | 2,204 B |
 | base (preflight) | 1,904 B | 1,289 B |
 | properties (`@property`, 126 each) | 949 B | 928 B |
 | properties fallback | none | 896 B |
 | other (`@keyframes`) | 189 B | 189 B |
 
-- **Engine size:** 145,377 B minified, 36,223 B gzip.
-- **Browser runtime bundle (`@brishstack/css/runtime`):** 133,718 B minified, **33,757 B gzip** (less than half of `@tailwindcss/browser`'s 75 KB gzip / 287 KB raw; above our early 16 KB stretch target while shipping the full 171-family vocabulary).
+- **Engine size:** 151,488 B minified, 39,361 B gzip. About 3 KB of that is Tailwind's palette, for the preset.
+- **Browser runtime bundle (`@brishstack/css/runtime`):** 145,156 B minified, **37,740 B gzip** (about half of `@tailwindcss/browser`'s 75 KB gzip / 287 KB raw; above our early 16 KB stretch target while shipping the full 171-family vocabulary).
 
 ### Build time
 
@@ -90,19 +91,19 @@ Measured against Tailwind 4.3.5 on Apple M1, Node v26.15.0 (3 warm-ups, 15 runs 
 
 | input | classes | ours | Tailwind (setup+build) | setup-included ratio | cold build-only ratio | incremental (+1) `createEngine()` vs TW warm |
 |---|---|---|---|---|---|---|
-| small | 2,663 | 11.6 ms | 18.4 ms | 0.64x (0.62–0.68) | 0.71x (0.69–0.74) | 4.3 ms vs 4.3 ms (**1.03x**) |
-| large | 13,315 | 68.6 ms | 118.2 ms | 0.58x (0.57–0.61) | 0.58x (0.57–0.62) | 27.5 ms vs 46.8 ms (**0.57x**) |
-| unknown-heavy | 18,315 | 219.9 ms | 123.2 ms | 1.78x (1.77–1.82) | 1.82x (1.81–1.83) | 27.9 ms vs 49.5 ms (**0.57x**) |
+| small | 2,611 | 11.4 ms | 17.7 ms | 0.61x (0.57–0.70) | 0.69x (0.58–0.81) | 4.2 ms vs 4.2 ms (**0.96x**) |
+| large | 13,055 | 61.9 ms | 117.5 ms | 0.53x (0.52–0.55) | 0.55x (0.53–0.56) | 24.4 ms vs 47.3 ms (**0.50x**) |
+| unknown-heavy | 18,055 | 213.8 ms | 121.3 ms | 1.76x (1.75–1.79) | 1.79x (1.78–1.84) | 26.7 ms vs 47.9 ms (**0.57x**) |
 
 - **Honest notes:**
-  - Cold `unknown-heavy` is slower than Tailwind because `"did you mean"` edit-distance suggestions run for unknown classes; with `createEngine()`'s per-candidate cache, incremental rebuilds drop to `27.9 ms` (`0.57x`).
-  - Raw `compile()` incremental rebuilds (without `createEngine()`) are 2.86x on small, 1.44x on large, and 4.42x on unknown-heavy.
+  - Cold `unknown-heavy` is slower than Tailwind because `"did you mean"` edit-distance suggestions run for unknown classes; with `createEngine()`'s per-candidate cache, incremental rebuilds drop to `26.7 ms` (`0.57x`).
+  - Raw `compile()` incremental rebuilds (without `createEngine()`) are 2.59x on small, 1.30x on large, and 4.46x on unknown-heavy.
   - Tailwind v4's native engine is written in Rust; these timings compare our JavaScript engine against Tailwind's JS package API on one machine. We make no general speed claim.
 
 ### Safety & tests
 
-- **Node tests:** 21 / 21 files, **336 / 336 passed**.
-- **Coverage:** **98.17% statements / 95.12% branches / 100% functions / 99.81% lines**.
+- **Node tests:** 22 / 22 files, **349 / 349 passed**.
+- **Coverage:** **98.18% statements / 95.14% branches / 100% functions / 99.81% lines**.
 - **Browser tests:** Chromium, Firefox, and WebKit (`runtime.test.ts`, `layers.test.ts`, `selectors.test.ts` — 54 / 54 passed; full 21,042-class `parity.test.ts` passed across all 3 browsers).
 - **Fuzzing:** 20,000 seeded hostile candidates in `test/fuzz.test.ts` plus linear-time hostile-input tests in `test/compile.test.ts`.
 - **Dependencies:** zero runtime dependencies, zero native binaries.

@@ -8,7 +8,7 @@ describe('brishstackCss() Vite plugin', () => {
     expect(plugin.config?.({})).toEqual({ server: { port: 2747 } });
     plugin.configResolved?.({ command: 'serve', mode: 'development' });
 
-    expect(plugin.transform('<div class="flex p-4 bg-blue-500"></div>', '/app/src/App.tsx')).toBeNull();
+    expect(plugin.transform('<div class="flex p-4 bg-cobalt-500"></div>', '/app/src/App.tsx')).toBeNull();
     expect(plugin.transform('should skip', '/app/node_modules/foo/index.js')).toBeNull();
     expect(plugin.transform('should skip', '/app/logo.png')).toBeNull();
     expect(plugin.transform('.plain { color: red; }', '/app/src/plain.css')).toBeNull();
@@ -17,7 +17,7 @@ describe('brishstackCss() Vite plugin', () => {
     expect(res).not.toBeNull();
     expect(res?.code).toContain('.flex');
     expect(res?.code).toContain('.p-4');
-    expect(res?.code).toContain('.bg-blue-500');
+    expect(res?.code).toContain('.bg-cobalt-500');
     expect(res?.map).toBeNull();
   });
 

@@ -6,12 +6,16 @@ import { compile } from '../src/compile.js';
 import { parseClass } from '../src/parse.js';
 import { type Declaration, isAtRule, SORT } from '../src/registry.js';
 import { defaultTheme } from '../src/theme/defaults.js';
+import { tailwindColors } from '../src/theme/tailwind-colors.js';
 import { Theme } from '../src/theme/theme.js';
 import { createRegistry } from '../src/utilities/index.js';
 
 const registry = createRegistry();
 const parse = (cls: string) => parseClass(cls, (r) => registry.isRoot(r));
-const ours = (cls: string, theme = new Theme(defaultTheme)) => {
+// Both palettes on both sides, so every listed class and every edge class has its colour in each engine.
+const bothPalettes = new Theme(defaultTheme).extend(tailwindColors);
+const palette = [...defaultTheme].filter(([k]) => k.startsWith('--color-')).map(([k, v]) => `${k}: ${v};`);
+const ours = (cls: string, theme = bothPalettes) => {
   const c = parse(cls);
   // the sort marker is never written, as Tailwind's --tw-sort; a nested at-rule's declarations follow it, as here
   return (c && registry.compile(c, theme)?.filter(([p]) => p !== SORT && !isAtRule(p))) ?? null;
@@ -24,6 +28,7 @@ const rename = (s: string) =>
     .replaceAll('--tw-backdrop-opacity', '--bs-backdrop-alpha')
     .replaceAll('--tw-', '--bs-');
 
+const TAILWIND = `@import "tailwindcss"; @theme { ${palette.join(' ')} }`;
 const twRoot = resolve('node_modules/tailwindcss');
 const loadStylesheet = async (id: string, base: string) => {
   const path = id === 'tailwindcss' ? join(twRoot, 'index.css') : resolve(base, id);
@@ -32,7 +37,7 @@ const loadStylesheet = async (id: string, base: string) => {
 
 /** Tailwind's declarations for one class (the last value per property: the modern branch), and its @property blocks. */
 async function tailwind(cls: string): Promise<{ decls: Declaration[] | null; atProperties: string[] }> {
-  const css = rename((await twCompile('@import "tailwindcss";', { loadStylesheet, base: twRoot })).build([cls]));
+  const css = rename((await twCompile(TAILWIND, { loadStylesheet, base: twRoot })).build([cls]));
   const at = css.indexOf('@layer utilities {');
   const atProperties = [...css.matchAll(/@property [^{]+\{[^}]*\}/g)].map((m) => m[0].replace(/\s+/g, ' '));
   if (at < 0) return { decls: null, atProperties };
@@ -199,7 +204,11 @@ describe('parity with Tailwind 4.3.5', () => {
     const diffs = classes
       .map((cls) => {
         const c = parse(cls);
-        return { cls, ours: c ? registry.atProperties(c) : [], tailwind: expected.get(cls)?.atProperties };
+        return {
+          cls,
+          ours: c ? registry.atProperties(c, bothPalettes) : [],
+          tailwind: expected.get(cls)?.atProperties,
+        };
       })
       .filter((d) => JSON.stringify(d.ours) !== JSON.stringify(d.tailwind));
     expect(diffs).toEqual([]);
@@ -211,7 +220,7 @@ describe('Registry', () => {
     const list = registry.list();
     expect(list.length).toBeGreaterThanOrEqual(300);
     expect(list.filter((cls) => !ours(cls))).toEqual([]);
-    expect(list).toContain('bg-rose-950');
+    expect(list).toContain('bg-lotus-950');
   });
 
   it('appends !important to every value', () => {
@@ -230,7 +239,7 @@ describe('Registry', () => {
   it('reports the properties a class sets', () => {
     const c = parse('size-4');
     expect(c && registry.properties(c)).toEqual(['width', 'height']);
-    const placeholder = parse('placeholder-red-500');
+    const placeholder = parse('placeholder-chili-500');
     expect(placeholder && registry.properties(placeholder)).toEqual(['color']);
   });
 

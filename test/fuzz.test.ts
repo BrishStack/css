@@ -95,7 +95,7 @@ const SHAPES: ((p: string) => string)[] = [
   (p) => `w-[${p}]`,
   (p) => `bg-[${p}]`,
   (p) => `[color:${p}]`,
-  (p) => `bg-red-500/[${p}]`,
+  (p) => `bg-chili-500/[${p}]`,
   (p) => `hover:md:text-[${p}]!`,
   (p) => `!shadow-[${p}]`,
   (p) => `content-[${p}]`,

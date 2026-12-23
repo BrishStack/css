@@ -217,7 +217,7 @@ export function filters(r: Registry): void {
     },
     {
       modifier: true,
-      values: ['none', 'inherit', ...keys('--drop-shadow'), 'black', 'red-500', 'current'],
+      values: ['none', 'inherit', ...keys('--drop-shadow'), 'black', 'chili-500', 'current'],
       atProperties: () => FILTER_PROPS,
     },
   );

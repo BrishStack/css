@@ -17,57 +17,57 @@ const CATEGORIES = [
   {
     name: 'Design',
     description: 'Color tools, vector editors, icon packs, and typography utilities crafted for clean interfaces.',
-    color: 'bg-pink-100 text-pink-800 dark:bg-pink-950/60 dark:text-pink-300',
-    iconBg: 'bg-pink-600 text-white',
+    color: 'bg-lotus-100 text-lotus-800 dark:bg-lotus-950/60 dark:text-lotus-300',
+    iconBg: 'bg-lotus-600 text-white',
     glyph: 'D',
   },
   {
     name: 'Developer Tools',
     description: 'Lightweight CLIs, CSS engines, edge runtimes, and API clients with zero unnecessary bloat.',
-    color: 'bg-sky-100 text-sky-800 dark:bg-sky-950/60 dark:text-sky-300',
-    iconBg: 'bg-sky-600 text-white',
+    color: 'bg-river-100 text-river-800 dark:bg-river-950/60 dark:text-river-300',
+    iconBg: 'bg-river-600 text-white',
     glyph: 'Dev',
   },
   {
     name: 'Productivity',
     description: 'Calm task managers, keyboard-first launchers, and focus timers that respect your attention.',
-    color: 'bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300',
-    iconBg: 'bg-amber-600 text-white',
+    color: 'bg-mango-100 text-mango-800 dark:bg-mango-950/60 dark:text-mango-300',
+    iconBg: 'bg-mango-600 text-white',
     glyph: 'P',
   },
   {
     name: 'Analytics',
     description: 'Privacy-friendly traffic metrics, uptime monitors, and event pipelines without cookie banners.',
-    color: 'bg-purple-100 text-purple-800 dark:bg-purple-950/60 dark:text-purple-300',
-    iconBg: 'bg-purple-600 text-white',
+    color: 'bg-plum-100 text-plum-800 dark:bg-plum-950/60 dark:text-plum-300',
+    iconBg: 'bg-plum-600 text-white',
     glyph: 'A',
   },
   {
     name: 'Writing',
     description: 'Distraction-free editors, newsletter studios, and static publishing tools for essays and docs.',
-    color: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300',
-    iconBg: 'bg-emerald-600 text-white',
+    color: 'bg-jade-100 text-jade-800 dark:bg-jade-950/60 dark:text-jade-300',
+    iconBg: 'bg-jade-600 text-white',
     glyph: 'W',
   },
   {
     name: 'Marketing',
     description: 'Simple landing page builders, changelog widgets, and honest email tools for small teams.',
-    color: 'bg-orange-100 text-orange-800 dark:bg-orange-950/60 dark:text-orange-300',
-    iconBg: 'bg-orange-600 text-white',
+    color: 'bg-clay-100 text-clay-800 dark:bg-clay-950/60 dark:text-clay-300',
+    iconBg: 'bg-clay-600 text-white',
     glyph: 'M',
   },
   {
     name: 'AI & Automation',
     description: 'Local-first assistants, workflow triggers, and focused helpers built around predictable output.',
-    color: 'bg-indigo-100 text-indigo-800 dark:bg-indigo-950/60 dark:text-indigo-300',
-    iconBg: 'bg-indigo-600 text-white',
+    color: 'bg-dusk-100 text-dusk-800 dark:bg-dusk-950/60 dark:text-dusk-300',
+    iconBg: 'bg-dusk-600 text-white',
     glyph: 'AI',
   },
   {
     name: 'Open Source',
     description: 'MIT and Apache licensed software you can inspect, self-host, and fork without lock-in.',
-    color: 'bg-teal-100 text-teal-800 dark:bg-teal-950/60 dark:text-teal-300',
-    iconBg: 'bg-teal-600 text-white',
+    color: 'bg-lagoon-100 text-lagoon-800 dark:bg-lagoon-950/60 dark:text-lagoon-300',
+    iconBg: 'bg-lagoon-600 text-white',
     glyph: 'OS',
   },
 ];
@@ -93,7 +93,7 @@ const SEED_TOOLS = [
       'Scoped @theme design tokens and custom variants',
       'Built-in class merging helper for component libraries',
     ],
-    color: 'bg-emerald-600 text-white',
+    color: 'bg-jade-600 text-white',
   },
   {
     id: 'brishstack-js',
@@ -115,7 +115,7 @@ const SEED_TOOLS = [
       'Clean interop with standard Web Components',
       'Works directly from native ES modules',
     ],
-    color: 'bg-blue-600 text-white',
+    color: 'bg-cobalt-600 text-white',
   },
   {
     id: 'pulse-analytics',
@@ -137,7 +137,7 @@ const SEED_TOOLS = [
       'CSV export and simple JSON API',
       'Real-time referrer and UTM campaign breakdown',
     ],
-    color: 'bg-purple-600 text-white',
+    color: 'bg-plum-600 text-white',
   },
   {
     id: 'field-notes',
@@ -159,7 +159,7 @@ const SEED_TOOLS = [
       'Custom domains with automatic TLS',
       'Built-in footnote and citation formatting',
     ],
-    color: 'bg-amber-600 text-white',
+    color: 'bg-mango-600 text-white',
   },
   {
     id: 'kestrel-edge',
@@ -181,7 +181,7 @@ const SEED_TOOLS = [
       'Streaming request logs with latency percentiles',
       'Branch preview URLs for every pull request',
     ],
-    color: 'bg-sky-600 text-white',
+    color: 'bg-river-600 text-white',
   },
   {
     id: 'palette-box',
@@ -203,7 +203,7 @@ const SEED_TOOLS = [
       'One-click export to CSS variables and JSON',
       'Colorblindness simulation overlay',
     ],
-    color: 'bg-pink-600 text-white',
+    color: 'bg-lotus-600 text-white',
   },
   {
     id: 'glyph-icons',
@@ -225,7 +225,7 @@ const SEED_TOOLS = [
       'Copy raw SVG or React/Web Component snippets',
       'MIT licensed for commercial and personal projects',
     ],
-    color: 'bg-rose-600 text-white',
+    color: 'bg-lotus-600 text-white',
   },
   {
     id: 'typeframe',
@@ -247,7 +247,7 @@ const SEED_TOOLS = [
       'Shareable specimen URLs for client reviews',
       'Exports clean custom property definitions',
     ],
-    color: 'bg-fuchsia-600 text-white',
+    color: 'bg-orchid-600 text-white',
   },
   {
     id: 'daybook',
@@ -269,7 +269,7 @@ const SEED_TOOLS = [
       'Offline-first storage with encrypted sync',
       'Weekly review summary of completed priorities',
     ],
-    color: 'bg-amber-500 text-white',
+    color: 'bg-mango-500 text-white',
   },
   {
     id: 'focus-bell',
@@ -291,7 +291,7 @@ const SEED_TOOLS = [
       'Global hotkey to pause or start a sprint',
       'Minimal menu bar countdown display',
     ],
-    color: 'bg-yellow-600 text-white',
+    color: 'bg-turmeric-600 text-white',
   },
   {
     id: 'quickclip',
@@ -313,7 +313,7 @@ const SEED_TOOLS = [
       'Ignores password managers automatically',
       'Lightweight native footprint under 15 MB RAM',
     ],
-    color: 'bg-lime-600 text-white',
+    color: 'bg-moss-600 text-white',
   },
   {
     id: 'beacon-uptime',
@@ -335,7 +335,7 @@ const SEED_TOOLS = [
       'Automated SSL certificate expiration alerts',
       'Webhook integrations with HMAC verification',
     ],
-    color: 'bg-violet-600 text-white',
+    color: 'bg-iris-600 text-white',
   },
   {
     id: 'quill-docs',
@@ -357,7 +357,7 @@ const SEED_TOOLS = [
       'Light and dark code highlighting themes',
       'Edit-this-page links directly to GitHub or GitLab',
     ],
-    color: 'bg-emerald-700 text-white',
+    color: 'bg-jade-700 text-white',
   },
   {
     id: 'looma-notes',
@@ -379,7 +379,7 @@ const SEED_TOOLS = [
       'Email digest sent automatically to subscribers',
       'Category tags for features, fixes, and improvements',
     ],
-    color: 'bg-orange-600 text-white',
+    color: 'bg-clay-600 text-white',
   },
   {
     id: 'inkwell-mail',
@@ -401,7 +401,7 @@ const SEED_TOOLS = [
       'One-click list import and unsubscribe handling',
       'Transparent bounce and open-rate summaries',
     ],
-    color: 'bg-red-600 text-white',
+    color: 'bg-chili-600 text-white',
   },
   {
     id: 'local-prompt',
@@ -423,7 +423,7 @@ const SEED_TOOLS = [
       'Git-friendly plain JSON prompt library',
       'Strict local storage with zero telemetry',
     ],
-    color: 'bg-indigo-600 text-white',
+    color: 'bg-dusk-600 text-white',
   },
   {
     id: 'flowhook',
@@ -445,7 +445,7 @@ const SEED_TOOLS = [
       'Built-in rate limiting and secret signing helpers',
       'Optional AI step to summarize or classify payloads',
     ],
-    color: 'bg-indigo-700 text-white',
+    color: 'bg-dusk-700 text-white',
   },
   {
     id: 'sqlite-studio',
@@ -467,7 +467,7 @@ const SEED_TOOLS = [
       'Keyboard-driven SQL editor with autocomplete',
       'Apache-2.0 licensed and fully offline',
     ],
-    color: 'bg-teal-600 text-white',
+    color: 'bg-lagoon-600 text-white',
   },
   {
     id: 'gitbeam',
@@ -489,7 +489,7 @@ const SEED_TOOLS = [
       'SSH key management and fine-grained repo tokens',
       'Built-in SQLite backup command',
     ],
-    color: 'bg-cyan-700 text-white',
+    color: 'bg-river-700 text-white',
   },
   {
     id: 'schema-desk',
@@ -511,7 +511,7 @@ const SEED_TOOLS = [
       'Saves environment variables strictly in localStorage',
       'Zero cloud sync required',
     ],
-    color: 'bg-slate-700 text-white',
+    color: 'bg-steel-700 text-white',
   },
 ];
 
@@ -579,8 +579,8 @@ function getCategoryMeta(name) {
     CATEGORIES.find((cat) => cat.name === name) ?? {
       name,
       description: 'Independent software curated by the community.',
-      color: 'bg-neutral-100 text-neutral-800 dark:bg-neutral-800 dark:text-neutral-200',
-      iconBg: 'bg-neutral-700 text-white',
+      color: 'bg-ash-100 text-ash-800 dark:bg-ash-800 dark:text-ash-200',
+      iconBg: 'bg-ash-700 text-white',
       glyph: name.slice(0, 2).toUpperCase(),
     }
   );
@@ -588,12 +588,12 @@ function getCategoryMeta(name) {
 
 function getPricingClass(pricing) {
   if (pricing === 'Free') {
-    return 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300';
+    return 'bg-jade-100 text-jade-800 dark:bg-jade-950/60 dark:text-jade-300';
   }
   if (pricing === 'Freemium') {
-    return 'bg-blue-100 text-blue-800 dark:bg-blue-950/60 dark:text-blue-300';
+    return 'bg-cobalt-100 text-cobalt-800 dark:bg-cobalt-950/60 dark:text-cobalt-300';
   }
-  return 'bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300';
+  return 'bg-mango-100 text-mango-800 dark:bg-mango-950/60 dark:text-mango-300';
 }
 
 function getMonogram(name) {
@@ -678,8 +678,8 @@ function initSharedChrome() {
   document.querySelectorAll('[data-nav-link]').forEach((link) => {
     if (link.dataset.navLink === page) {
       link.setAttribute('aria-current', 'page');
-      link.classList.add('text-neutral-950', 'dark:text-white', 'bg-neutral-100', 'dark:bg-neutral-800');
-      link.classList.remove('text-neutral-600', 'dark:text-neutral-400');
+      link.classList.add('text-ash-950', 'dark:text-white', 'bg-ash-100', 'dark:bg-ash-800');
+      link.classList.remove('text-ash-600', 'dark:text-ash-400');
     }
   });
 }
@@ -694,22 +694,22 @@ function renderToolCard(tool, upvotedSet) {
     .slice(0, 3)
     .map(
       (tag) =>
-        `<span class="rounded-md bg-neutral-100 px-2 py-0.5 font-mono text-[11px] text-neutral-600 dark:bg-neutral-800 dark:text-neutral-300">#${escapeHtml(tag)}</span>`,
+        `<span class="rounded-md bg-ash-100 px-2 py-0.5 font-mono text-[11px] text-ash-600 dark:bg-ash-800 dark:text-ash-300">#${escapeHtml(tag)}</span>`,
     )
     .join('');
 
   return `
-    <article class="group flex h-full flex-col rounded-2xl border border-neutral-200 bg-white p-5 transition-all hover:border-neutral-300 hover:shadow-sm dark:border-neutral-800 dark:bg-neutral-900 dark:hover:border-neutral-700">
+    <article class="group flex h-full flex-col rounded-2xl border border-ash-200 bg-white p-5 transition-all hover:border-ash-300 hover:shadow-sm dark:border-ash-800 dark:bg-ash-900 dark:hover:border-ash-700">
       <div class="flex items-start justify-between gap-3">
         <a href="tool.html?id=${encodeURIComponent(tool.id)}" class="flex min-w-0 items-center gap-3 focus:outline-none">
           <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-sm font-bold shadow-xs ${escapeHtml(tool.color || catMeta.iconBg)}">
             ${escapeHtml(monogram)}
           </div>
           <div class="min-w-0">
-            <h2 class="truncate text-base font-semibold tracking-tight text-neutral-900 group-hover:text-emerald-700 dark:text-neutral-100 dark:group-hover:text-emerald-400">
+            <h2 class="truncate text-base font-semibold tracking-tight text-ash-900 group-hover:text-jade-700 dark:text-ash-100 dark:group-hover:text-jade-400">
               ${escapeHtml(tool.name)}
             </h2>
-            <p class="truncate text-xs text-neutral-500 dark:text-neutral-400">${escapeHtml(tool.platform || 'Web')}</p>
+            <p class="truncate text-xs text-ash-500 dark:text-ash-400">${escapeHtml(tool.platform || 'Web')}</p>
           </div>
         </a>
         <button
@@ -719,8 +719,8 @@ function renderToolCard(tool, upvotedSet) {
           aria-label="Upvote ${escapeHtml(tool.name)} (${count} upvotes)"
           class="flex shrink-0 flex-col items-center justify-center rounded-xl border px-2.5 py-1.5 text-xs font-semibold transition-colors ${
             isUpvoted
-              ? 'border-emerald-500 bg-emerald-50 text-emerald-700 dark:border-emerald-500/70 dark:bg-emerald-950/60 dark:text-emerald-300'
-              : 'border-neutral-200 bg-neutral-50 text-neutral-700 hover:border-neutral-300 hover:bg-neutral-100 dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-200 dark:hover:border-neutral-600'
+              ? 'border-jade-500 bg-jade-50 text-jade-700 dark:border-jade-500/70 dark:bg-jade-950/60 dark:text-jade-300'
+              : 'border-ash-200 bg-ash-50 text-ash-700 hover:border-ash-300 hover:bg-ash-100 dark:border-ash-700 dark:bg-ash-800 dark:text-ash-200 dark:hover:border-ash-600'
           }"
         >
           <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="${isUpvoted ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -730,7 +730,7 @@ function renderToolCard(tool, upvotedSet) {
         </button>
       </div>
 
-      <p class="mt-3 flex-1 text-sm leading-relaxed text-neutral-600 dark:text-neutral-300">
+      <p class="mt-3 flex-1 text-sm leading-relaxed text-ash-600 dark:text-ash-300">
         ${escapeHtml(tool.tagline)}
       </p>
 
@@ -741,14 +741,14 @@ function renderToolCard(tool, upvotedSet) {
         <span class="rounded-full px-2.5 py-0.5 text-xs font-medium ${pricingClass}">
           ${escapeHtml(tool.pricing)}
         </span>
-        ${tool.isSubmitted ? '<span class="rounded-full bg-neutral-900 px-2 py-0.5 text-[11px] font-medium text-white dark:bg-white dark:text-neutral-900">Community</span>' : ''}
+        ${tool.isSubmitted ? '<span class="rounded-full bg-ash-900 px-2 py-0.5 text-[11px] font-medium text-white dark:bg-white dark:text-ash-900">Community</span>' : ''}
       </div>
 
-      <div class="mt-4 flex items-center justify-between gap-2 border-t border-neutral-100 pt-3 dark:border-neutral-800">
+      <div class="mt-4 flex items-center justify-between gap-2 border-t border-ash-100 pt-3 dark:border-ash-800">
         <div class="flex flex-wrap gap-1">${tagsHtml}</div>
         <a
           href="tool.html?id=${encodeURIComponent(tool.id)}"
-          class="shrink-0 text-xs font-medium text-neutral-600 transition-colors hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-white"
+          class="shrink-0 text-xs font-medium text-ash-600 transition-colors hover:text-ash-950 dark:text-ash-400 dark:hover:text-white"
         >
           Details →
         </a>
@@ -793,15 +793,15 @@ function initIndexPage() {
             aria-pressed="${active}"
             class="inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-medium whitespace-nowrap transition-colors ${
               active
-                ? 'border-neutral-900 bg-neutral-900 text-white dark:border-white dark:bg-white dark:text-neutral-950'
-                : 'border-neutral-200 bg-white text-neutral-700 hover:border-neutral-300 hover:bg-neutral-50 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-300 dark:hover:border-neutral-700'
+                ? 'border-ash-900 bg-ash-900 text-white dark:border-white dark:bg-white dark:text-ash-950'
+                : 'border-ash-200 bg-white text-ash-700 hover:border-ash-300 hover:bg-ash-50 dark:border-ash-800 dark:bg-ash-900 dark:text-ash-300 dark:hover:border-ash-700'
             }"
           >
             <span>${escapeHtml(name)}</span>
             <span class="rounded-full px-1.5 py-0.2 text-[10px] tabular-nums ${
               active
-                ? 'bg-white/20 text-white dark:bg-neutral-900/15 dark:text-neutral-900'
-                : 'bg-neutral-100 text-neutral-500 dark:bg-neutral-800 dark:text-neutral-400'
+                ? 'bg-white/20 text-white dark:bg-ash-900/15 dark:text-ash-900'
+                : 'bg-ash-100 text-ash-500 dark:bg-ash-800 dark:text-ash-400'
             }">${count}</span>
           </button>
         `;
@@ -976,7 +976,7 @@ function initToolPage() {
     container.innerHTML = `
       <div class="grid gap-8 lg:grid-cols-3">
         <div class="lg:col-span-2">
-          <div class="rounded-2xl border border-neutral-200 bg-white p-6 sm:p-8 dark:border-neutral-800 dark:bg-neutral-900">
+          <div class="rounded-2xl border border-ash-200 bg-white p-6 sm:p-8 dark:border-ash-800 dark:bg-ash-900">
             <div class="flex flex-wrap items-start justify-between gap-4">
               <div class="flex items-center gap-4">
                 <div class="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl text-xl font-bold shadow-xs ${escapeHtml(tool.color || catMeta.iconBg)}">
@@ -984,12 +984,12 @@ function initToolPage() {
                 </div>
                 <div>
                   <div class="flex flex-wrap items-center gap-2">
-                    <h1 class="text-2xl font-bold tracking-tight text-neutral-950 sm:text-3xl dark:text-white">
+                    <h1 class="text-2xl font-bold tracking-tight text-ash-950 sm:text-3xl dark:text-white">
                       ${escapeHtml(tool.name)}
                     </h1>
-                    ${tool.isSubmitted ? '<span class="rounded-full bg-neutral-900 px-2.5 py-0.5 text-xs font-medium text-white dark:bg-white dark:text-neutral-900">Community</span>' : ''}
+                    ${tool.isSubmitted ? '<span class="rounded-full bg-ash-900 px-2.5 py-0.5 text-xs font-medium text-white dark:bg-white dark:text-ash-900">Community</span>' : ''}
                   </div>
-                  <p class="mt-1 text-base text-neutral-600 dark:text-neutral-300">${escapeHtml(tool.tagline)}</p>
+                  <p class="mt-1 text-base text-ash-600 dark:text-ash-300">${escapeHtml(tool.tagline)}</p>
                 </div>
               </div>
             </div>
@@ -1004,17 +1004,17 @@ function initToolPage() {
               <span class="rounded-full px-3 py-1 text-xs font-medium ${pricingClass}">
                 ${escapeHtml(tool.pricing)}
               </span>
-              <span class="rounded-full bg-neutral-100 px-3 py-1 text-xs font-medium text-neutral-700 dark:bg-neutral-800 dark:text-neutral-300">
+              <span class="rounded-full bg-ash-100 px-3 py-1 text-xs font-medium text-ash-700 dark:bg-ash-800 dark:text-ash-300">
                 ${escapeHtml(tool.platform || 'Web')}
               </span>
             </div>
 
-            <div class="mt-6 flex flex-wrap items-center gap-3 border-t border-neutral-100 pt-6 dark:border-neutral-800">
+            <div class="mt-6 flex flex-wrap items-center gap-3 border-t border-ash-100 pt-6 dark:border-ash-800">
               <a
                 href="${escapeHtml(siteHref)}"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="inline-flex items-center gap-2 rounded-full bg-neutral-900 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-neutral-700 dark:bg-white dark:text-neutral-950 dark:hover:bg-neutral-200"
+                class="inline-flex items-center gap-2 rounded-full bg-ash-900 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-ash-700 dark:bg-white dark:text-ash-950 dark:hover:bg-ash-200"
               >
                 <span>Visit Site</span>
                 <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1029,8 +1029,8 @@ function initToolPage() {
                 aria-pressed="${isUpvoted}"
                 class="inline-flex items-center gap-2 rounded-full border px-5 py-2.5 text-sm font-semibold transition-colors ${
                   isUpvoted
-                    ? 'border-emerald-500 bg-emerald-50 text-emerald-700 dark:border-emerald-500/70 dark:bg-emerald-950/60 dark:text-emerald-300'
-                    : 'border-neutral-300 bg-white text-neutral-800 hover:bg-neutral-50 dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-100 dark:hover:bg-neutral-700'
+                    ? 'border-jade-500 bg-jade-50 text-jade-700 dark:border-jade-500/70 dark:bg-jade-950/60 dark:text-jade-300'
+                    : 'border-ash-300 bg-white text-ash-800 hover:bg-ash-50 dark:border-ash-700 dark:bg-ash-800 dark:text-ash-100 dark:hover:bg-ash-700'
                 }"
               >
                 <svg class="h-4 w-4" viewBox="0 0 24 24" fill="${isUpvoted ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1042,19 +1042,19 @@ function initToolPage() {
             </div>
           </div>
 
-          <section class="mt-6 rounded-2xl border border-neutral-200 bg-white p-6 sm:p-8 dark:border-neutral-800 dark:bg-neutral-900">
-            <h2 class="text-lg font-semibold tracking-tight text-neutral-950 dark:text-white">About ${escapeHtml(tool.name)}</h2>
-            <p class="mt-3 text-sm leading-7 text-neutral-600 sm:text-base dark:text-neutral-300">
+          <section class="mt-6 rounded-2xl border border-ash-200 bg-white p-6 sm:p-8 dark:border-ash-800 dark:bg-ash-900">
+            <h2 class="text-lg font-semibold tracking-tight text-ash-950 dark:text-white">About ${escapeHtml(tool.name)}</h2>
+            <p class="mt-3 text-sm leading-7 text-ash-600 sm:text-base dark:text-ash-300">
               ${escapeHtml(tool.description)}
             </p>
 
-            <h3 class="mt-8 text-base font-semibold tracking-tight text-neutral-950 dark:text-white">Key features</h3>
+            <h3 class="mt-8 text-base font-semibold tracking-tight text-ash-950 dark:text-white">Key features</h3>
             <ul class="mt-3 space-y-2.5">
               ${featuresList
                 .map(
                   (feat) => `
-                <li class="flex items-start gap-2.5 text-sm text-neutral-700 dark:text-neutral-300">
-                  <svg class="mt-0.5 h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <li class="flex items-start gap-2.5 text-sm text-ash-700 dark:text-ash-300">
+                  <svg class="mt-0.5 h-4 w-4 shrink-0 text-jade-600 dark:text-jade-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <polyline points="20 6 9 17 4 12"></polyline>
                   </svg>
                   <span>${escapeHtml(feat)}</span>
@@ -1067,50 +1067,50 @@ function initToolPage() {
         </div>
 
         <aside class="space-y-6">
-          <div class="rounded-2xl border border-neutral-200 bg-white p-6 dark:border-neutral-800 dark:bg-neutral-900">
-            <h2 class="text-sm font-semibold tracking-wide text-neutral-500 uppercase dark:text-neutral-400">Details</h2>
-            <dl class="mt-4 divide-y divide-neutral-100 text-sm dark:divide-neutral-800">
+          <div class="rounded-2xl border border-ash-200 bg-white p-6 dark:border-ash-800 dark:bg-ash-900">
+            <h2 class="text-sm font-semibold tracking-wide text-ash-500 uppercase dark:text-ash-400">Details</h2>
+            <dl class="mt-4 divide-y divide-ash-100 text-sm dark:divide-ash-800">
               <div class="flex items-center justify-between py-3">
-                <dt class="text-neutral-500 dark:text-neutral-400">Pricing</dt>
-                <dd class="font-medium text-neutral-900 dark:text-neutral-100">${escapeHtml(tool.pricing)}</dd>
+                <dt class="text-ash-500 dark:text-ash-400">Pricing</dt>
+                <dd class="font-medium text-ash-900 dark:text-ash-100">${escapeHtml(tool.pricing)}</dd>
               </div>
               <div class="flex items-center justify-between py-3">
-                <dt class="text-neutral-500 dark:text-neutral-400">Platform</dt>
-                <dd class="font-medium text-neutral-900 dark:text-neutral-100">${escapeHtml(tool.platform || 'Web')}</dd>
+                <dt class="text-ash-500 dark:text-ash-400">Platform</dt>
+                <dd class="font-medium text-ash-900 dark:text-ash-100">${escapeHtml(tool.platform || 'Web')}</dd>
               </div>
               <div class="flex items-center justify-between py-3">
-                <dt class="text-neutral-500 dark:text-neutral-400">Founded</dt>
-                <dd class="font-medium tabular-nums text-neutral-900 dark:text-neutral-100">${escapeHtml(tool.founded || '2025')}</dd>
+                <dt class="text-ash-500 dark:text-ash-400">Founded</dt>
+                <dd class="font-medium tabular-nums text-ash-900 dark:text-ash-100">${escapeHtml(tool.founded || '2025')}</dd>
               </div>
               <div class="flex items-center justify-between py-3">
-                <dt class="text-neutral-500 dark:text-neutral-400">Category</dt>
+                <dt class="text-ash-500 dark:text-ash-400">Category</dt>
                 <dd>
-                  <a href="index.html?cat=${encodeURIComponent(tool.category)}" class="font-medium text-emerald-700 hover:underline dark:text-emerald-400">
+                  <a href="index.html?cat=${encodeURIComponent(tool.category)}" class="font-medium text-jade-700 hover:underline dark:text-jade-400">
                     ${escapeHtml(tool.category)}
                   </a>
                 </dd>
               </div>
             </dl>
 
-            <div class="mt-5 border-t border-neutral-100 pt-5 dark:border-neutral-800">
-              <h3 class="text-xs font-semibold tracking-wide text-neutral-500 uppercase dark:text-neutral-400">Tags</h3>
+            <div class="mt-5 border-t border-ash-100 pt-5 dark:border-ash-800">
+              <h3 class="text-xs font-semibold tracking-wide text-ash-500 uppercase dark:text-ash-400">Tags</h3>
               <div class="mt-3 flex flex-wrap gap-1.5">
                 ${(tool.tags ?? [])
                   .map(
                     (tag) =>
-                      `<a href="index.html?q=${encodeURIComponent(tag)}" class="rounded-md bg-neutral-100 px-2.5 py-1 font-mono text-xs text-neutral-700 transition-colors hover:bg-neutral-200 dark:bg-neutral-800 dark:text-neutral-300 dark:hover:bg-neutral-700">#${escapeHtml(tag)}</a>`,
+                      `<a href="index.html?q=${encodeURIComponent(tag)}" class="rounded-md bg-ash-100 px-2.5 py-1 font-mono text-xs text-ash-700 transition-colors hover:bg-ash-200 dark:bg-ash-800 dark:text-ash-300 dark:hover:bg-ash-700">#${escapeHtml(tag)}</a>`,
                   )
                   .join('')}
               </div>
             </div>
           </div>
 
-          <div class="rounded-2xl border border-neutral-200 bg-neutral-50 p-6 dark:border-neutral-800 dark:bg-neutral-900/60">
-            <h3 class="text-sm font-semibold text-neutral-900 dark:text-white">Know an alternative?</h3>
-            <p class="mt-1.5 text-sm text-neutral-600 dark:text-neutral-400">Share your favorite indie tool and it will appear in the directory immediately.</p>
+          <div class="rounded-2xl border border-ash-200 bg-ash-50 p-6 dark:border-ash-800 dark:bg-ash-900/60">
+            <h3 class="text-sm font-semibold text-ash-900 dark:text-white">Know an alternative?</h3>
+            <p class="mt-1.5 text-sm text-ash-600 dark:text-ash-400">Share your favorite indie tool and it will appear in the directory immediately.</p>
             <a
               href="submit.html"
-              class="mt-4 inline-flex items-center rounded-full border border-neutral-300 bg-white px-4 py-2 text-xs font-semibold text-neutral-900 transition-colors hover:bg-neutral-100 dark:border-neutral-700 dark:bg-neutral-800 dark:text-white dark:hover:bg-neutral-700"
+              class="mt-4 inline-flex items-center rounded-full border border-ash-300 bg-white px-4 py-2 text-xs font-semibold text-ash-900 transition-colors hover:bg-ash-100 dark:border-ash-700 dark:bg-ash-800 dark:text-white dark:hover:bg-ash-700"
             >
               Submit a tool →
             </a>
@@ -1120,8 +1120,8 @@ function initToolPage() {
 
       <section class="mt-12">
         <div class="mb-5 flex items-center justify-between gap-4">
-          <h2 class="text-xl font-bold tracking-tight text-neutral-950 dark:text-white">Related &amp; alternative tools</h2>
-          <a href="index.html" class="text-sm font-medium text-neutral-600 hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-white">Browse all →</a>
+          <h2 class="text-xl font-bold tracking-tight text-ash-950 dark:text-white">Related &amp; alternative tools</h2>
+          <a href="index.html" class="text-sm font-medium text-ash-600 hover:text-ash-950 dark:text-ash-400 dark:hover:text-white">Browse all →</a>
         </div>
         <div id="related-grid" class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           ${related.map((item) => renderToolCard(item, upvoted)).join('')}
@@ -1163,33 +1163,33 @@ function initCategoriesPage() {
     const featured = tools.slice(0, 3);
 
     return `
-      <article class="flex h-full flex-col rounded-2xl border border-neutral-200 bg-white p-6 transition-all hover:border-neutral-300 hover:shadow-sm dark:border-neutral-800 dark:bg-neutral-900 dark:hover:border-neutral-700">
+      <article class="flex h-full flex-col rounded-2xl border border-ash-200 bg-white p-6 transition-all hover:border-ash-300 hover:shadow-sm dark:border-ash-800 dark:bg-ash-900 dark:hover:border-ash-700">
         <div class="flex items-start justify-between gap-3">
           <div class="flex items-center gap-3">
             <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-sm font-bold ${cat.iconBg}">
               ${escapeHtml(cat.glyph)}
             </div>
             <div>
-              <h2 class="text-lg font-bold tracking-tight text-neutral-950 dark:text-white">${escapeHtml(cat.name)}</h2>
-              <span class="text-xs font-medium text-neutral-500 tabular-nums dark:text-neutral-400">
+              <h2 class="text-lg font-bold tracking-tight text-ash-950 dark:text-white">${escapeHtml(cat.name)}</h2>
+              <span class="text-xs font-medium text-ash-500 tabular-nums dark:text-ash-400">
                 ${tools.length} ${tools.length === 1 ? 'tool' : 'tools'}
               </span>
             </div>
           </div>
           <a
             href="index.html?cat=${encodeURIComponent(cat.name)}"
-            class="rounded-full bg-neutral-100 px-3 py-1.5 text-xs font-semibold text-neutral-800 transition-colors hover:bg-neutral-900 hover:text-white dark:bg-neutral-800 dark:text-neutral-200 dark:hover:bg-white dark:hover:text-neutral-950"
+            class="rounded-full bg-ash-100 px-3 py-1.5 text-xs font-semibold text-ash-800 transition-colors hover:bg-ash-900 hover:text-white dark:bg-ash-800 dark:text-ash-200 dark:hover:bg-white dark:hover:text-ash-950"
           >
             Browse
           </a>
         </div>
 
-        <p class="mt-3 text-sm leading-relaxed text-neutral-600 dark:text-neutral-300">
+        <p class="mt-3 text-sm leading-relaxed text-ash-600 dark:text-ash-300">
           ${escapeHtml(cat.description)}
         </p>
 
-        <div class="mt-5 flex-1 border-t border-neutral-100 pt-4 dark:border-neutral-800">
-          <div class="mb-2 text-[11px] font-semibold tracking-wider text-neutral-400 uppercase">Featured</div>
+        <div class="mt-5 flex-1 border-t border-ash-100 pt-4 dark:border-ash-800">
+          <div class="mb-2 text-[11px] font-semibold tracking-wider text-ash-400 uppercase">Featured</div>
           <ul class="space-y-2">
             ${featured
               .map(
@@ -1197,9 +1197,9 @@ function initCategoriesPage() {
               <li>
                 <a
                   href="tool.html?id=${encodeURIComponent(tool.id)}"
-                  class="flex items-center justify-between gap-3 rounded-lg px-2 py-1.5 text-sm transition-colors hover:bg-neutral-50 dark:hover:bg-neutral-800/70"
+                  class="flex items-center justify-between gap-3 rounded-lg px-2 py-1.5 text-sm transition-colors hover:bg-ash-50 dark:hover:bg-ash-800/70"
                 >
-                  <span class="truncate font-medium text-neutral-800 dark:text-neutral-200">${escapeHtml(tool.name)}</span>
+                  <span class="truncate font-medium text-ash-800 dark:text-ash-200">${escapeHtml(tool.name)}</span>
                   <span class="shrink-0 rounded-full px-2 py-0.5 text-[11px] font-medium ${getPricingClass(tool.pricing)}">
                     ${escapeHtml(tool.pricing)}
                   </span>
@@ -1235,22 +1235,22 @@ function initSubmitPage() {
     const submitted = getSubmittedTools();
     if (submitted.length === 0) {
       recentList.innerHTML =
-        '<p class="text-sm text-neutral-500 dark:text-neutral-400">No community submissions saved in this browser yet.</p>';
+        '<p class="text-sm text-ash-500 dark:text-ash-400">No community submissions saved in this browser yet.</p>';
       return;
     }
     recentList.innerHTML = `
-      <ul class="divide-y divide-neutral-100 dark:divide-neutral-800">
+      <ul class="divide-y divide-ash-100 dark:divide-ash-800">
         ${submitted
           .map(
             (tool) => `
           <li class="flex items-center justify-between gap-3 py-2.5">
             <div class="min-w-0">
-              <a href="tool.html?id=${encodeURIComponent(tool.id)}" class="truncate text-sm font-semibold text-neutral-900 hover:text-emerald-700 dark:text-neutral-100 dark:hover:text-emerald-400">
+              <a href="tool.html?id=${encodeURIComponent(tool.id)}" class="truncate text-sm font-semibold text-ash-900 hover:text-jade-700 dark:text-ash-100 dark:hover:text-jade-400">
                 ${escapeHtml(tool.name)}
               </a>
-              <p class="truncate text-xs text-neutral-500 dark:text-neutral-400">${escapeHtml(tool.category)} · ${escapeHtml(tool.pricing)}</p>
+              <p class="truncate text-xs text-ash-500 dark:text-ash-400">${escapeHtml(tool.category)} · ${escapeHtml(tool.pricing)}</p>
             </div>
-            <a href="tool.html?id=${encodeURIComponent(tool.id)}" class="shrink-0 text-xs font-medium text-emerald-700 hover:underline dark:text-emerald-400">View →</a>
+            <a href="tool.html?id=${encodeURIComponent(tool.id)}" class="shrink-0 text-xs font-medium text-jade-700 hover:underline dark:text-jade-400">View →</a>
           </li>
         `,
           )

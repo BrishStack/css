@@ -15,7 +15,9 @@ const VARIANTS = ['', 'hover:', 'md:', 'dark:', 'md:hover:', 'sm:', 'max-md:', '
 
 it('orders the whole corpus as Tailwind 4.3.5 does', async () => {
   const all = VARIANTS.flatMap((v) => classes.map((c) => v + c));
-  const ours = compile('@import "@brishstack/css";', { candidates: all }).classes;
+  const ours = compile('@import "@brishstack/css"; @import "@brishstack/css/presets/tailwind-colors.css";', {
+    candidates: all,
+  }).classes;
   const tw = (await twCompile('@import "tailwindcss";', { loadStylesheet, base: twRoot })).build(all);
   // Tailwind's order: each class at its first selector in the utilities layer.
   const bySelector = new Map(all.map((c) => [`.${escapeClass(c)}`, c]));

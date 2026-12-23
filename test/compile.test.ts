@@ -66,7 +66,7 @@ describe('compile', () => {
     expect(r.css).not.toContain('p-foo');
   });
 
-  it.each(['p-', 'p-foo', 'hover:', '-', '[', 'bg-red-500/', 'md:', 'w-[', 'foo:p-1', '[&_}p]:p-1'])(
+  it.each(['p-', 'p-foo', 'hover:', '-', '[', 'bg-chili-500/', 'md:', 'w-[', 'foo:p-1', '[&_}p]:p-1'])(
     'warns on %s without throwing',
     (raw) => {
       const r = run([raw, 'p-1']);
@@ -301,15 +301,16 @@ const twThemeVars = async (classes: string[], theme = '') => {
 };
 
 describe('used theme variables', () => {
+  const PRESET = '@import "@brishstack/css/presets/tailwind-colors.css";';
   const BRAND = '@theme { --color-brand: var(--color-red-500); }';
 
   it('follows var() inside a used theme value', () => {
-    const vars = themeVars(run(['bg-brand'], `${IMPORT}\n${BRAND}`).css);
+    const vars = themeVars(run(['bg-brand'], `${IMPORT}\n${PRESET}\n${BRAND}`).css);
     expect(vars).toContain('--color-brand');
     expect(vars).toContain('--color-red-500');
   });
 
-  it.each(['bg-red-500/0.3', 'text-lg/foo'])('a rejected class (%s) emits none of its variables', (raw) => {
+  it.each(['bg-chili-500/0.3', 'text-lg/foo'])('a rejected class (%s) emits none of its variables', (raw) => {
     const r = run([raw]);
     expect(r.classes).toEqual([]);
     expect(themeVars(r.css)).toEqual(themeVars(run([]).css));
@@ -338,7 +339,7 @@ describe('used theme variables', () => {
     [['bg-red-500/0.3'], ''],
     [['p-4', 'bg-red-500/50', 'text-sm', 'font-bold', 'rounded-lg', 'shadow-md'], ''],
   ])('match Tailwind for %j', async (classes, theme) => {
-    const ours = themeVars(run(classes, `${IMPORT}\n${theme}`).css);
+    const ours = themeVars(run(classes, `${IMPORT}\n${PRESET}\n${theme}`).css);
     expect(new Set(ours)).toEqual(new Set(await twThemeVars(classes, theme)));
   });
 });

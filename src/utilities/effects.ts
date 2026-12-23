@@ -125,7 +125,7 @@ export function effects(r: Registry): void {
     },
     {
       modifier: true,
-      values: ['', 'none', 'inner', 'inherit', 'initial', ...keys('--shadow'), 'black', 'red-500', 'current'],
+      values: ['', 'none', 'inner', 'inherit', 'initial', ...keys('--shadow'), 'black', 'chili-500', 'current'],
       atProperties: SHADOW_GROUP,
     },
   );
@@ -159,7 +159,7 @@ export function effects(r: Registry): void {
     },
     {
       modifier: true,
-      values: ['none', 'inherit', 'initial', ...keys('--text-shadow'), 'black', 'red-500', 'current'],
+      values: ['none', 'inherit', 'initial', ...keys('--text-shadow'), 'black', 'chili-500', 'current'],
       // Tailwind registers both for every text-shadow class
       atProperties: () => ['--bs-text-shadow-color', '--bs-text-shadow-alpha'],
     },
@@ -205,7 +205,7 @@ export function effects(r: Registry): void {
     },
     {
       modifier: true,
-      values: ['none', 'inherit', 'initial', ...keys('--inset-shadow'), 'black', 'red-500', 'current'],
+      values: ['none', 'inherit', 'initial', ...keys('--inset-shadow'), 'black', 'chili-500', 'current'],
       atProperties: SHADOW_GROUP,
     },
   );

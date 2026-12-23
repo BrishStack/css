@@ -9,13 +9,16 @@ import { gzipSync } from 'node:zlib';
 import { transform } from 'esbuild';
 import { compile as twCompile } from 'tailwindcss';
 import { compile, createEngine } from '../dist/index.js';
+import { defaultTheme } from '../dist/theme/defaults.js';
 import { createRegistry } from '../dist/utilities/index.js';
 
 const WARMUP = 3;
 const RUNS = 15;
 const PASSES = 5;
-const OURS = '@import "@brishstack/css";';
-const TW = '@import "tailwindcss";';
+// Both palettes on both sides: the classes listed below name our colours.
+const palette = [...defaultTheme].filter(([k]) => k.startsWith('--color-')).map(([k, v]) => `${k}: ${v};`);
+const OURS = '@import "@brishstack/css"; @import "@brishstack/css/presets/tailwind-colors.css";';
+const TW = `@import "tailwindcss"; @theme { ${palette.join(' ')} }`;
 const modules = fileURLToPath(new URL('../node_modules/', import.meta.url));
 const twRoot = join(modules, 'tailwindcss');
 const version = (pkg) => JSON.parse(readFileSync(join(modules, pkg, 'package.json'), 'utf8')).version;

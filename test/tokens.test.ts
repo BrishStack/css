@@ -10,7 +10,7 @@ describe('typed tokens', () => {
   it('lists sorted default theme tokens and merges @theme overrides', () => {
     const names = tokenNames();
     expect(names).toContain('--spacing');
-    expect(names).toContain('--color-blue-500');
+    expect(names).toContain('--color-cobalt-500');
     expect(names).toContain('--radius-md');
     expect(names).toEqual([...names].sort());
 
@@ -38,10 +38,10 @@ describe('typed tokens', () => {
   });
 
   it('returns typed CSS var() references from tokenVar()', () => {
-    const ref = tokenVar('--color-blue-500');
-    expect(ref).toBe('var(--color-blue-500)');
-    expectTypeOf(ref).toEqualTypeOf<'var(--color-blue-500)'>();
-    expectTypeOf<'--color-blue-500'>().toExtend<ColorToken>();
+    const ref = tokenVar('--color-cobalt-500');
+    expect(ref).toBe('var(--color-cobalt-500)');
+    expectTypeOf(ref).toEqualTypeOf<'var(--color-cobalt-500)'>();
+    expectTypeOf<'--color-cobalt-500'>().toExtend<ColorToken>();
     expectTypeOf<'--spacing'>().toExtend<ThemeToken>();
   });
 

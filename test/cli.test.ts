@@ -38,7 +38,7 @@ describe('bscss CLI', () => {
     mkdirSync(join(dir, 'node_modules'), { recursive: true });
     writeFileSync(join(dir, 'index.html'), '<button class="btn px-4 flex">Hi</button>');
     writeFileSync(join(dir, 'sub/card.tsx'), '<div class="card p-6"></div>');
-    writeFileSync(join(dir, 'node_modules/ignore.js'), '<div class="bg-pink-500"></div>');
+    writeFileSync(join(dir, 'node_modules/ignore.js'), '<div class="bg-lotus-500"></div>');
 
     const stdoutRes = runCli(['build', 'input.css'], dir);
     expect(stdoutRes.exitCode).toBe(0);
@@ -46,7 +46,7 @@ describe('bscss CLI', () => {
     expect(stdoutRes.stdout).toContain('.px-4');
     expect(stdoutRes.stdout).toContain('.flex');
     expect(stdoutRes.stdout).toContain('.card');
-    expect(stdoutRes.stdout).not.toContain('.bg-pink-500');
+    expect(stdoutRes.stdout).not.toContain('.bg-lotus-500');
 
     const fileRes = runCli(['build', 'input.css', '-o', 'out/styles.css', '--minify', '--content', 'index.html'], dir);
     expect(fileRes.exitCode).toBe(0);

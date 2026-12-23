@@ -7,7 +7,7 @@
 | Module | Job |
 |---|---|
 | `config.ts` | Reads the input: `@import`, `@theme` (including scoped `@theme dark` / `@theme [selector]`), `@base`, `@components`, `@utilities`, `@variants`, legacy single-item directives, `@prefix`, `@source`, and warnings |
-| `theme/*` | The default theme and palette (including `mauve`, `mist`, `olive`, `taupe`), and the `Theme` that tracks which variables are used |
+| `theme/*` | The default theme and palette (`colors.ts`; Tailwind's colours are in `tailwind-colors.ts`, added by the preset import), and the `Theme` that tracks which variables are used |
 | `parse.ts` | Splits a candidate into variants, root, value, modifier, `!` and `-` |
 | `registry.ts`, `utilities/*` | Maps a root and value to declarations; one file per utility family |
 | `variants.ts` | Wraps a rule in a selector or at-rule for each variant, and gives each variant an order |

@@ -243,8 +243,8 @@ function initResultsPage() {
         const href = `results.html?q=${encodeURIComponent(query)}&tab=${encodeURIComponent(tab)}`;
         return `<a href="${href}" class="border-b-2 pb-2 text-sm font-medium capitalize ${
           active
-            ? 'border-blue-600 text-blue-600 dark:border-blue-400 dark:text-blue-400'
-            : 'border-transparent text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100'
+            ? 'border-cobalt-600 text-cobalt-600 dark:border-cobalt-400 dark:text-cobalt-400'
+            : 'border-transparent text-ash-500 hover:text-ash-900 dark:text-ash-400 dark:hover:text-ash-100'
         }">${escapeHtml(tab)} <span class="font-mono text-xs opacity-70">(${count})</span></a>`;
       })
       .join('');
@@ -267,21 +267,21 @@ function initResultsPage() {
         .map(
           (item) => `
           <article class="space-y-1">
-            <div class="flex items-center gap-2 font-mono text-xs text-neutral-500">
+            <div class="flex items-center gap-2 font-mono text-xs text-ash-500">
               <span>${escapeHtml(item.domain)}</span>
               <span>·</span>
               <span class="uppercase">${escapeHtml(item.category)}</span>
               <span>·</span>
               <span>${escapeHtml(item.updated)}</span>
             </div>
-            <h2 class="text-lg font-semibold text-blue-700 hover:underline dark:text-blue-400">
+            <h2 class="text-lg font-semibold text-cobalt-700 hover:underline dark:text-cobalt-400">
               <a href="${escapeHtml(item.url)}"${targetAttr}>${escapeHtml(item.title)}</a>
             </h2>
-            <p class="max-w-2xl text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">${escapeHtml(item.snippet)}</p>
+            <p class="max-w-2xl text-sm leading-relaxed text-ash-600 dark:text-ash-400">${escapeHtml(item.snippet)}</p>
           </article>`,
         )
         .join('')
-    : `<div class="rounded-xl border border-neutral-200 p-8 text-center text-sm text-neutral-500">No results matched <strong>${escapeHtml(query)}</strong>. Try a broader term like <code>css</code>, <code>runtime</code>, or <code>news</code>.</div>`;
+    : `<div class="rounded-xl border border-ash-200 p-8 text-center text-sm text-ash-500">No results matched <strong>${escapeHtml(query)}</strong>. Try a broader term like <code>css</code>, <code>runtime</code>, or <code>news</code>.</div>`;
 
   const paginationEl = document.getElementById('results-pagination');
   if (paginationEl && totalPages > 1) {
@@ -289,7 +289,7 @@ function initResultsPage() {
       .map((p) => {
         const href = `results.html?q=${encodeURIComponent(query)}&tab=${encodeURIComponent(activeTab)}&page=${p}`;
         return `<a href="${href}" class="rounded-md border px-3 py-1.5 text-xs font-medium ${
-          p === safePage ? 'border-blue-600 bg-blue-600 text-white' : 'border-neutral-300 hover:bg-neutral-100'
+          p === safePage ? 'border-cobalt-600 bg-cobalt-600 text-white' : 'border-ash-300 hover:bg-ash-100'
         }">${p}</a>`;
       })
       .join('');

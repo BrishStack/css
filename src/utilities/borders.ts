@@ -84,7 +84,7 @@ export function borders(r: Registry): void {
       {
         modifier: true,
         atProperties: [STYLE],
-        values: side ? ['', '2'] : ['', '0', '2', '4', '8', 'black', 'white', 'red-500', 'blue-500', 'current'],
+        values: side ? ['', '2'] : ['', '0', '2', '4', '8', 'black', 'white', 'chili-500', 'cobalt-500', 'current'],
       },
     );
   }

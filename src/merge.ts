@@ -1,6 +1,7 @@
 import { builtinComponent } from './components.js';
 import { parseClass } from './parse.js';
 import { defaultTheme } from './theme/defaults.js';
+import { tailwindColors } from './theme/tailwind-colors.js';
 import { Theme } from './theme/theme.js';
 import { createRegistry } from './utilities/index.js';
 
@@ -10,7 +11,8 @@ export interface ClassDictionary {
 }
 
 const registry = createRegistry();
-const theme = new Theme(defaultTheme);
+// Tailwind's colours too: bx() cannot see whether the stylesheet imports their preset.
+const theme = new Theme(defaultTheme).extend(tailwindColors);
 const isRoot = (root: string) => registry.isRoot(root);
 
 /** Shorthand → longhand CSS properties so `px-2 p-4` drops `px-2` while `p-4 px-2` keeps both. */
