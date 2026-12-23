@@ -62,9 +62,14 @@ jobs:
       - run: npm pack --dry-run
 
   browser:
-    name: Browsers (Chromium, Firefox, WebKit)
+    # One runner per browser: the three on one machine (23,286 classes each) kept being cut off.
+    name: Browser (${{ matrix.browser }})
     runs-on: ${{ fromJSON(vars.RUNS_ON || '"ubuntu-latest"') }}
-    timeout-minutes: 40
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -72,18 +77,11 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - run: npx playwright install --with-deps chromium firefox webkit
-      # One browser at a time: all three together (23,286 classes each) used enough memory that the
-      # hosted runner was shut down mid-test.
+      - run: npx playwright install --with-deps ${{ matrix.browser }}
       # A pull request checks every 10th class; a push to main checks all of them.
       - env:
           VITE_PARITY_SAMPLE: ${{ github.event_name == 'pull_request' && '10' || '' }}
-          VITE_PARITY_CHUNK: 750
-        run: |
-          for browser in chromium firefox webkit; do
-            # Once more if the hosted runner is cut off partway (it has been, under memory pressure).
-            npx vitest run --project "browser ($browser)" || npx vitest run --project "browser ($browser)"
-          done
+        run: npx vitest run --project "browser (${{ matrix.browser }})"
 
   check:
     name: Lint and format (Biome)
