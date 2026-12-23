@@ -16,6 +16,10 @@ export interface ComponentDef {
  * Built-in component classes for `@layer bs.components` (below `bs.utilities`, so any utility overrides them).
  * Names are bare (`.btn`, `.card`, ...) by design. All rules are flat (no CSS nesting, iOS 16.4 safe).
  */
+/** The built-in component named `name`, if any. Own keys only: `constructor` and `toString` are not components. */
+export const builtinComponent = (name: string): ComponentDef | undefined =>
+  Object.hasOwn(COMPONENTS, name) ? COMPONENTS[name] : undefined;
+
 export const COMPONENTS: Record<string, ComponentDef> = {
   btn: {
     group: 'btn',

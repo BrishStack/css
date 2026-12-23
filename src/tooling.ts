@@ -1,5 +1,5 @@
 import { compile } from './compile.js';
-import { COMPONENTS, componentNames } from './components.js';
+import { builtinComponent, componentNames } from './components.js';
 import { createRegistry } from './utilities/index.js';
 
 const BASE_CSS = '@import "@brishstack/css";';
@@ -79,7 +79,7 @@ export function getHover(className: string): HoverInfo | null {
   if (!name) return null;
   const { css, classes } = compile(BASE_CSS, { candidates: [name] });
   if (!classes.includes(name)) return null;
-  const kind = name in COMPONENTS ? 'component' : 'utility';
+  const kind = builtinComponent(name) ? 'component' : 'utility';
   const layer = kind === 'component' ? '@layer bs.components' : '@layer bs.utilities';
   return { className: name, kind, css: css.slice(css.indexOf(layer)).trim() };
 }

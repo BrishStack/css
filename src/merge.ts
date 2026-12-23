@@ -1,4 +1,4 @@
-import { COMPONENTS } from './components.js';
+import { builtinComponent } from './components.js';
 import { parseClass } from './parse.js';
 import { defaultTheme } from './theme/defaults.js';
 import { Theme } from './theme/theme.js';
@@ -148,7 +148,7 @@ function analyze(token: string): TokenMeta {
   if (cached) return cached;
 
   let meta: TokenMeta;
-  const cmp = COMPONENTS[token];
+  const cmp = builtinComponent(token);
   if (cmp) {
     meta = { kind: 'component', variantKey: '', important: false, props: cmp.group ? [cmp.group] : [] };
   } else {

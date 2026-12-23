@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest';
+import { compile } from '../src/compile.js';
+import { bx } from '../src/merge.js';
 import { prettierPlugin, sortMarkupClasses } from '../src/prettier.js';
 import { getCompletions, getDiagnostics, getHover, sortClasses } from '../src/tooling.js';
 
@@ -55,5 +57,16 @@ describe('prettier class sorter', () => {
     expect(output).toContain('Click</button>');
     expect(prettierPlugin.name).toBe('@brishstack/css/prettier');
     expect(prettierPlugin.sortClasses('p-4 flex')).toBe('flex p-4');
+  });
+});
+
+describe('class names that are also JavaScript object keys', () => {
+  it('are unknown classes, not components', () => {
+    for (const name of ['constructor', 'toString', 'valueOf', 'hasOwnProperty', '__proto__']) {
+      expect(getHover(name), name).toBeNull();
+      expect(compile('@import "@brishstack/css";', { candidates: [name] }).classes, name).toEqual([]);
+    }
+    expect(sortClasses('p-4 constructor flex')).toBe('constructor flex p-4');
+    expect(bx('constructor p-4 p-2')).toBe('constructor p-2');
   });
 });

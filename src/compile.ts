@@ -1,5 +1,5 @@
 import { BASE } from './base.js';
-import { COMPONENTS, componentNames } from './components.js';
+import { builtinComponent, componentNames } from './components.js';
 import { declarations, readConfig, scan } from './config.js';
 import { type Block, emit } from './emit.js';
 import { escapeClass } from './escape.js';
@@ -128,7 +128,7 @@ export function compile(css: string, options: CompileOptions = {}): CompileResul
     }
     const body = prefix ? raw.slice(prefix.length) : raw;
     const customCmp = customComponents?.get(body);
-    const builtinCmp = customCmp || customUtils?.has(body) ? undefined : COMPONENTS[body];
+    const builtinCmp = customCmp || customUtils?.has(body) ? undefined : builtinComponent(body);
     if (customCmp || builtinCmp) {
       const rules = customCmp ?? builtinCmp?.rules ?? [];
       const blocks: Block[] = [];
