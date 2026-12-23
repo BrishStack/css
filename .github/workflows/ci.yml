@@ -18,6 +18,7 @@ jobs:
     # Every Node and TypeScript version on main; a pull request runs the latest toolchain below.
     if: github.event_name == 'push'
     runs-on: ${{ fromJSON(vars.RUNS_ON || '"ubuntu-latest"') }}
+    timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:
@@ -46,6 +47,7 @@ jobs:
   latest-toolchain:
     name: Latest npm (release toolchain)
     runs-on: ${{ fromJSON(vars.RUNS_ON || '"ubuntu-latest"') }}
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -62,7 +64,7 @@ jobs:
   browser:
     name: Browsers (Chromium, Firefox, WebKit)
     runs-on: ${{ fromJSON(vars.RUNS_ON || '"ubuntu-latest"') }}
-    timeout-minutes: 30
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -73,7 +75,10 @@ jobs:
       - run: npx playwright install --with-deps chromium firefox webkit
       # One browser at a time: all three together (23,286 classes each) used enough memory that the
       # hosted runner was shut down mid-test.
-      - run: |
+      # A pull request checks every 10th class; a push to main checks all of them.
+      - env:
+          VITE_PARITY_SAMPLE: ${{ github.event_name == 'pull_request' && '10' || '' }}
+        run: |
           for browser in chromium firefox webkit; do
             npx vitest run --project "browser ($browser)"
           done
@@ -81,6 +86,7 @@ jobs:
   check:
     name: Lint and format (Biome)
     runs-on: ${{ fromJSON(vars.RUNS_ON || '"ubuntu-latest"') }}
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -93,6 +99,7 @@ jobs:
   coverage:
     name: Coverage thresholds
     runs-on: ${{ fromJSON(vars.RUNS_ON || '"ubuntu-latest"') }}
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -136,6 +143,7 @@ jobs:
     name: DCO sign-off
     if: github.event_name == 'pull_request'
     runs-on: ${{ fromJSON(vars.RUNS_ON || '"ubuntu-latest"') }}
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
         with:

@@ -456,7 +456,11 @@ const heapMB = () => {
   return m ? `${(m.usedJSHeapSize / 1048576).toFixed(1)} MB` : 'n/a';
 };
 
-function mismatches(list: string[], width: number, expectEffect: boolean): string[] {
+// VITE_PARITY_SAMPLE=10 checks every 10th class (pull requests); unset, every class (main and releases).
+const sample = Number((import.meta as { env?: Record<string, string> }).env?.VITE_PARITY_SAMPLE) || 1;
+
+function mismatches(all: string[], width: number, expectEffect: boolean): string[] {
+  const list = sample > 1 ? all.filter((_, i) => i % sample === 0) : all;
   const before = heapMB();
   const out: string[] = [];
   let chunks = 0;
