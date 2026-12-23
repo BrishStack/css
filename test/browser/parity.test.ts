@@ -450,7 +450,8 @@ function compare(cls: string, o: Effect, t: Effect): string[] {
   return lines;
 }
 
-const CHUNK = 3000;
+// Classes per batch; VITE_PARITY_CHUNK lowers it where memory is short (hosted CI runners).
+const CHUNK = Number((import.meta as { env?: Record<string, string> }).env?.VITE_PARITY_CHUNK) || 3000;
 const heapMB = () => {
   const m = (performance as { memory?: { usedJSHeapSize: number } }).memory;
   return m ? `${(m.usedJSHeapSize / 1048576).toFixed(1)} MB` : 'n/a';

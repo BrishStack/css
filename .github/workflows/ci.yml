@@ -78,9 +78,11 @@ jobs:
       # A pull request checks every 10th class; a push to main checks all of them.
       - env:
           VITE_PARITY_SAMPLE: ${{ github.event_name == 'pull_request' && '10' || '' }}
+          VITE_PARITY_CHUNK: 750
         run: |
           for browser in chromium firefox webkit; do
-            npx vitest run --project "browser ($browser)"
+            # Once more if the hosted runner is cut off partway (it has been, under memory pressure).
+            npx vitest run --project "browser ($browser)" || npx vitest run --project "browser ($browser)"
           done
 
   check:
