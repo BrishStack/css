@@ -13,10 +13,10 @@ const base = (): Rule => ({
   layer: 'utilities',
   order: [],
 });
-// Task 6 applies right to left: `md:hover` is hover first, then md.
+// Left to right: `md:hover` is md, with hover inside it.
 const run = (stack: string, t = theme()) => {
   let rule: Rule | null = base();
-  for (const name of stack.split(':').reverse()) rule = rule && variants.apply(name, rule, t);
+  for (const name of stack.split(':')) rule = rule && variants.apply(name, rule, t);
   return rule;
 };
 
@@ -88,7 +88,7 @@ describe('variants, as Tailwind 4.3.5 writes them', () => {
     expect(variants.order('max-md')).toBeLessThan(variants.order('md'));
     expect(variants.order('md')).toBeLessThan(variants.order('dark'));
   });
-  it('puts a later-applied suffix before the ones inside it', () => {
+  it('puts a pseudo-element last', () => {
     expect(run('hover:before')?.selector).toBe('.x:hover::before');
     expect(run('focus:after')?.selector).toBe('.x:focus::after');
     expect(run('focus:placeholder')?.selector).toBe('.x:focus::placeholder');

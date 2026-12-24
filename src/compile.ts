@@ -80,7 +80,7 @@ const PREFLIGHT = toBlocks(BASE);
 const NO_PROPERTY =
   '@supports ((-webkit-hyphens: none) and (not (margin-trim: block))) or ((-moz-orient: inline) and (not (color:rgb(from red r g b))))';
 
-// Tailwind's `:where(& > :not(:last-child))`, flat: variants go before the suffix, on the element itself.
+// Tailwind's `:where(& > :not(:last-child))`, flat.
 const CHILDREN = ' > :not(:last-child))';
 
 interface Entry extends SortKey {
@@ -151,15 +151,16 @@ export function compile(css: string, options: CompileOptions = {}): CompileResul
     const children = !!c && !customUtils?.has(c.root) && registry.children(c);
     const suffix = children ? CHILDREN : c && !customUtils?.has(c.root) ? registry.pseudo(c) : '';
     let rule: Rule | null = c && {
-      selector: `${children ? ':where(' : ''}.${escapeClass(raw)}${suffix}`,
-      ...(suffix && { suffix }),
+      selector: `.${escapeClass(raw)}`,
       atRules: [],
       declarations: [],
       layer: 'utilities',
       order: [],
     };
-    for (let i = (c?.variants.length ?? 0) - 1; rule && i >= 0; i--)
-      rule = activeVariants.apply(c?.variants[i] as string, rule, theme);
+    for (const variant of c?.variants ?? []) rule = rule && activeVariants.apply(variant, rule, theme);
+    // The utility's own part is innermost. A pseudo-element has no children and no pseudo-element.
+    if (rule && suffix)
+      rule = rule.element ? null : { ...rule, selector: `${children ? ':where(' : ''}${rule.selector}${suffix}` };
     const customDecls = c && !c.value && !c.negative && !c.modifier ? customUtils?.get(c.root) : undefined;
     const decls =
       c && rule

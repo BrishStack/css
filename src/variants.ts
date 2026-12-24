@@ -9,12 +9,12 @@ export interface Rule {
   atRules: string[];
   declarations: Declaration[];
   layer: 'utilities';
-  /** Each applied variant's order(name), in application order. */
+  /** Each applied variant's order(name), the innermost first. */
   order: number[];
   /** Keys of AT_PROPERTIES this rule needs registered. */
   atProperties?: string[];
-  /** The part of `selector` after the class and the variants' selectors: a pseudo-element, or the children's. */
-  suffix?: string;
+  /** The pseudo-element `selector` ends with. */
+  element?: string;
   /** Declarations in copies of the rule, each inside one more at-rule, written right after the rule in order. */
   nested?: { atRule: string; declarations: Declaration[] }[];
 }
@@ -72,6 +72,8 @@ const PSEUDO: Record<string, string> = {
   disabled: ':disabled',
   inert: ':is([inert], [inert] *)',
 };
+
+const ACTIONS = new Set(['hover', 'focus', 'focus-visible', 'active', 'disabled']);
 
 const MEDIA: Record<string, string> = {
   'motion-safe': '@media (prefers-reduced-motion: no-preference)',
@@ -187,6 +189,15 @@ function attrSelector(attr: 'aria' | 'data', value: string): string | null {
   return attr === 'aria' ? `[aria-${value}="true"]` : `[data-${value}]`;
 }
 
+/** What `group-`, `peer-`, `has-`, `in-` and `not-` can be followed by: `[...]`, a state, `aria-*` or `data-*`. */
+function stateSelector(body: string): string | null {
+  if (body.startsWith('[')) return bracket(body);
+  if (Object.hasOwn(PSEUDO, body)) return PSEUDO[body] as string;
+  if (body.startsWith('aria-')) return attrSelector('aria', body.slice(5));
+  if (body.startsWith('data-')) return attrSelector('data', body.slice(5));
+  return null;
+}
+
 /** The canonical root name for sort-order lookup. */
 function rootOf(name: string): string {
   if (ORDER_INDEX.has(name)) return name;
@@ -228,17 +239,26 @@ export class Variants {
     return ORDER_INDEX.get(rootOf(name)) ?? ORDER.length;
   }
 
+  /**
+   * One variant inside those already applied. They apply left to right, as in Tailwind 4: `*:first` is
+   * the first of the children, `first:*` the children of a first.
+   */
   apply(name: string, rule: Rule, theme: Theme): Rule | null {
-    const out: Rule = { ...rule, order: [...rule.order, this.order(name)] };
+    const out = this.#apply(name, rule, theme);
+    // A pseudo-element must be last: `.x::before > *` matches nothing. Only the file button has states of its own.
+    if (out && rule.element && out.selector !== rule.selector)
+      return rule.element === 'file' && ACTIONS.has(name) ? out : null;
+    return out;
+  }
+
+  #apply(name: string, rule: Rule, theme: Theme): Rule | null {
+    const out: Rule = { ...rule, order: [this.order(name), ...rule.order] };
     const wrap = (at: string) => {
-      out.atRules = [at, ...rule.atRules];
+      out.atRules = [...rule.atRules, at];
       return out;
     };
-    const inner = rule.suffix ?? '';
-    // Variants apply right to left, so a later one goes before the suffix already added.
     const add = (s: string) => {
-      out.selector = rule.selector.slice(0, rule.selector.length - inner.length) + s + inner;
-      out.suffix = s + inner;
+      out.selector = rule.selector + s;
     };
 
     // Custom variants registered via @custom-variant
@@ -262,9 +282,8 @@ export class Variants {
     // Pseudo-elements
     const element = Object.hasOwn(ELEMENTS, name) ? ELEMENTS[name] : undefined;
     if (element) {
-      // A pseudo-element must be last: `.x::before:hover` and `.x::before > *` match nothing.
-      if (inner) return null;
       add(element);
+      out.element = name;
       if (name === 'before' || name === 'after') {
         out.declarations = [['content', 'var(--bs-content)'], ...rule.declarations];
         out.atProperties = [...(rule.atProperties ?? []), '--bs-content'];
@@ -351,15 +370,13 @@ export class Variants {
 
     // has-* and in-*
     if (name.startsWith('has-')) {
-      const body = name.slice(4);
-      const val = body.startsWith('[') ? bracket(body) : Object.hasOwn(PSEUDO, body) ? PSEUDO[body] : null;
+      const val = stateSelector(name.slice(4));
       if (!val) return null;
       add(`:has(${val})`);
       return out;
     }
     if (name.startsWith('in-')) {
-      const body = name.slice(3);
-      const val = body.startsWith('[') ? bracket(body) : Object.hasOwn(PSEUDO, body) ? PSEUDO[body] : null;
+      const val = stateSelector(name.slice(3));
       if (!val) return null;
       out.selector = `:where(${val}) ${rule.selector}`;
       return out;
@@ -371,15 +388,7 @@ export class Variants {
       const split = splitName(name.slice(isGroup ? 6 : 5));
       if (!split) return null;
       const [body, label] = split;
-      const state = body.startsWith('[')
-        ? bracket(body)
-        : Object.hasOwn(PSEUDO, body)
-          ? PSEUDO[body]
-          : body.startsWith('aria-')
-            ? attrSelector('aria', body.slice(5))
-            : body.startsWith('data-')
-              ? attrSelector('data', body.slice(5))
-              : null;
+      const state = stateSelector(body);
       if (!state) return null;
       const target = `:where(.${isGroup ? 'group' : 'peer'}${label ? `\\/${label}` : ''})${state}`;
       out.selector = `:is(${target} ${isGroup ? '' : '~ '}${rule.selector})`;
@@ -395,15 +404,7 @@ export class Variants {
         const cond = sub.startsWith('[') ? bracket(sub) : SAFE_IDENT.test(sub) ? `${sub}: var(--bs)` : null;
         return cond ? wrap(`@supports not (${cond})`) : null;
       }
-      const val = body.startsWith('[')
-        ? bracket(body)
-        : Object.hasOwn(PSEUDO, body)
-          ? PSEUDO[body]
-          : body.startsWith('aria-')
-            ? attrSelector('aria', body.slice(5))
-            : body.startsWith('data-')
-              ? attrSelector('data', body.slice(5))
-              : null;
+      const val = stateSelector(body);
       if (!val) return null;
       add(`:not(${val})`);
       return out;

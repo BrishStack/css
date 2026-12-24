@@ -1,14 +1,16 @@
 // Candidate scanner: intentionally permissive (may emit false positives, never misses real classes).
 // Unknown candidates are filtered out by the compiler in O(1).
 const CANDIDATE_RE = /[a-zA-Z0-9_@[\]():./!#%&*+=,-]+/g;
+// Whole `[...]` parts may hold anything but a space: `[&>svg]:p-1`, `content-['→']`.
+const BRACKETED_RE = /(?:[a-zA-Z0-9_@():./!#%&*+=,-]|\[(?:[^\s[\]`]|\[[^\s[\]`]*\])*\])+/g;
 const HAS_LETTER = /[a-zA-Z]/;
 
 /** Extracts potential class name tokens from any source text (HTML, JSX, PHP, Markdown, etc.). */
 export function scanText(source: string, out: Set<string> = new Set()): Set<string> {
   if (!source) return out;
-  for (const match of source.matchAll(CANDIDATE_RE)) {
-    let token = match[0];
-    if (!token || !HAS_LETTER.test(token)) continue;
+  const add = (match: string): void => {
+    let token = match;
+    if (!token || !HAS_LETTER.test(token)) return;
     // Strip leading punctuation except `-` (negative), `[` (arbitrary property), `@` (container query), `!` (legacy important).
     while (token.length > 0 && /[.,;:'"(]/.test(token[0] as string)) {
       token = token.slice(1);
@@ -19,10 +21,13 @@ export function scanText(source: string, out: Set<string> = new Set()): Set<stri
       if ((last === ']' && token.includes('[')) || (last === ')' && token.includes('('))) break;
       token = token.slice(0, -1);
     }
-    if (!token || token.length > 200 || !HAS_LETTER.test(token)) continue;
-    if (token.includes('://')) continue;
+    if (!token || token.length > 200 || !HAS_LETTER.test(token)) return;
+    if (token.includes('://')) return;
     out.add(token);
-  }
+  };
+  for (const [match] of source.matchAll(CANDIDATE_RE)) add(match);
+  // Only what looks like a class: not every list in a program.
+  for (const [match] of source.matchAll(BRACKETED_RE)) if (/-\[|\]:/.test(match)) add(match);
   return out;
 }
 

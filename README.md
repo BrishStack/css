@@ -85,8 +85,8 @@ Per layer on `large` (gzip):
 | properties fallback | none | 896 B |
 | other (`@keyframes`) | 189 B | 189 B |
 
-- **Engine size:** 153,626 B minified, 39,880 B gzip. About 3 KB of that is Tailwind's palette, for the preset.
-- **Browser runtime bundle (`@brishstack/css/runtime`):** 147,038 B minified, **38,166 B gzip** (about half of `@tailwindcss/browser`'s 75 KB gzip / 287 KB raw; above our early 16 KB stretch target while shipping the full 171-family vocabulary).
+- **Engine size:** 153,682 B minified, 39,966 B gzip. About 3 KB of that is Tailwind's palette, for the preset.
+- **Browser runtime bundle (`@brishstack/css/runtime`):** 146,958 B minified, **38,174 B gzip** (about half of `@tailwindcss/browser`'s 75 KB gzip / 287 KB raw; above our early 16 KB stretch target while shipping the full 171-family vocabulary).
 
 ### Build time
 
@@ -105,7 +105,7 @@ Measured against Tailwind 4.3.5 on Apple M1, Node v26.15.0 (3 warm-ups, 15 runs 
 
 ### Safety & tests
 
-- **Node tests:** 23 / 23 files, **372 / 372 passed**.
+- **Node tests:** 24 / 24 files, **412 / 412 passed**.
 - **Coverage:** **98.2% statements / 95.09% branches / 100% functions / 99.81% lines**.
 - **Browser tests:** Chromium, Firefox, and WebKit (`runtime.test.ts`, `layers.test.ts`, `selectors.test.ts` — 54 / 54 passed; full 21,042-class `parity.test.ts` passed across all 3 browsers).
 - **Fuzzing:** 20,000 seeded hostile candidates in `test/fuzz.test.ts` plus linear-time hostile-input tests in `test/compile.test.ts`.

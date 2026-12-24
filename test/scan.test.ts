@@ -34,4 +34,29 @@ describe('scanText / scanTexts', () => {
     expect(found.has('text-sm')).toBe(true);
     expect(found.has('font-bold')).toBe(true);
   });
+
+  it('reads anything inside brackets: child and sibling selectors, quotes, other alphabets', () => {
+    const classes = [
+      '[&>svg]:size-4.5',
+      'has-[>img]:p-1',
+      '[&~p]:mt-2',
+      "before:content-['x']",
+      "after:content-['→']",
+      '[&>[data-x]>p]:mt-1',
+      '*:[&>p]:mt-1',
+    ];
+    for (const c of classes) {
+      expect([...scanText(`<p class="a ${c} b">`)]).toContain(c);
+      expect([...scanText(`const x = \`a ${c}\`;`)]).toContain(c);
+    }
+    expect([...scanText("cn('[&>svg]:size-4.5', { '[&>p]:mt-1': on })")]).toEqual(
+      expect.arrayContaining(['[&>svg]:size-4.5', '[&>p]:mt-1']),
+    );
+  });
+
+  it('stays quick on hostile text', () => {
+    const start = performance.now();
+    for (const part of ['[', '[a', 'a[>', '[[]', "['"]) scanText(part.repeat(100_000));
+    expect(performance.now() - start).toBeLessThan(2000);
+  });
 });
