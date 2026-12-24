@@ -148,3 +148,19 @@ describe('variants()', () => {
     expect(box({ class: 'p-4' })).toBe('flex p-4');
   });
 });
+
+describe('names from an app theme', () => {
+  it.each([
+    [['bg-surface', 'bg-brand'], 'bg-brand'],
+    [['bg-brand', 'bg-red-500'], 'bg-red-500'],
+    [['hover:bg-ink', 'hover:bg-brand/50'], 'hover:bg-brand/50'],
+    [['text-sm text-ink', 'text-brand'], 'text-sm text-brand'],
+    [['rounded-xl', 'rounded-card'], 'rounded-card'],
+    [['rounded-card', 'rounded-ee-tip'], 'rounded-card rounded-ee-tip'],
+    [['border border-line', 'border-brand'], 'border border-brand'],
+    [['shadow-lg', 'shadow-pop'], 'shadow-pop'],
+    [['flex my-class', 'other-class grid'], 'my-class other-class grid'],
+  ])('merges %j', (input, out) => {
+    expect(bx(...input)).toBe(out);
+  });
+});

@@ -5,8 +5,8 @@
     "rootDir": "src",
     "outDir": "dist",
     "noEmit": false,
-    "declaration": false,
+    "declaration": true,
     "declarationMap": false
   },
-  "include": ["src/cli.ts"]
+  "include": ["src/cli.ts", "src/files.ts", "src/vite.ts"]
 }

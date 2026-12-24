@@ -244,9 +244,13 @@ export function compile(css: string, options: CompileOptions = {}): CompileResul
     lastInner = blocks;
     utilities.push(...rule.atRules.reduceRight((children, head) => [{ head, children }], lastInner));
   }
-  // The theme variables the output reads: through the preflight, components, the accepted rules, and the theme values themselves.
+  // The theme variables the output reads: through the preflight, components, the accepted rules, the
+  // stylesheet's own rules, and the theme values themselves.
   const reads = [
     ...componentReads,
+    ...config.base,
+    ...config.rest,
+    ...config.themeScopes.flatMap(([, decls]) => decls.map(([, v]) => v)),
     ...[...PREFLIGHT, ...sorted.map((e) => e.rule)].flatMap((b) => (b.declarations ?? []).map(([, v]) => v)),
   ];
   const usedTheme = theme.used(reads.join('\n'));
@@ -259,9 +263,23 @@ export function compile(css: string, options: CompileOptions = {}): CompileResul
     .filter(([name]) => new RegExp(`\\b${name}\\b`).test(animText))
     .map(([, block]) => block);
   const customBase = config.base.length ? config.base.flatMap(toBlocks) : [];
+  // What a dark theme changes, `.light` gives back, so a light part of a dark page is light.
+  const darkNames = new Set(
+    config.themeScopes.flatMap(([head, decls]) =>
+      head === '.dark' || head === '(prefers-color-scheme: dark)' ? decls.map(([name]) => name) : [],
+    ),
+  );
+  const light = usedTheme.filter(([name]) => darkNames.has(name));
   const themeBlocks: Block[] = [
     { head: ':root, :host', declarations: usedTheme },
-    ...config.themeScopes.map(([head, decls]) => ({ head, declarations: decls })),
+    ...(light.length ? [{ head: '.light', declarations: light }] : []),
+    ...config.themeScopes.map(
+      ([head, declarations]): Block =>
+        head.startsWith('(')
+          ? // A media query. The specificity of `.dark`, so the later of the two wins.
+            { head: `@media ${head}`, children: [{ head: ':root:where(:not(.light, .dark))', declarations }] }
+          : { head, declarations },
+    ),
   ];
   const layers: Block[] = [
     {

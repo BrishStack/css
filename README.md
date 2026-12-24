@@ -12,7 +12,8 @@ All ten milestones are implemented. While the version is `0.x`, a minor release 
 | Colours | Our own palette of 15 colours and 5 greys (`bg-cobalt-600`, `text-ash-700`); Tailwind's names and exact values through `@import "@brishstack/css/presets/tailwind-colors.css";` |
 | Variants | All 88 Tailwind variants (`group-*`/`peer-*` named, `not-*`, `in-*`, `has-*`, `aria-*`, `data-*`, `nth-*`, `supports-*`, `@container`, arbitrary variants), validated & fuzzed |
 | Components & merging | 50+ bare-name components in `@layer bs.components`, unified block directives (`@base`, `@components`, `@utilities`, `@variants`) plus legacy `@component`/`@utility`/`@custom-variant`, flat `&:pseudo` output for iOS 16.4, `bx()` conflict-resolving merger, typed `variants()` (`@brishstack/css/merge`) |
-| Directives & base | Complete preflight, `@theme` (including scoped `@theme dark` / `@theme [selector]`), `@keyframes`, `@base`, `@components`, `@utilities`, `@variants`, `@prefix`, `@source`, typo suggestions |
+| Directives & base | Complete preflight, `@theme` (including scoped `@theme dark` / `@theme [selector]` / `@theme (prefers-color-scheme: dark)`; `.light` gives back what a dark theme changes), `@keyframes`, `@base`, `@components`, `@utilities`, `@variants`, `@prefix`, `@source`, typo suggestions |
+| Theme colours | `canvas`, `surface`, `soft`, `ink`, `quiet`, `line`, `edge`, `primary`, `danger`, `success`, `warning`, `info` (with `on-*`, `*-text` and `*-soft`), and `--radius-control`, `--radius-corner`, `--radius-panel`. Every component class reads them, so a few `@theme` values restyle all of them |
 | Typed tokens | `src/theme/tokens.d.ts`, `generateTokensDts()`, `tokenNames()`, `tokenVar()` (`@brishstack/css/tokens`, `npm run tokens`) |
 | Build tools | `bscss` CLI (`build`/`list`/`--watch`/`--minify`, config warnings on `stderr`), `scanText()`/`scanTexts()`, per-candidate cached `createEngine()`, `@brishstack/css/vite` plugin with HMR (default port `2747`) |
 | Safe runtime | `@brishstack/css/runtime`: `adoptedStyleSheets`, sync initial pass, `MutationObserver`, server warm-up, `darkMode: 'class' \| 'media'`, `url()` blocked by default with `allowedUrls`, bounded `maxClasses`/`maxClassLength` |
@@ -30,7 +31,9 @@ Write an `input.css` holding `@import "@brishstack/css";`, then build the classe
 npx bscss build input.css -o out.css
 ```
 
-With Vite, use the plugin from `@brishstack/css/vite` instead.
+With Vite, use the plugin from `@brishstack/css/vite` instead. It finds the classes in your project's files by itself.
+
+Both read a library's stylesheet: `@import "some-kit/theme.css";` brings in its `@theme` values and the files its `@source` rules name.
 
 ## Quick example
 
@@ -82,8 +85,8 @@ Per layer on `large` (gzip):
 | properties fallback | none | 896 B |
 | other (`@keyframes`) | 189 B | 189 B |
 
-- **Engine size:** 151,488 B minified, 39,361 B gzip. About 3 KB of that is Tailwind's palette, for the preset.
-- **Browser runtime bundle (`@brishstack/css/runtime`):** 145,156 B minified, **37,740 B gzip** (about half of `@tailwindcss/browser`'s 75 KB gzip / 287 KB raw; above our early 16 KB stretch target while shipping the full 171-family vocabulary).
+- **Engine size:** 153,626 B minified, 39,880 B gzip. About 3 KB of that is Tailwind's palette, for the preset.
+- **Browser runtime bundle (`@brishstack/css/runtime`):** 147,038 B minified, **38,166 B gzip** (about half of `@tailwindcss/browser`'s 75 KB gzip / 287 KB raw; above our early 16 KB stretch target while shipping the full 171-family vocabulary).
 
 ### Build time
 
@@ -102,8 +105,8 @@ Measured against Tailwind 4.3.5 on Apple M1, Node v26.15.0 (3 warm-ups, 15 runs 
 
 ### Safety & tests
 
-- **Node tests:** 22 / 22 files, **349 / 349 passed**.
-- **Coverage:** **98.18% statements / 95.14% branches / 100% functions / 99.81% lines**.
+- **Node tests:** 23 / 23 files, **372 / 372 passed**.
+- **Coverage:** **98.2% statements / 95.09% branches / 100% functions / 99.81% lines**.
 - **Browser tests:** Chromium, Firefox, and WebKit (`runtime.test.ts`, `layers.test.ts`, `selectors.test.ts` — 54 / 54 passed; full 21,042-class `parity.test.ts` passed across all 3 browsers).
 - **Fuzzing:** 20,000 seeded hostile candidates in `test/fuzz.test.ts` plus linear-time hostile-input tests in `test/compile.test.ts`.
 - **Dependencies:** zero runtime dependencies, zero native binaries.

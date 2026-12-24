@@ -36,6 +36,10 @@
       "types": "./dist/merge.d.ts",
       "default": "./dist/merge.js"
     },
+    "./colors": {
+      "types": "./dist/theme/colors.d.ts",
+      "default": "./dist/theme/colors.js"
+    },
     "./tokens": {
       "types": "./dist/tokens.d.ts",
       "default": "./dist/tokens.js"

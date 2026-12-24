@@ -1,5 +1,5 @@
 import { builtinComponent } from './components.js';
-import { parseClass } from './parse.js';
+import { type Candidate, parseClass } from './parse.js';
 import { defaultTheme } from './theme/defaults.js';
 import { tailwindColors } from './theme/tailwind-colors.js';
 import { Theme } from './theme/theme.js';
@@ -14,6 +14,19 @@ const registry = createRegistry();
 // Tailwind's colours too: bx() cannot see whether the stylesheet imports their preset.
 const theme = new Theme(defaultTheme).extend(tailwindColors);
 const isRoot = (root: string) => registry.isRoot(root);
+
+/**
+ * The properties of a class whose value is not in the default theme, such as `bg-brand` with an app's
+ * own `--color-brand`. bx() cannot see the stylesheet, so it takes the first kind of value that fits.
+ */
+function appThemeProperties(c: Candidate): string[] | null {
+  if (c.value?.kind !== 'named' || c.value.fraction) return null;
+  for (const ns of ['--radius', '--shadow', '--color', '--font']) {
+    const props = registry.properties(c, new Theme([[`${ns}-${c.value.value}`, 'red']]));
+    if (props.length > 0) return props;
+  }
+  return null;
+}
 
 /** Shorthand → longhand CSS properties so `px-2 p-4` drops `px-2` while `p-4 px-2` keeps both. */
 const EXPANSIONS: Record<string, string[]> = {
@@ -155,7 +168,8 @@ function analyze(token: string): TokenMeta {
     meta = { kind: 'component', variantKey: '', important: false, props: cmp.group ? [cmp.group] : [] };
   } else {
     const c = parseClass(token, isRoot);
-    const props = c ? registry.properties(c, theme) : null;
+    let props = c ? registry.properties(c, theme) : null;
+    if (c && !props?.length) props = appThemeProperties(c);
     if (c && props && props.length > 0) {
       const variantKey = c.variants.length > 1 ? [...c.variants].sort().join(':') : (c.variants[0] ?? '');
       // Deduplicate and drop internal sort markers; when standard CSS properties exist, drop helper --bs-* vars

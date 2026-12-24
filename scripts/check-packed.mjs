@@ -57,6 +57,13 @@ try {
     colours && !css.includes('@import'),
     css.slice(0, 300),
   );
+  mkdirSync(join(app, 'node_modules/kit/dist'), { recursive: true });
+  writeFileSync(join(app, 'node_modules/kit/package.json'), '{"name":"kit","version":"1.0.0"}');
+  writeFileSync(join(app, 'node_modules/kit/theme.css'), '@theme { --color-kit: #123456; }\n@source "./dist";\n');
+  writeFileSync(join(app, 'node_modules/kit/dist/a.js'), 'export const c = "bg-kit";');
+  writeFileSync(join(app, 'kit.css'), '@import "@brishstack/css";\n@import "kit/theme.css";\n');
+  const kit = bscss('build', 'kit.css').stdout;
+  report("bscss build reads a library's theme and files", kit.includes('.bg-kit') && kit.includes('#123456'), kit);
   report('bscss fails on an unknown command', bscss('bogus').status === 1);
 } finally {
   rmSync(temp, { recursive: true, force: true });

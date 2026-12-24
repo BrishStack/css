@@ -127,13 +127,13 @@ export function declarations(block: string): [string, string][] {
   return out;
 }
 
-const ENTRY = '@brishstack/css';
+export const ENTRY = '@brishstack/css';
 /** Built in, because the engine cannot read files. Named by its published path. */
-const TAILWIND_COLORS = '@brishstack/css/presets/tailwind-colors.css';
+export const TAILWIND_COLORS = '@brishstack/css/presets/tailwind-colors.css';
 const CUSTOM_NAME = /^[a-z][a-z0-9-]*$/;
 const PREFIX_NAME = /^[a-z][a-z0-9]*$/;
 
-function parseImport(params: string): { path: string; prefix: string | null } {
+export function parseImport(params: string): { path: string; prefix: string | null } {
   let p = params.trim();
   let prefix: string | null = null;
   const pm = /\bprefix\(([^)]+)\)\s*$/.exec(p);

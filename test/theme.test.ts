@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { compile } from '../src/compile.js';
 import { defaultTheme } from '../src/theme/defaults.js';
 import { Theme } from '../src/theme/theme.js';
 
@@ -111,5 +112,36 @@ describe('Theme lookups that miss', () => {
   it('resolves a known value', () => {
     expect(theme.resolveValue(['--color'], 'red')).toBe('#f00');
     expect(theme.used('var(--color-red)')).toEqual([['--color-red', '#f00']]);
+  });
+});
+
+describe('theme values in the output', () => {
+  const entry =
+    '@import "@brishstack/css";\n@theme { --color-paper: #fafafa; --color-inkish: #111; --color-deep: #222; }\n';
+  const run = (css: string) => compile(entry + css, { candidates: [] });
+
+  it('writes the values that @base, plain rules and theme scopes read', () => {
+    expect(run('@base { body { background: var(--color-paper); } }').css).toContain('--color-paper: #fafafa');
+    expect(run('.x { @media print { color: var(--color-inkish); } }').css).toContain('--color-inkish: #111');
+    expect(run('@theme dark { --color-paper: var(--color-deep); }').css).toContain('--color-deep: #222');
+    expect(run('').css).not.toContain('--color-paper');
+  });
+
+  it('follows the system with a media query as the scope, unless the page chose light or dark', () => {
+    const { css, warnings } = run('@theme (prefers-color-scheme: dark) { --color-paper: #000; }');
+    expect(warnings).toEqual([]);
+    expect(css).toMatch(
+      /@layer bs\.theme \{[\s\S]*@media \(prefers-color-scheme: dark\) \{\s*:root:where\(:not\(\.light, \.dark\)\) \{\s*--color-paper: #000;/,
+    );
+  });
+
+  it('gives a light part of a dark page the final light values, those of an app after a library included', () => {
+    const { css } = run(
+      '@theme { --color-paper: #fafafa; }\n@theme dark { --color-paper: #000; }\n@theme { --color-paper: #ffe; }\n.x { color: var(--color-paper); }',
+    );
+    const [light, dark] = [css.indexOf('.light {'), css.indexOf('.dark {')];
+    expect(css.slice(light, css.indexOf('}', light))).toMatch(/^\.light \{\s*--color-paper: #ffe;\s*$/);
+    expect(light).toBeLessThan(dark);
+    expect(run('.x { color: red; }').css).not.toContain('.light {');
   });
 });

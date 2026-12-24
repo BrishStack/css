@@ -1,53 +1,13 @@
 #!/usr/bin/env node
-import {
-  existsSync,
-  mkdirSync,
-  readdirSync,
-  readFileSync,
-  realpathSync,
-  statSync,
-  watch,
-  writeFileSync,
-} from 'node:fs';
-import { dirname, extname, resolve } from 'node:path';
+import { existsSync, mkdirSync, readFileSync, realpathSync, watch, writeFileSync } from 'node:fs';
+import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { componentNames } from './components.js';
 import { readConfig } from './config.js';
 import { createEngine } from './engine.js';
+import { collectFiles, inlineImports } from './files.js';
 import { scanText } from './scan.js';
 import { createRegistry } from './utilities/index.js';
-
-const SCAN_EXTS = new Set([
-  '.html',
-  '.htm',
-  '.js',
-  '.jsx',
-  '.ts',
-  '.tsx',
-  '.mjs',
-  '.cjs',
-  '.php',
-  '.vue',
-  '.svelte',
-  '.md',
-]);
-
-function collectFiles(target: string, out: string[] = []): string[] {
-  if (!existsSync(target)) return out;
-  const st = statSync(target);
-  if (st.isFile()) {
-    out.push(target);
-    return out;
-  }
-  if (!st.isDirectory()) return out;
-  for (const entry of readdirSync(target, { withFileTypes: true })) {
-    if (entry.name === 'node_modules' || entry.name === '.git' || entry.name === 'dist') continue;
-    const full = resolve(target, entry.name);
-    if (entry.isDirectory()) collectFiles(full, out);
-    else if (SCAN_EXTS.has(extname(entry.name))) out.push(full);
-  }
-  return out;
-}
 
 export interface CliResult {
   exitCode: number;
@@ -100,14 +60,16 @@ export function runCli(argv: string[], cwd = process.cwd()): CliResult {
       return { exitCode: 1, stdout: '', stderr: `Error: file not found: ${fullInput}\n` };
     }
 
-    const inputCss = readFileSync(fullInput, 'utf8');
+    const written = readFileSync(fullInput, 'utf8');
+    const { css: inputCss, sources } = inlineImports(written, fullInput);
     const cfg = readConfig(inputCss);
     const roots = [
       ...contentDirs.map((d) => resolve(cwd, d)),
       ...cfg.sources.map((s) => resolve(dirname(fullInput), s)),
     ];
     const defaultRoot = fullInput.startsWith(resolve(cwd)) ? resolve(cwd) : dirname(fullInput);
-    const scanRoots = roots.length > 0 ? roots : [defaultRoot];
+    // An imported library's @source adds its files; only the app's own replaces the default.
+    const scanRoots = [...(roots.length > 0 ? roots : [defaultRoot]), ...sources];
     const engine = createEngine(inputCss);
 
     const buildOnce = (): string => {

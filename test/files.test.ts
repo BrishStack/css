@@ -1,0 +1,112 @@
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { dirname, join } from 'node:path';
+import { afterEach, describe, expect, it } from 'vitest';
+import { runCli } from '../src/cli.js';
+import { brishstackCss } from '../src/vite.js';
+
+const dirs: string[] = [];
+afterEach(() => {
+  while (dirs.length) rmSync(dirs.pop() as string, { recursive: true, force: true });
+});
+
+function project(files: Record<string, string>): string {
+  const dir = mkdtempSync(join(tmpdir(), 'bscss-files-'));
+  dirs.push(dir);
+  for (const [name, text] of Object.entries(files)) {
+    mkdirSync(dirname(join(dir, name)), { recursive: true });
+    writeFileSync(join(dir, name), text);
+  }
+  return dir;
+}
+
+// A component library: its stylesheet holds a theme and points at its own compiled files.
+const LIBRARY = {
+  'node_modules/kit/package.json':
+    '{"name":"kit","version":"1.0.0","exports":{"./theme.css":"./theme.css","./plain.css":"./plain.css"}}',
+  'node_modules/kit/theme.css':
+    '@import "./parts/more.css";\n@theme { --color-kit: #123456; }\n@source "./dist";\n@media print { .kit { color: red; } }',
+  'node_modules/kit/parts/more.css': '@theme { --color-more: #abcdef; }\n@import "../theme.css";',
+  'node_modules/kit/plain.css': '.plain { background: url(./a.png); }',
+  'node_modules/kit/dist/button.js': 'export const c = "bg-kit text-more rounded-xl";',
+  'node_modules/kit/other.js': 'const c = "underline";',
+};
+const INPUT = '@import "@brishstack/css";\n@import "kit/theme.css";\n';
+
+const build = (dir: string, css: string) => {
+  const plugin = brishstackCss();
+  plugin.configResolved?.({ command: 'serve', mode: 'development', root: dir });
+  return plugin.transform(css, join(dir, 'src/s.css'))?.code ?? '';
+};
+const compilers: [string, (files: Record<string, string>, css: string) => string][] = [
+  [
+    'bscss',
+    (files, css) => {
+      const dir = project({ ...files, 'src/s.css': css });
+      const { exitCode, stdout } = runCli(['build', 'src/s.css'], dir);
+      expect(exitCode).toBe(0);
+      return stdout;
+    },
+  ],
+  ['the Vite plugin', (files, css) => build(project(files), css)],
+];
+
+describe.each(compilers)('imported stylesheets with %s', (_, compile) => {
+  it("reads a package's theme and the files its @source names, and still scans the app", () => {
+    const css = compile({ ...LIBRARY, 'src/deep/a.js': '"grid"' }, INPUT);
+    for (const has of [
+      '--color-kit: #123456',
+      '--color-more: #abcdef',
+      '.bg-kit',
+      '.text-more',
+      '.rounded-xl',
+      '.grid',
+    ])
+      expect(css).toContain(has);
+    expect(css).toContain('@media print');
+    expect(css).not.toContain('.underline');
+    expect(css).not.toContain('@import');
+    expect(css).not.toContain('@source');
+  });
+
+  it("lets the app's own @theme win over an imported one", () => {
+    const css = compile(LIBRARY, `${INPUT}@theme { --color-kit: #00ff00; }`);
+    expect(css).toContain('--color-kit: #00ff00');
+    expect(css).not.toContain('#123456');
+  });
+
+  it('leaves imports that are not ours to the browser or the bundler', () => {
+    const css = compile(
+      LIBRARY,
+      '@import "@brishstack/css";\n@import "kit/plain.css";\n@import "missing/x.css";\n@import url("https://example.com/a.css");\n@import "kit/theme.css" print;',
+    );
+    for (const text of ['"kit/plain.css"', '"missing/x.css"', 'https://example.com/a.css', '"kit/theme.css" print'])
+      expect(css).toContain(text);
+  });
+});
+
+describe('the Vite plugin', () => {
+  it('finds classes in files it has not loaded yet, whatever order modules arrive in', () => {
+    const dir = project({ 'index.html': '<p class="p-2">', 'src/a.js': '"grid"', 'src/lazy/b.jsx': '"rounded-xl"' });
+    const css = build(dir, '@import "@brishstack/css";');
+    for (const c of ['.p-2', '.grid', '.rounded-xl']) expect(css).toContain(c);
+  });
+
+  it('drops a class once its file no longer has it', () => {
+    const dir = project({ 'src/a.js': '"grid"' });
+    const plugin = brishstackCss();
+    plugin.configResolved?.({ command: 'serve', mode: 'development', root: dir });
+    const css = () => plugin.transform('@import "@brishstack/css";', join(dir, 'src/s.css'))?.code;
+    expect(css()).toContain('.grid');
+    plugin.transform('"flex"', join(dir, 'src/a.js'));
+    expect(css()).toContain('.flex');
+    expect(css()).not.toContain('.grid');
+  });
+
+  it('scans only the @source paths when the stylesheet names some', () => {
+    const dir = project({ 'src/a.js': '"grid"', 'other/b.js': '"flex"' });
+    const css = build(dir, '@import "@brishstack/css";\n@source "../other";');
+    expect(css).toContain('.flex');
+    expect(css).not.toContain('.grid');
+  });
+});

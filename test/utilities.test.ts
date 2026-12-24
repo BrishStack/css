@@ -14,7 +14,9 @@ const registry = createRegistry();
 const parse = (cls: string) => parseClass(cls, (r) => registry.isRoot(r));
 // Both palettes on both sides, so every listed class and every edge class has its colour in each engine.
 const bothPalettes = new Theme(defaultTheme).extend(tailwindColors);
-const palette = [...defaultTheme].filter(([k]) => k.startsWith('--color-')).map(([k, v]) => `${k}: ${v};`);
+const palette = [...defaultTheme]
+  .filter(([k]) => /^--(?:color-|radius-(?:control|corner|panel)$)/.test(k))
+  .map(([k, v]) => `${k}: ${v};`);
 const ours = (cls: string, theme = bothPalettes) => {
   const c = parse(cls);
   // the sort marker is never written, as Tailwind's --tw-sort; a nested at-rule's declarations follow it, as here

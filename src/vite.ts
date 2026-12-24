@@ -1,5 +1,8 @@
+import { readFileSync } from 'node:fs';
+import { dirname, resolve } from 'node:path';
 import { readConfig } from './config.js';
 import { createEngine } from './engine.js';
+import { collectFiles, inlineImports } from './files.js';
 import { scanText } from './scan.js';
 
 export interface VitePluginOptions {
@@ -25,7 +28,7 @@ export interface MinimalVitePlugin {
   name: string;
   enforce?: 'pre' | 'post';
   config?(user: { server?: { port?: number } }): { server: { port: number } } | undefined;
-  configResolved?(config: { command: string; mode: string }): void;
+  configResolved?(config: { command: string; mode: string; root?: string }): void;
   transform(code: string, id: string): { code: string; map: null } | null;
   handleHotUpdate?(ctx: HotUpdateContext): Promise<unknown[] | undefined>;
 }
@@ -35,15 +38,25 @@ const CSS_EXT = /\.css(?:\?|$)/i;
 
 /**
  * Vite and Rollup plugin for `@brishstack/css`.
- * Tracks candidates per transformed module (so removed classes are dropped on rebuild), compiles
- * stylesheets containing `@import "@brishstack/css"` via `createEngine()`, and invalidates those
- * CSS modules during dev HMR.
+ * Compiles stylesheets containing `@import "@brishstack/css"` via `createEngine()`. The classes come
+ * from the project's files (or the stylesheet's `@source` paths), read before the first build because
+ * a bundler may reach the stylesheet before the modules that use it, and from each module it
+ * transforms, so an edit adds and drops classes. Those CSS modules are invalidated during dev HMR.
  */
 export function brishstackCss(options: VitePluginOptions = {}): MinimalVitePlugin {
   const staticCandidates = [...(options.candidates ?? [])];
   const fileCandidates = new Map<string, Set<string>>();
   const engines = new Map<string, { code: string; engine: ReturnType<typeof createEngine> }>();
+  const scanned = new Set<string>();
   let minify = options.minify ?? false;
+  let root: string | undefined;
+
+  const scanFolder = (folder: string): void => {
+    if (scanned.has(folder)) return;
+    scanned.add(folder);
+    for (const file of collectFiles(folder))
+      if (!fileCandidates.has(file)) fileCandidates.set(file, scanText(readFileSync(file, 'utf8')));
+  };
 
   const allCandidates = (): Set<string> => {
     const out = new Set<string>(staticCandidates);
@@ -61,6 +74,7 @@ export function brishstackCss(options: VitePluginOptions = {}): MinimalVitePlugi
       return user.server?.port === undefined ? { server: { port: 2747 } } : undefined;
     },
     configResolved(config) {
+      root = config.root;
       if (options.minify === undefined) {
         minify = config.command === 'build' || config.mode === 'production';
       }
@@ -69,12 +83,18 @@ export function brishstackCss(options: VitePluginOptions = {}): MinimalVitePlugi
       if (SKIP_EXT.test(id) || id.includes('node_modules')) return null;
 
       if (CSS_EXT.test(id)) {
-        const cfg = readConfig(code);
+        const file = id.replace(/\?.*$/, '');
+        const { css: source, sources, files } = inlineImports(code, file);
+        const cfg = readConfig(source);
         if (!cfg.imported) return null;
+        const own = cfg.sources.map((s) => resolve(dirname(file), s));
+        for (const folder of [...(own.length > 0 || !root ? own : [root]), ...sources]) scanFolder(folder);
+        // Editing an imported theme compiles this stylesheet again.
+        for (const f of files) (this as { addWatchFile?: (path: string) => void }).addWatchFile?.(f);
         // Compiled again when the stylesheet itself was edited: its @theme and @utility blocks are part of the engine.
         let entry = engines.get(id);
-        if (!entry || entry.code !== code) {
-          entry = { code, engine: createEngine(code) };
+        if (!entry || entry.code !== source) {
+          entry = { code: source, engine: createEngine(source) };
           engines.set(id, entry);
         }
         const { css } = entry.engine.build(allCandidates(), { minify });

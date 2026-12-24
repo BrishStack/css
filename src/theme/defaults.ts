@@ -132,4 +132,46 @@ const scales: [string, string][] = [
   ['--default-mono-font-family', 'var(--font-mono)'],
 ];
 
-export const defaultTheme: ReadonlyMap<string, string> = new Map([...colors, ...scales]);
+/**
+ * What the component classes read: one place to change for a whole look. Light values only, so a page
+ * without a dark design never turns half dark; `@theme dark { … }` adds the rest. `x-text` is text and
+ * `x-soft` a quiet fill in that colour; `on-x` is what sits on a solid fill of it.
+ */
+const roles: [string, string][] = [
+  ['canvas', 'white'],
+  ['surface', 'white'],
+  ['soft', 'ash-100'],
+  ['ink', 'ash-900'],
+  ['quiet', 'ash-600'],
+  ['line', 'ash-200'],
+  ['edge', 'ash-300'],
+  ['primary', 'cobalt-600'],
+  ['on-primary', 'white'],
+  ['primary-text', 'cobalt-600'],
+  ['ring', 'cobalt-600'],
+  ['danger', 'chili-600'],
+  ['on-danger', 'white'],
+  ['danger-text', 'chili-900'],
+  ['danger-soft', 'chili-50'],
+  ['success', 'leaf-600'],
+  ['on-success', 'white'],
+  ['success-text', 'leaf-900'],
+  ['success-soft', 'leaf-50'],
+  ['warning', 'mango-500'],
+  ['on-warning', 'ash-950'],
+  ['warning-text', 'mango-900'],
+  ['warning-soft', 'mango-50'],
+  ['info', 'cobalt-600'],
+  ['on-info', 'white'],
+  ['info-text', 'cobalt-900'],
+  ['info-soft', 'cobalt-50'],
+].map(([role, value]) => [`--color-${role}`, `var(--color-${value})`]);
+
+const shapes: [string, string][] = [
+  ['--radius-control', 'var(--radius-md)'],
+  // The bottom end corner of a control. A smaller value than --radius-control makes it point.
+  ['--radius-corner', 'var(--radius-control)'],
+  ['--radius-panel', 'var(--radius-lg)'],
+];
+
+export const defaultTheme: ReadonlyMap<string, string> = new Map([...colors, ...roles, ...scales, ...shapes]);

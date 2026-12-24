@@ -97,3 +97,17 @@ describe('@component directive', () => {
     expect(css).not.toContain('&:hover');
   });
 });
+
+describe('component classes follow the theme', () => {
+  it('use no palette colour or fixed colour, only theme values', () => {
+    expect(JSON.stringify(COMPONENTS)).not.toMatch(/--color-[a-z]+-\d|#[0-9a-f]{3}/);
+  });
+
+  it('change with one theme value', () => {
+    const { css } = compile('@import "@brishstack/css";\n@theme { --color-primary: #123456; }', {
+      candidates: ['btn', 'btn-primary', 'bg-primary'],
+    });
+    expect(css).toContain('--color-primary: #123456');
+    expect(css).toContain('var(--color-primary)');
+  });
+});
