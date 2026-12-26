@@ -98,6 +98,22 @@ describe('@component directive', () => {
   });
 });
 
+describe('spinner', () => {
+  it('runs around a drop, slower with reduced motion, and asks for no picture a strict page refuses', () => {
+    const { css, warnings } = compile(base, { candidates: ['spinner'], minify: true });
+    expect(warnings).toEqual([]);
+    expect(css).toContain('.spinner::before{');
+    expect(css).toContain('@keyframes spin');
+    expect(css).toMatch(/@media \(prefers-reduced-motion: ?reduce\)\{\.spinner::before\{animation-duration:3s\}\}/);
+    expect(css).not.toContain('url(');
+  });
+
+  it('is still one class to replace', () => {
+    const { css } = compile(`${base}\n@component spinner { color: red; }`, { candidates: ['spinner'] });
+    expect(css).not.toContain('prefers-reduced-motion');
+  });
+});
+
 describe('component classes follow the theme', () => {
   it('use no palette colour or fixed colour, only theme values', () => {
     expect(JSON.stringify(COMPONENTS)).not.toMatch(/--color-[a-z]+-\d|#[0-9a-f]{3}/);

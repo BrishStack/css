@@ -20,6 +20,17 @@ export interface ComponentDef {
 export const builtinComponent = (name: string): ComponentDef | undefined =>
   Object.hasOwn(COMPONENTS, name) ? COMPONENTS[name] : undefined;
 
+/**
+ * A filled button on hover: nearer to the text of the page, so away from light text on the fill. That is not right
+ * for every fill (black would not change), so a theme can say another colour in `--btn-<role>-hover`.
+ */
+const hoverFill = (role: string) => `color-mix(in oklab, var(--color-${role}) 85%, var(--color-ink))`;
+
+/** What changes in a built-in component for people who asked for less motion. */
+export const LESS_MOTION: Record<string, ComponentRule> = {
+  spinner: { suffix: '::before', declarations: [['animation-duration', '3s']] },
+};
+
 export const COMPONENTS: Record<string, ComponentDef> = {
   btn: {
     group: 'btn',
@@ -80,7 +91,7 @@ export const COMPONENTS: Record<string, ComponentDef> = {
       },
       {
         suffix: ':hover',
-        declarations: [['background-color', 'color-mix(in oklab, var(--color-primary) 88%, var(--color-canvas))']],
+        declarations: [['background-color', `var(--btn-primary-hover, ${hoverFill('primary')})`]],
       },
     ],
   },
@@ -95,7 +106,7 @@ export const COMPONENTS: Record<string, ComponentDef> = {
       },
       {
         suffix: ':hover',
-        declarations: [['background-color', 'color-mix(in oklab, var(--color-quiet) 88%, var(--color-canvas))']],
+        declarations: [['background-color', hoverFill('quiet')]],
       },
     ],
   },
@@ -110,7 +121,7 @@ export const COMPONENTS: Record<string, ComponentDef> = {
       },
       {
         suffix: ':hover',
-        declarations: [['background-color', 'color-mix(in oklab, var(--color-danger) 88%, var(--color-canvas))']],
+        declarations: [['background-color', `var(--btn-danger-hover, ${hoverFill('danger')})`]],
       },
     ],
   },
@@ -816,15 +827,28 @@ export const COMPONENTS: Record<string, ComponentDef> = {
     rules: [
       {
         declarations: [
+          // A still drop, 20% of the text colour. The mask leaves its edge, as thick as the padding.
           ['display', 'inline-block'],
+          ['position', 'relative'],
           ['width', 'calc(var(--spacing) * 5)'],
           ['height', 'calc(var(--spacing) * 5)'],
-          ['border-radius', '9999px'],
-          ['border-width', '2px'],
-          ['border-style', 'solid'],
-          ['border-color', 'var(--color-line)'],
-          ['border-top-color', 'currentcolor'],
-          ['animation', 'spin 1s linear infinite'],
+          ['padding', 'calc(var(--spacing) * 0.6)'],
+          ['overflow', 'hidden'],
+          ['border-radius', '50%'],
+          ['border-end-end-radius', '20%'],
+          ['background-color', 'color-mix(in oklab, currentcolor 20%, transparent)'],
+          ['mask', 'linear-gradient(black 0 0) content-box exclude, linear-gradient(black 0 0)'],
+        ],
+      },
+      {
+        // The part that runs around it.
+        suffix: '::before',
+        declarations: [
+          ['content', '""'],
+          ['position', 'absolute'],
+          ['inset', '-25%'],
+          ['background-image', 'conic-gradient(currentcolor 28%, transparent 0)'],
+          ['animation', 'spin 1.1s linear infinite'],
         ],
       },
     ],

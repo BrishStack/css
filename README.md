@@ -105,7 +105,7 @@ Measured against Tailwind 4.3.5 on Apple M1, Node v26.15.0 (3 warm-ups, 15 runs 
 
 ### Safety & tests
 
-- **Node tests:** 24 / 24 files, **412 / 412 passed**.
+- **Node tests:** 24 / 24 files, **414 / 414 passed**.
 - **Coverage:** **98.2% statements / 95.09% branches / 100% functions / 99.81% lines**.
 - **Browser tests:** Chromium, Firefox, and WebKit (`runtime.test.ts`, `layers.test.ts`, `selectors.test.ts` — 54 / 54 passed; full 21,042-class `parity.test.ts` passed across all 3 browsers).
 - **Fuzzing:** 20,000 seeded hostile candidates in `test/fuzz.test.ts` plus linear-time hostile-input tests in `test/compile.test.ts`.

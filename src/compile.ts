@@ -1,5 +1,5 @@
 import { BASE } from './base.js';
-import { builtinComponent, componentNames } from './components.js';
+import { builtinComponent, componentNames, LESS_MOTION } from './components.js';
 import { declarations, readConfig, scan } from './config.js';
 import { type Block, emit } from './emit.js';
 import { escapeClass } from './escape.js';
@@ -141,6 +141,12 @@ export function compile(css: string, options: CompileOptions = {}): CompileResul
         });
         for (const [, v] of cr.declarations) cReads.push(v);
       }
+      const calm = builtinCmp && LESS_MOTION[body];
+      if (calm)
+        blocks.push({
+          head: '@media (prefers-reduced-motion: reduce)',
+          children: [{ head: `.${escapeClass(raw)}${calm.suffix}`, declarations: calm.declarations }],
+        });
       componentBlocks.push(...blocks);
       componentReads.push(...cReads);
       componentClasses.push(raw);
