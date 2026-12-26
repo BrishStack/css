@@ -102,7 +102,7 @@ function wrapped(s: string, open: string, close: string): boolean {
 // Keep var()/env(), numbers with units and dashed idents (ease-in-out) whole; space the operators and commas.
 const spaceMath = (s: string) =>
   s.replace(
-    /(?:var|env)\([^)]*\)|[\d.]+[a-zA-Z%]*|-{0,2}[a-zA-Z_][\w-]*|(?<=[\w%)])([+-])(?=[\w.(])|\s*([*/])\s*|,\s*/g,
+    /(?:var|env)\([^)]*\)|[\d.]+[a-zA-Z%]*|(?<![\w%)])-{0,2}[a-zA-Z_][\w-]*|[a-zA-Z_][\w-]*|(?<=[\w%)])([+-])(?=[+-]?[\w.(])|\s*([*/])\s*|,\s*/g,
     (m, op, op2) => (op || op2 ? ` ${op || op2} ` : m.startsWith(',') ? ', ' : m),
   );
 

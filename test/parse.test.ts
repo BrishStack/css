@@ -53,6 +53,17 @@ describe('parseClass', () => {
     expect(parse("content-['a;b']")?.value).toEqual(arb("'a;b'"));
   });
 
+  it('spaces a minus before a function, a name or a signed number', () => {
+    expect(parse('w-[calc(100dvh-var(--x))]')?.value).toEqual(arb('calc(100dvh - var(--x))'));
+    expect(parse('w-[calc(var(--x)-var(--y))]')?.value).toEqual(arb('calc(var(--x) - var(--y))'));
+    expect(parse('w-[calc(100%-env(safe-area-inset-top))]')?.value).toEqual(
+      arb('calc(100% - env(safe-area-inset-top))'),
+    );
+    expect(parse('w-[calc(100%-min(1px,2px))]')?.value).toEqual(arb('calc(100% - min(1px, 2px))'));
+    expect(parse('w-[calc(1rem+-2px)]')?.value).toEqual(arb('calc(1rem + -2px)'));
+    expect(parse('w-[calc(100%--1px)]')?.value).toEqual(arb('calc(100% - -1px)'));
+  });
+
   it('spaces maths in min, max, clamp and nesting', () => {
     expect(parse('w-[min(100%-2rem,40rem)]')?.value).toEqual(arb('min(100% - 2rem, 40rem)'));
     expect(parse('w-[max(1px*2,calc(1px+2px))]')?.value).toEqual(arb('max(1px * 2, calc(1px + 2px))'));
