@@ -1,40 +1,52 @@
-# Safety & Threat Model
+# Safety
 
-`@brishstack/css` is built to be safe by default when styling markup you do not fully control (CMS pages, user-generated content, and AI-generated HTML).
+Classes can come from people you do not know: a page from a CMS, a comment, an answer of an AI. `@brishstack/css` treats every class as untrusted, so the worst one can do is nothing.
 
-## Controls
+## What is checked
 
-### 1. Escaped selectors
-Every class name passes through `escapeClass()` before reaching CSS output. Characters such as `{`, `}`, `;`, `:`, `/`, `[`, `]`, quotes, and whitespace are escaped so no class name can break out of its selector rule.
+| Someone writes | What happens |
+| --- | --- |
+| a class with `{`, `}`, `;` or quotes in it | each sign is escaped, so the class stays a name and cannot start a rule of its own |
+| a value in brackets, such as `w-[...]` | it is read before it becomes CSS. One with a brace, a comment or an open quote gives no CSS, and a warning |
+| a condition in brackets, such as `data-[...]:` | only names, numbers and lengths are taken |
+| a picture from another address, such as `bg-[url(...)]` | in the browser it is refused, until you [allow the address](#addresses) |
+| thousands of classes, or very long ones | the browser part keeps 4,096 classes, each of 200 signs at most. You can change both |
 
-### 2. Validated arbitrary values and variants
-- Arbitrary values (`w-[...]`, `bg-[...]`, `[prop:val]`) are validated by `validArbitrary()` before compilation.
-- Bracketed variants (`min-[...]`, `max-[...]`, `@min-[...]`, `@max-[...]`, `nth-[...]`, `aria-[...]`, `data-[...]`, `supports-[...]`) are validated by `SAFE_IDENT`, `SAFE_NTH`, and `SAFE_LENGTH`.
-- Unmatched braces, semicolons, quotes, comments (`/* */`), and CSS escape breakouts are rejected.
+The package has no dependencies, so there is no code of others in it.
 
-### 3. URL allow-list (off by default in the runtime)
-In `@brishstack/css/runtime`, `isUrlAllowed()` rejects **every** candidate that can load a URL unless the caller explicitly configures `allowedUrls` (a list of allowed prefixes, or a predicate). That covers `url(...)`, `src(...)`, and the quoted strings of `image-set()`, `cross-fade()` and `image()`, which take a URL with no `url(`. A prefix entry matches the URL itself, or a prefix that ends at `/`, `?` or `#`: `https://cdn.example.com` allows `https://cdn.example.com/a.png` but not `https://cdn.example.com.evil.net/a.png`. Even with an allow-list enabled, `javascript:`, `vbscript:`, empty, and malformed expressions are always rejected.
+## Addresses
 
-### 4. Bounded memory & linear-time parsing
-- `startRuntime()` bounds distinct tracked classes with `maxClasses` (default `4096`) and single token length with `maxClassLength` (default `200`).
-- `scanText()` ignores tokens longer than 200 characters and URLs containing `://`.
-- `bx()` bounds its internal conflict metadata cache (`4096` entries).
-- `test/compile.test.ts` verifies linear growth against hostile candidates: nested brackets, `calc()`, long dash runs, repeated `url(`, and variant chains.
-- `test/fuzz.test.ts` runs **20,000 seeded hostile inputs** asserting that no class can escape its declaration block.
+A class that loads a picture tells its server who is reading, and when. So `startRuntime()` refuses all of them at first. Name the addresses you trust:
 
-### 5. Zero runtime dependencies
-`package.json` ships zero `dependencies` and zero native binaries. The core library build (`tsconfig.build.json`) excludes Node-only types (`src/cli.ts` builds separately via `tsconfig.cli.json`).
+```ts
+import { startRuntime } from '@brishstack/css/runtime';
 
-## Threat model & honest limitations
-- **What this protects against:** CSS rule/declaration breakout via hostile class names, unexpected external resource fetches (`url()`) from untrusted classes in the runtime, ReDoS/exponential parser blowups, and unbounded class-cache growth.
-- **What this does NOT protect against:** untrusted raw CSS input passed directly into `compile(css, ...)`, `@theme`, `@base`, `@components`, `@utilities`, `@variants`, or unescaped HTML/JS injection (XSS). Always sanitize HTML separately and treat stylesheet source files as trusted code.
-- **Invalid `@components` rules:** `@components` accepts single plain class selectors with nested `&:pseudo` rules. Invalid selectors (comma lists, separate `:hover` rules, descendant selectors, nested `@media`) are skipped and reported as warnings on `stderr` by the `bscss` CLI.
-- **Runtime `darkMode`:** `startRuntime({ darkMode: 'class' })` only appends `@custom-variant dark (&:where(.dark, .dark *));` into the trusted base stylesheet when no `dark` variant is already declared.
-- **Unlayered CSS precedence:** built-in component classes use bare names (`.btn`, `.card`) inside `@layer bs.components`. Unlayered page CSS overrides our layers by design without warnings.
+startRuntime({ allowedUrls: ['https://cdn.example.com'] });
+```
 
-## Reproducing the safety tests
+`https://cdn.example.com/tea.jpg` now works, and `https://cdn.example.com.evil.net/tea.jpg` still does not. A function that gives true or false works too. This covers `url()`, `src()`, `image-set()`, `cross-fade()` and `image()`. `javascript:` and `vbscript:` are always refused.
+
+A build does not do this: there you write the classes yourself. Check them first when a build reads classes of others:
+
+```ts
+import { isUrlAllowed } from '@brishstack/css/runtime';
+
+isUrlAllowed('bg-[url(https://tracker.example/x.gif)]'); // false
+```
+
+## What it does not do
+
+- **It does not clean HTML.** A `<script>` in a comment is still a script. Clean markup of others before you show it.
+- **Your stylesheet is trusted.** Whoever can write in `@theme`, `@components` or `@utilities` can write any CSS. Never put text of others there.
+- **Allowed classes can still look bad.** Somebody can make a text large, or cover a button with `fixed inset-0`. Keep content of others in a box with `contain: layout`, or allow only the classes that you want.
+
+## How it is tested
+
+Every run of the tests throws 20,000 hostile classes at the compiler and checks that none gets out of its rule. Others check that long and nested input takes no more time than its length explains. The blocked addresses are tested in Chromium, Firefox and WebKit.
 
 ```sh
-npm test                    # includes test/fuzz.test.ts (20,000 cases) and hostile-input tests
-npm run test:browser        # verifies runtime URL blocking & bounds in Chromium, Firefox, WebKit
+npm test
+npm run test:browser
 ```
+
+Found a way around it? [Tell us in private](../SECURITY.md), please.
