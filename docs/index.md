@@ -38,7 +38,7 @@ npx bscss build src/app.css -o out.css
 npx bscss build src/app.css -o out.css --watch
 ```
 
-To style a page with no build at all, in the browser, see `startRuntime` in the [README](../README.md#authoring--runtime-notes).
+To style a page with no build at all, see [without a build](in-the-browser.md).
 
 ## Colours and other values
 
