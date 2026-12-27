@@ -1,7 +1,7 @@
 // Reading files for the CLI and the Vite plugin. The engine itself never touches the disk.
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { createRequire } from 'node:module';
-import { dirname, extname, resolve } from 'node:path';
+import { dirname, extname, relative, resolve } from 'node:path';
 import { ENTRY, parseImport, scan, TAILWIND_COLORS } from './config.js';
 
 const SCAN_EXTS = new Set('.html .htm .js .jsx .ts .tsx .mjs .cjs .php .vue .svelte .md'.split(' '));
@@ -46,6 +46,20 @@ function locate(path: string, from: string): string | null {
   }
 }
 
+const ADDRESS = /(\burl\(\s*|@import\s+(?=["']))(["']?)([^"'()\s]+)\2/gi;
+
+/** Rewrites the addresses of files beside a stylesheet in `from`, for a stylesheet in `to`. */
+function moveAddresses(css: string, from: string, to: string): string {
+  if (from === to) return css;
+  return css.replace(ADDRESS, (all, start: string, quote: string, address: string) => {
+    const [, path = '', rest = ''] = /^([^?#]*)(.*)$/.exec(address) ?? [];
+    // Only for a file that is there: a package, an alias or another site keeps its name.
+    if (!path || /^(?:[a-z]+:|\/)/i.test(path) || !existsSync(resolve(from, path))) return all;
+    const moved = relative(to, resolve(from, path)).replaceAll('\\', '/');
+    return `${start}${quote}${moved.startsWith('.') ? '' : './'}${moved}${rest}${quote}`;
+  });
+}
+
 /**
  * Writes imported stylesheets that use our rules (`@theme`, `@source`, `@components`...) into `css`,
  * the stylesheet at `file`. Any other import is left as it is, for the browser or the bundler.
@@ -78,6 +92,7 @@ export function inlineImports(css: string, file: string, seen: Set<string> = new
         if (target) out.sources.push(resolve(dirname(found), target));
         text = text.slice(0, x.start) + text.slice(x.end);
       }
+      text = moveAddresses(text, dirname(found), dirname(file));
       out.sources.push(...inner.sources);
       out.files.push(found, ...inner.files);
     }

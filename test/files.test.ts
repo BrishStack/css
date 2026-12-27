@@ -85,6 +85,39 @@ describe.each(compilers)('imported stylesheets with %s', (_, compile) => {
   });
 });
 
+describe.each(compilers)('addresses in imported stylesheets with %s', (_, compile) => {
+  it('still lead to the same files from the stylesheet that imports them', () => {
+    const css = compile(
+      {
+        'brand/theme.css': `@import "./code.css";
+@import url(./print.css) print;
+@import "deep/more.css";
+@theme { --color-brand: #123456; }
+@font-face { font-family: Kit; src: url("./kit.woff2?v=1#a") format("woff2"), url(kit.woff); }
+.a { background: url(https://x.test/a.png); mask: url(#b); cursor: url(/c.png), url(./not-here.png); }`,
+        'brand/code.css': '.code { color: red; }',
+        'brand/print.css': '',
+        'brand/kit.woff': '',
+        'brand/kit.woff2': '',
+        'brand/deep/more.css': "@theme { --color-more: #abcdef; }\n.d { background: url('../kit.woff'); }",
+      },
+      '@import "@brishstack/css";\n@import "../brand/theme.css";',
+    ).replaceAll("'", '"');
+    for (const has of [
+      '@import "../brand/code.css"',
+      '@import url(../brand/print.css) print',
+      'url("../brand/kit.woff2?v=1#a")',
+      'url(../brand/kit.woff)',
+      '.d { background: url("../brand/kit.woff")',
+      'url(https://x.test/a.png)',
+      'url(#b)',
+      'url(/c.png)',
+      'url(./not-here.png)',
+    ])
+      expect(css).toContain(has);
+  });
+});
+
 describe('the Vite plugin', () => {
   it('finds classes in files it has not loaded yet, whatever order modules arrive in', () => {
     const dir = project({ 'index.html': '<p class="p-2">', 'src/a.js': '"grid"', 'src/lazy/b.jsx': '"rounded-xl"' });
