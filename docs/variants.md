@@ -1,6 +1,6 @@
 # Variants
 
-A variant stands before a class and says when it counts: `hover:underline`, `md:flex`, `dark:bg-black`. All 88 of Tailwind CSS 4.3.5 are there.
+A variant stands before a class and says when it counts: `hover:underline`, `md:flex`, `dark:bg-black`. All 88 of Tailwind CSS 4.3.5 are there, and [this page](https://css.brishstack.com/docs/all-variants) lists each one.
 
 ```tsx live height=230
 export default () => (

@@ -49,7 +49,7 @@ Without Vite, use the command: `npx bscss build src/app.css -o out.css`.
 
 The first two old forms still work.
 
-**4. Build, and read the warnings.** A class that is not known is named, with the nearest one that is.
+**4. Look for names that are not known.** The build leaves them out and says nothing. [A few lines](editors.md#find-mistakes) name each one, with the nearest one that is there.
 
 ## What is not there
 

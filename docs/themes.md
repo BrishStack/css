@@ -30,7 +30,7 @@ Now there are `bg-brand`, `text-brand/50`, `border-brand` and `font-title`, and 
 
 ## The colours
 
-Eleven colours have a job. Use these first: they change by themselves between light and dark.
+Eleven colours have a job. Use these first: give one another value, and it changes everywhere, also [only for dark mode](#dark).
 
 ```tsx live height=230
 const colours = ['bg-canvas', 'bg-surface', 'bg-soft', 'bg-line', 'bg-edge', 'bg-ink', 'bg-primary', 'bg-danger', 'bg-success', 'bg-warning', 'bg-info'];
@@ -47,9 +47,9 @@ export default () => (
 );
 ```
 
-Text on a filled colour is `text-on-danger`, coloured text is `text-danger-text`, and a quiet fill is `bg-danger-soft`. `primary`, `success`, `warning` and `info` have the same three.
+Text on a filled colour is `text-on-danger`, coloured text is `text-danger-text`, and a quiet fill is `bg-danger-soft`. `success`, `warning` and `info` have the same three, and `primary` the first two.
 
-Beside these are fifteen colours in eleven steps, from `50` to `950`: chili, clay, mango, turmeric, moss, leaf, jade, lagoon, river, cobalt, dusk, iris, plum, orchid and lotus. The greys are ash, steel, heather, sage and sand.
+Beside these are fifteen colours in eleven steps, from `50` to `950`: chili, clay, mango, turmeric, moss, leaf, jade, lagoon, river, cobalt, dusk, iris, plum, orchid and lotus. The greys are ash, steel, heather, sage and sand. [All colours](https://css.brishstack.com/docs/colours) shows every step, and copies its name.
 
 ```tsx live height=330
 const names = ['bg-chili-500', 'bg-clay-500', 'bg-mango-500', 'bg-turmeric-500', 'bg-moss-500', 'bg-leaf-500', 'bg-jade-500', 'bg-lagoon-500', 'bg-river-500', 'bg-cobalt-500', 'bg-dusk-500', 'bg-iris-500', 'bg-plum-500', 'bg-orchid-500', 'bg-lotus-500'];
@@ -74,7 +74,47 @@ By itself, `dark:` follows the device of the reader:
 <p class="bg-white text-black dark:bg-black dark:text-white">Tea</p>
 ```
 
-With the colours that have a job you rarely need it. Give them other values for dark:
+With the colours that have a job you rarely need it. They are light until you give them values for dark, so a page that was made for light never turns half dark. This is a whole dark theme to copy:
+
+```css src/app.css
+@theme dark {
+  --color-canvas: var(--color-ash-950);
+  --color-surface: var(--color-ash-900);
+  --color-soft: var(--color-ash-800);
+  --color-ink: var(--color-ash-50);
+  --color-quiet: var(--color-ash-300);
+  --color-line: var(--color-ash-800);
+  --color-edge: var(--color-ash-600);
+  --color-primary: var(--color-cobalt-400);
+  --color-on-primary: var(--color-ash-950);
+  --color-primary-text: var(--color-cobalt-300);
+  --color-ring: var(--color-cobalt-400);
+  --color-danger: var(--color-chili-400);
+  --color-on-danger: var(--color-ash-950);
+  --color-danger-text: var(--color-chili-300);
+  --color-danger-soft: var(--color-chili-950);
+  --color-success: var(--color-leaf-400);
+  --color-on-success: var(--color-ash-950);
+  --color-success-text: var(--color-leaf-300);
+  --color-success-soft: var(--color-leaf-950);
+  --color-warning: var(--color-mango-400);
+  --color-on-warning: var(--color-ash-950);
+  --color-warning-text: var(--color-mango-300);
+  --color-warning-soft: var(--color-mango-950);
+  --color-info: var(--color-cobalt-400);
+  --color-on-info: var(--color-ash-950);
+  --color-info-text: var(--color-cobalt-300);
+  --color-info-soft: var(--color-cobalt-950);
+}
+@base {
+  body { background-color: var(--color-canvas); color: var(--color-ink); }
+  .dark { color-scheme: dark; }
+}
+```
+
+All text in it is easy to read on what lies behind it: the contrast is 5.7 or more. `color-scheme` makes the scroll bars and fields of the browser dark too.
+
+A colour of your own goes in the same way, and there are two places for it:
 
 ```css src/app.css
 @theme dark {
@@ -85,7 +125,7 @@ With the colours that have a job you rarely need it. Give them other values for 
 }
 ```
 
-The first block counts below an element with `class="dark"`, the second for readers whose device is dark. Write both when your page has a switch. `class="light"` on a part of the page gives it the light values back.
+The first block counts below an element with `class="dark"`, the second for readers whose device is dark. Write both when your page has a switch, also for the theme above. `class="light"` on a part of the page gives it the light values back.
 
 To let `dark:` follow a class instead of the device:
 

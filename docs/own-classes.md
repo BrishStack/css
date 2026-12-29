@@ -80,4 +80,4 @@ In all files of the project that can hold some. To name the places yourself, or 
 @source "../node_modules/tea-kit/dist";
 ```
 
-Write class names out in full. `bg-${colour}-500` is found nowhere, since no file has that name in it.
+Write class names out in full. `bg-${colour}-500` is found nowhere, since no file has that name in it. More such cases: [when a class does nothing](not-working.md).
