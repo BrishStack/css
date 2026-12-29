@@ -91,6 +91,14 @@
     "access": "public",
     "provenance": true
   },
+  "peerDependencies": {
+    "vite": ">=5.0.0"
+  },
+  "peerDependenciesMeta": {
+    "vite": {
+      "optional": true
+    }
+  },
   "devDependencies": {
     "@biomejs/biome": "2.6.10",
     "@brishstack/tsconfig": "^0.1.1",
