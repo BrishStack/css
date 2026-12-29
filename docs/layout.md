@@ -39,11 +39,11 @@ export default () => (
 ```tsx live height=250
 export default () => (
   <form class="grid w-full max-w-xs gap-4">
-    <label class="label">
+    <label class="label grid gap-1.5">
       Name
       <input class="input" autocomplete="name" />
     </label>
-    <label class="label">
+    <label class="label grid gap-1.5">
       Email
       <input class="input" type="email" autocomplete="email" />
     </label>
@@ -58,7 +58,7 @@ export default () => (
 
 As many columns as fit, each at least 9rem wide. It needs no widths of the window:
 
-```tsx live
+```tsx live=frame height=300
 const teas = ['Assam', 'Darjeeling', 'Nilgiri', 'Sencha', 'Oolong', 'Keemun'];
 
 export default () => (

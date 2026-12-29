@@ -12,38 +12,24 @@ A class without a word before it counts for every width. `md:` means "from 768 p
 
 One column on a phone, three from a middle width on. You never write "only on the phone" first and take it back later.
 
-Try the same with a box in place of the window. Move the slider:
+Choose a device above the example. The card stands upright on a phone, and lies down from a tablet on:
 
-```tsx live height=330
-import { signal } from '@brishstack/js';
-
-export default () => {
-  const [width, setWidth] = signal(280);
-
-  return (
-    <div class="grid w-full grid-cols-1 gap-4">
-      <label class="label">
-        Width: {width()} px
-        <input type="range" min="220" max="640" value={width()} onInput={(e) => setWidth(Number(e.currentTarget.value))} />
-      </label>
-      <div class="@container max-w-full" style={`width: ${width()}px`}>
-        <article class="flex flex-col gap-4 rounded-xl border border-line p-4 @sm:flex-row @sm:items-center">
-          <div class="h-20 rounded-lg bg-linear-to-br from-jade-300 to-lagoon-600 @sm:w-28 @sm:shrink-0" />
-          <div class="min-w-0 flex-1">
-            <h3 class="font-semibold">Darjeeling</h3>
-            <p class="text-sm text-quiet">Light, from the first harvest.</p>
-          </div>
-          <button type="button" class="btn btn-primary">
-            Order
-          </button>
-        </article>
+```tsx live=frame height=330
+export default () => (
+  <div class="w-full max-w-2xl">
+    <article class="flex flex-col gap-4 rounded-xl border border-line bg-surface p-4 md:flex-row md:items-center">
+      <div class="h-20 rounded-lg bg-linear-to-br from-jade-300 to-lagoon-600 md:w-28 md:shrink-0" />
+      <div class="min-w-0 flex-1">
+        <h3 class="font-semibold">Darjeeling</h3>
+        <p class="text-sm text-quiet">Light, from the first harvest.</p>
       </div>
-    </div>
-  );
-};
+      <button type="button" class="btn btn-primary">
+        Order
+      </button>
+    </article>
+  </div>
+);
 ```
-
-On a phone the box cannot be wider than the screen, so hold it sideways to see the change.
 
 ## The window or the box
 
@@ -52,7 +38,31 @@ On a phone the box cannot be wider than the screen, so hold it sideways to see t
 | `md:flex-row` | how wide is the window? | the page: columns, menus, the space at the sides |
 | `@sm:flex-row` | how wide is the box around it? | a part that stands in several places |
 
-For the second, a box around the part needs `@container`. The same card then fits a narrow column and a wide page. This is what the example above does.
+For the second, a box around the part needs `@container`. The same card then fits a narrow column and a wide page:
+
+```tsx live height=290
+const Card = () => (
+  <div class="@container">
+    <article class="flex flex-col gap-4 rounded-xl border border-line bg-surface p-4 @sm:flex-row @sm:items-center">
+      <div class="h-20 rounded-lg bg-linear-to-br from-jade-300 to-lagoon-600 @sm:w-28 @sm:shrink-0" />
+      <div class="min-w-0 flex-1">
+        <h3 class="font-semibold">Darjeeling</h3>
+        <p class="text-sm text-quiet">Light, from the first harvest.</p>
+      </div>
+      <button type="button" class="btn btn-primary">
+        Order
+      </button>
+    </article>
+  </div>
+);
+
+export default () => (
+  <div class="grid w-full items-start gap-4 sm:grid-cols-[13rem_1fr]">
+    <Card />
+    <Card />
+  </div>
+);
+```
 
 The names mean other widths there: `md:` is 48rem, `@md:` is 28rem. [Variants](variants.md#widths) has the five of the window.
 

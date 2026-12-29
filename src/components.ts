@@ -26,6 +26,10 @@ export const builtinComponent = (name: string): ComponentDef | undefined =>
  */
 const hoverFill = (role: string) => `color-mix(in oklab, var(--color-${role}) 85%, var(--color-ink))`;
 
+/** The pointed corner of a round control, as in the ui package: none in a theme whose corners are all the same. */
+const drop = (round: string) =>
+  `min(${round}, calc(var(--radius-corner) + max(0px, var(--radius-corner) - var(--radius-control) + 0.01px) * 9999))`;
+
 /** What changes in a built-in component for people who asked for less motion. */
 export const LESS_MOTION: Record<string, ComponentRule> = {
   spinner: { suffix: '::before', declarations: [['animation-duration', '3s']] },
@@ -477,9 +481,10 @@ export const COMPONENTS: Record<string, ComponentDef> = {
     rules: [
       {
         declarations: [
+          ['appearance', 'none'],
           ['display', 'block'],
           ['width', '100%'],
-          ['padding-inline', 'calc(var(--spacing) * 3)'],
+          ['padding-inline', 'calc(var(--spacing) * 3) calc(var(--spacing) * 9)'],
           ['padding-block', 'calc(var(--spacing) * 2)'],
           ['border-radius', 'var(--radius-control)'],
           ['border-end-end-radius', 'var(--radius-corner)'],
@@ -487,10 +492,44 @@ export const COMPONENTS: Record<string, ComponentDef> = {
           ['border-style', 'solid'],
           ['border-color', 'var(--color-edge)'],
           ['background-color', 'var(--color-surface)'],
+          [
+            'background-image',
+            'linear-gradient(45deg, transparent 43%, var(--color-quiet) 43% 57%, transparent 57%), linear-gradient(-45deg, transparent 43%, var(--color-quiet) 43% 57%, transparent 57%)',
+          ],
+          ['background-repeat', 'no-repeat'],
+          ['background-size', '6px 6px'],
+          ['background-position', 'right 17px center, right 12px center'],
           ['color', 'var(--color-ink)'],
           ['font-size', 'var(--text-sm)'],
           ['line-height', '1.4'],
           ['cursor', 'pointer'],
+        ],
+      },
+      {
+        suffix: ':dir(rtl)',
+        declarations: [['background-position', 'left 12px center, left 17px center']],
+      },
+      {
+        // A list in view has no arrow.
+        suffix: ':is([multiple], [size])',
+        declarations: [
+          ['padding-inline', 'calc(var(--spacing) * 3)'],
+          ['background-image', 'none'],
+        ],
+      },
+      {
+        suffix: ':focus',
+        declarations: [
+          ['outline', '2px solid var(--color-ring)'],
+          ['outline-offset', '0'],
+          ['border-color', 'var(--color-ring)'],
+        ],
+      },
+      {
+        suffix: ':disabled',
+        declarations: [
+          ['opacity', '0.5'],
+          ['cursor', 'not-allowed'],
         ],
       },
     ],
@@ -511,14 +550,67 @@ export const COMPONENTS: Record<string, ComponentDef> = {
     rules: [
       {
         declarations: [
-          ['width', 'calc(var(--spacing) * 4)'],
-          ['height', 'calc(var(--spacing) * 4)'],
-          ['border-radius', 'var(--radius-sm)'],
+          ['appearance', 'none'],
+          ['flex-shrink', '0'],
+          ['vertical-align', 'middle'],
+          ['display', 'inline-grid'],
+          ['place-items', 'center'],
+          ['width', 'calc(var(--spacing) * 5)'],
+          ['height', 'calc(var(--spacing) * 5)'],
+          ['border-radius', 'min(6px, var(--radius-control))'],
           ['border-width', '1px'],
           ['border-style', 'solid'],
           ['border-color', 'var(--color-edge)'],
-          ['accent-color', 'var(--color-primary)'],
+          ['background-color', 'var(--color-surface)'],
           ['cursor', 'pointer'],
+          ['print-color-adjust', 'exact'],
+        ],
+      },
+      {
+        suffix: ':is(:checked, :indeterminate)',
+        declarations: [
+          ['border-color', 'var(--color-primary)'],
+          ['background-color', 'var(--color-primary)'],
+          ['border-end-end-radius', 'min(6px, var(--radius-corner))'],
+        ],
+      },
+      {
+        // The tick is a border, so it stays where the system chooses the colours.
+        suffix: ':checked::before',
+        declarations: [
+          ['content', '""'],
+          ['width', '35%'],
+          ['height', '65%'],
+          ['margin-top', '-15%'],
+          ['border', 'solid var(--color-on-primary)'],
+          ['border-width', '0 2px 2px 0'],
+          ['rotate', '45deg'],
+        ],
+      },
+      {
+        suffix: ':indeterminate::before',
+        declarations: [
+          ['content', '""'],
+          ['width', '55%'],
+          ['height', '0'],
+          ['margin-top', '0'],
+          ['border', 'solid var(--color-on-primary)'],
+          ['border-width', '2px 0 0'],
+          ['rotate', 'none'],
+        ],
+      },
+      {
+        suffix: ':focus-visible',
+        declarations: [
+          ['outline', '2px solid var(--color-ring)'],
+          ['outline-offset', '2px'],
+        ],
+      },
+      {
+        suffix: ':disabled',
+        declarations: [
+          ['opacity', '0.5'],
+          ['cursor', 'not-allowed'],
         ],
       },
     ],
@@ -527,14 +619,130 @@ export const COMPONENTS: Record<string, ComponentDef> = {
     rules: [
       {
         declarations: [
-          ['width', 'calc(var(--spacing) * 4)'],
-          ['height', 'calc(var(--spacing) * 4)'],
-          ['border-radius', '9999px'],
+          ['appearance', 'none'],
+          ['flex-shrink', '0'],
+          ['vertical-align', 'middle'],
+          ['display', 'inline-grid'],
+          ['place-items', 'center'],
+          ['width', 'calc(var(--spacing) * 5)'],
+          ['height', 'calc(var(--spacing) * 5)'],
+          ['border-radius', 'calc(var(--spacing) * 2.5)'],
           ['border-width', '1px'],
           ['border-style', 'solid'],
           ['border-color', 'var(--color-edge)'],
-          ['accent-color', 'var(--color-primary)'],
+          ['background-color', 'var(--color-surface)'],
           ['cursor', 'pointer'],
+          ['print-color-adjust', 'exact'],
+        ],
+      },
+      {
+        suffix: ':checked',
+        declarations: [
+          ['border-color', 'var(--color-primary)'],
+          ['background-color', 'var(--color-primary)'],
+          ['border-end-end-radius', drop('calc(var(--spacing) * 2.5)')],
+        ],
+      },
+      {
+        suffix: ':checked::before',
+        declarations: [
+          ['content', '""'],
+          ['border', '4px solid var(--color-on-primary)'],
+          ['border-radius', '9999px'],
+        ],
+      },
+      {
+        suffix: ':focus-visible',
+        declarations: [
+          ['outline', '2px solid var(--color-ring)'],
+          ['outline-offset', '2px'],
+        ],
+      },
+      {
+        suffix: ':disabled',
+        declarations: [
+          ['opacity', '0.5'],
+          ['cursor', 'not-allowed'],
+        ],
+      },
+    ],
+  },
+  range: {
+    group: 'range',
+    rules: [
+      {
+        declarations: [
+          ['appearance', 'none'],
+          ['display', 'block'],
+          ['width', '100%'],
+          ['min-width', '0'],
+          ['height', 'calc(var(--spacing) * 5)'],
+          ['border-radius', '9999px'],
+          ['background', 'none'],
+          ['overflow', 'hidden'],
+          ['cursor', 'pointer'],
+          ['--range-start', 'var(--color-primary)'],
+          ['--range-end', 'var(--color-line)'],
+        ],
+      },
+      {
+        suffix: ':dir(rtl)',
+        declarations: [
+          ['--range-start', 'var(--color-line)'],
+          ['--range-end', 'var(--color-primary)'],
+        ],
+      },
+      {
+        // Its border image is the line: filled before the handle, empty after it. The input cuts it off.
+        suffix: '::-webkit-slider-thumb',
+        declarations: [
+          ['box-sizing', 'border-box'],
+          ['appearance', 'none'],
+          ['width', 'calc(var(--spacing) * 5)'],
+          ['height', 'calc(var(--spacing) * 5)'],
+          ['border-radius', '9999px'],
+          ['border', '0'],
+          [
+            'border-image',
+            'linear-gradient(90deg, var(--range-start) 50%, var(--range-end) 0) 0 1 / calc(50% - 3px) 100vw / 0 100vw',
+          ],
+          ['background-color', 'var(--color-surface)'],
+          ['box-shadow', 'inset 0 0 0 2px var(--color-primary)'],
+          // A system with its own colours would take the handle away.
+          ['forced-color-adjust', 'none'],
+        ],
+      },
+      {
+        suffix: '::-moz-range-thumb',
+        declarations: [
+          ['box-sizing', 'border-box'],
+          ['appearance', 'none'],
+          ['width', 'calc(var(--spacing) * 5)'],
+          ['height', 'calc(var(--spacing) * 5)'],
+          ['border-radius', '9999px'],
+          ['border', '0'],
+          [
+            'border-image',
+            'linear-gradient(90deg, var(--range-start) 50%, var(--range-end) 0) 0 1 / calc(50% - 3px) 100vw / 0 100vw',
+          ],
+          ['background-color', 'var(--color-surface)'],
+          ['box-shadow', 'inset 0 0 0 2px var(--color-primary)'],
+          // A system with its own colours would take the handle away.
+          ['forced-color-adjust', 'none'],
+        ],
+      },
+      {
+        suffix: ':focus-visible',
+        declarations: [
+          ['outline', '2px solid var(--color-ring)'],
+          ['outline-offset', '2px'],
+        ],
+      },
+      {
+        suffix: ':disabled',
+        declarations: [
+          ['opacity', '0.5'],
+          ['cursor', 'not-allowed'],
         ],
       },
     ],
@@ -810,15 +1018,63 @@ export const COMPONENTS: Record<string, ComponentDef> = {
     rules: [
       {
         declarations: [
-          ['display', 'inline-block'],
-          ['width', 'calc(var(--spacing) * 11)'],
+          ['appearance', 'none'],
+          ['flex-shrink', '0'],
+          ['vertical-align', 'middle'],
+          ['display', 'inline-flex'],
+          ['align-items', 'center'],
+          ['width', 'calc(var(--spacing) * 10)'],
           ['height', 'calc(var(--spacing) * 6)'],
-          ['border-radius', '9999px'],
+          ['padding', '2px'],
+          // Seen only where the system chooses the colours.
+          ['border', '1px solid transparent'],
+          ['border-radius', 'calc(var(--spacing) * 3)'],
           ['background-color', 'var(--color-edge)'],
           ['cursor', 'pointer'],
+          ['print-color-adjust', 'exact'],
           ['transition-property', 'background-color'],
           ['transition-duration', 'var(--default-transition-duration)'],
           ['transition-timing-function', 'var(--default-transition-timing-function)'],
+        ],
+      },
+      {
+        // The knob is a border, so it stays where the system chooses the colours.
+        suffix: '::before',
+        declarations: [
+          ['content', '""'],
+          ['height', '100%'],
+          ['aspect-ratio', '1'],
+          ['border', 'calc(var(--spacing) * 2.25) solid var(--color-surface)'],
+          ['border-radius', 'calc(var(--spacing) * 2.25)'],
+        ],
+      },
+      {
+        suffix: ':checked',
+        declarations: [
+          ['border-end-end-radius', drop('calc(var(--spacing) * 3)')],
+          ['background-color', 'var(--color-primary)'],
+        ],
+      },
+      {
+        suffix: ':checked::before',
+        declarations: [
+          ['margin-inline-start', 'auto'],
+          ['border-color', 'var(--color-on-primary)'],
+          ['border-end-end-radius', drop('calc(var(--spacing) * 2.25)')],
+        ],
+      },
+      {
+        suffix: ':focus-visible',
+        declarations: [
+          ['outline', '2px solid var(--color-ring)'],
+          ['outline-offset', '2px'],
+        ],
+      },
+      {
+        suffix: ':disabled',
+        declarations: [
+          ['opacity', '0.5'],
+          ['cursor', 'not-allowed'],
         ],
       },
     ],

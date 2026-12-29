@@ -1,15 +1,15 @@
 # Component classes
 
-Sixty-two classes give you the usual parts of a page: buttons, fields, cards, tables. They are only CSS, so they need no JavaScript and work in any framework.
+Sixty-three classes give you the usual parts of a page: buttons, fields, cards, tables. They are only CSS, so they need no JavaScript and work in any framework.
 
 ```tsx live height=330
 export default () => (
   <form class="card w-full max-w-sm gap-4 p-5">
-    <label class="label">
+    <label class="label grid gap-1.5">
       Your name
       <input class="input" autocomplete="name" />
     </label>
-    <label class="label">
+    <label class="label grid gap-1.5">
       Tea
       <select class="select">
         <option>Darjeeling</option>
@@ -67,7 +67,7 @@ export default () => (
 | For | Classes |
 | --- | --- |
 | Buttons | `btn`, with `-primary`, `-secondary`, `-danger`, `-outline`, `-ghost`, `-sm`, `-lg`, `-block` |
-| Forms | `input` with `-sm`, `-lg`, `-error`; `textarea`, `select`, `label`, `checkbox`, `radio`, `toggle`, `fieldset` |
+| Forms | `input` with `-sm`, `-lg`, `-error`; `textarea`, `select`, `label`, `checkbox`, `radio`, `toggle`, `range`, `fieldset` |
 | Boxes | `card` with `-body`, `-title`, `-actions`; `hero`, `stat`, `accordion`, `empty` |
 | Messages | `alert` with `-info`, `-success`, `-warning`, `-danger`; `toast`, `banner`, `progress`, `skeleton`, `spinner` |
 | Signs | `badge` with `-primary`, `-success`, `-warning`, `-danger`, `-outline`; `tag`, `chip`, `avatar`, `kbd`, `divider` |

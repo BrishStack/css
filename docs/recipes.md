@@ -1,10 +1,10 @@
 # Recipes
 
-Parts to copy into your page. Each is only HTML and classes, so take the markup into any framework. Change the words, then the classes.
+Parts to copy into your page. Each is only HTML and classes, so take the markup into any framework. Change the words, then the classes. Where the width matters, choose a device above the example.
 
 ## The top of a page
 
-```tsx live
+```tsx live=frame height=230
 export default () => (
   <header class="flex w-full items-center gap-4 border-b border-line bg-surface px-4 py-3">
     <a class="font-semibold" href="#home">
@@ -25,28 +25,26 @@ On a phone the links are hidden, so give them a place in a menu there. Add `stic
 
 ## Pages at the side
 
-```tsx live
+```tsx live=frame height=260
 export default () => (
-  <div class="@container w-full">
-    <div class="grid gap-4 @md:grid-cols-[9rem_1fr]">
-      <nav aria-label="Office" class="flex gap-1 overflow-x-auto @md:flex-col">
-        {['Orders', 'Teas', 'People'].map((page, at) => (
-          <a class="rounded-md px-3 py-2 text-sm hover:bg-soft aria-[current]:bg-soft aria-[current]:font-medium" href="#pages" aria-current={at === 0 ? 'page' : undefined}>
-            {page}
-          </a>
-        ))}
-      </nav>
-      <div class="min-w-0 rounded-lg border border-line p-4">Your orders</div>
-    </div>
+  <div class="grid w-full gap-4 md:grid-cols-[9rem_1fr]">
+    <nav aria-label="Office" class="flex gap-1 overflow-x-auto md:flex-col">
+      {['Orders', 'Teas', 'People'].map((page, at) => (
+        <a class="rounded-md px-3 py-2 text-sm hover:bg-soft aria-[current]:bg-soft aria-[current]:font-medium" href="#pages" aria-current={at === 0 ? 'page' : undefined}>
+          {page}
+        </a>
+      ))}
+    </nav>
+    <div class="min-w-0 rounded-lg border border-line p-4">Your orders</div>
   </div>
 );
 ```
 
-In a whole page use `md:` in place of `@md:`, and leave out the box with `@container`.
+On a phone the pages stand in a row above, and scroll sideways when there are many.
 
 ## Prices
 
-```tsx live height=310
+```tsx live=frame height=370
 const plans = [
   { name: 'A cup', price: '$3', what: ['One tea', 'Any day'] },
   { name: 'A month', price: '$29', what: ['A cup each day', 'New teas first', 'Bring a friend'], best: true },
@@ -102,11 +100,11 @@ export default () => (
   <div class="grid w-full place-items-center rounded-lg bg-soft p-6">
     <form class="card w-full max-w-xs gap-4 bg-surface p-6">
       <h3 class="text-center text-xl font-semibold">Welcome back</h3>
-      <label class="label">
+      <label class="label grid gap-1.5">
         Email
         <input class="input" type="email" autocomplete="username" />
       </label>
-      <label class="label">
+      <label class="label grid gap-1.5">
         Password
         <input class="input" type="password" autocomplete="current-password" />
       </label>
@@ -163,7 +161,7 @@ export default () => (
 
 ## A wide table on a phone
 
-```tsx live height=230
+```tsx live=frame height=300
 const rows = [
   ['Darjeeling', 'India', '12', '$14.00'],
   ['Sencha', 'Japan', '3', '$11.50'],
@@ -261,7 +259,7 @@ export default () => (
 
 ## The end of a page
 
-```tsx live height=210
+```tsx live=frame height=280
 const parts: [string, string[]][] = [
   ['Tea', ['Black', 'Green', 'Oolong']],
   ['House', ['Visit', 'Work with us']],
