@@ -1,10 +1,19 @@
 #!/usr/bin/env node
-import { existsSync, mkdirSync, readFileSync, realpathSync, watch, writeFileSync } from 'node:fs';
-import { dirname, resolve } from 'node:path';
+import {
+  existsSync,
+  type FSWatcher,
+  mkdirSync,
+  readFileSync,
+  realpathSync,
+  statSync,
+  watch,
+  writeFileSync,
+} from 'node:fs';
+import { basename, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { componentNames } from './components.js';
 import { readConfig } from './config.js';
-import { createEngine } from './engine.js';
+import { createEngine, type Engine } from './engine.js';
 import { collectFiles, inlineImports } from './files.js';
 import { scanText } from './scan.js';
 import { createRegistry } from './utilities/index.js';
@@ -13,6 +22,55 @@ export interface CliResult {
   exitCode: number;
   stdout: string;
   stderr: string;
+  /** With `--watch`: stops watching. */
+  close?: (() => void) | undefined;
+}
+
+interface Watched {
+  warnings: string;
+  /** Folders and files with classes. */
+  scanRoots: string[];
+  stylesheets: string[];
+}
+
+/** Builds again after each change, also in places that a changed stylesheet names for the first time. */
+function watchBuild(first: Watched, build: () => Watched): () => void {
+  const watchers = new Map<string, FSWatcher>();
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  // One save is several events, and the file can be empty or gone between them.
+  const soon = () => {
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      try {
+        const next = build();
+        if (next.warnings) process.stderr.write(next.warnings);
+        follow(next);
+      } catch (error) {
+        process.stderr.write(`Error: ${(error as Error).message}\n`);
+      }
+    }, 30);
+  };
+  const add = (key: string, watcher: () => FSWatcher) => {
+    if (!watchers.has(key)) watchers.set(key, watcher().on('error', soon));
+  };
+  const follow = ({ scanRoots, stylesheets }: Watched) => {
+    const files = [...stylesheets];
+    for (const r of scanRoots) {
+      if (!existsSync(r)) continue;
+      if (statSync(r).isDirectory()) add(r, () => watch(r, { recursive: true }, soon));
+      else files.push(r);
+    }
+    // By its folder: an editor may put a new file in the place of the old one.
+    for (const file of files)
+      add(`file ${file}`, () =>
+        watch(dirname(file), (_, name) => (name === null || name === basename(file)) && soon()),
+      );
+  };
+  follow(first);
+  return () => {
+    clearTimeout(timer);
+    for (const watcher of watchers.values()) watcher.close();
+  };
 }
 
 /** Runs the `bscss` CLI programmatically (used by bin entrypoint and unit tests). */
@@ -60,19 +118,25 @@ export function runCli(argv: string[], cwd = process.cwd()): CliResult {
       return { exitCode: 1, stdout: '', stderr: `Error: file not found: ${fullInput}\n` };
     }
 
-    const written = readFileSync(fullInput, 'utf8');
-    const { css: inputCss, sources } = inlineImports(written, fullInput);
-    const cfg = readConfig(inputCss);
-    const roots = [
-      ...contentDirs.map((d) => resolve(cwd, d)),
-      ...cfg.sources.map((s) => resolve(dirname(fullInput), s)),
-    ];
     const defaultRoot = fullInput.startsWith(resolve(cwd)) ? resolve(cwd) : dirname(fullInput);
-    // An imported library's @source adds its files; only the app's own replaces the default.
-    const scanRoots = [...(roots.length > 0 ? roots : [defaultRoot]), ...sources];
-    const engine = createEngine(inputCss);
+    const fullOut = outPath && resolve(cwd, outPath);
+    let engine: Engine | undefined;
+    let engineCss = '';
+    let last: string | undefined;
 
-    const buildOnce = (): string => {
+    /** Reads the stylesheet and the files with classes, and writes the output when it is another one than before. */
+    const build = () => {
+      const { css, sources, files } = inlineImports(readFileSync(fullInput, 'utf8'), fullInput);
+      const cfg = readConfig(css);
+      const roots = [
+        ...contentDirs.map((d) => resolve(cwd, d)),
+        ...cfg.sources.map((s) => resolve(dirname(fullInput), s)),
+      ];
+      // An imported library's @source adds its files; only the app's own replaces the default.
+      const scanRoots = [...(roots.length > 0 ? roots : [defaultRoot]), ...sources];
+      const isNew = !engine || css !== engineCss;
+      if (!engine || isNew) engine = createEngine(css);
+      engineCss = css;
       const candidates = new Set<string>();
       for (const r of scanRoots) {
         for (const f of collectFiles(r)) {
@@ -81,29 +145,18 @@ export function runCli(argv: string[], cwd = process.cwd()): CliResult {
         }
       }
       const result = engine.build(candidates, { minify });
-      if (outPath) {
-        const fullOut = resolve(cwd, outPath);
+      if (fullOut && result.css !== last) {
         mkdirSync(dirname(fullOut), { recursive: true });
         writeFileSync(fullOut, result.css);
-        return '';
       }
-      return result.css;
+      last = result.css;
+      const warnings = isNew ? cfg.warnings.map((w) => `Warning: ${w}\n`).join('') : '';
+      return { css: result.css, warnings, scanRoots, stylesheets: [fullInput, ...files] };
     };
 
-    const output = buildOnce();
-    /* v8 ignore start */
-    if (shouldWatch) {
-      for (const r of scanRoots) {
-        if (existsSync(r)) {
-          watch(r, { recursive: true }, () => {
-            buildOnce();
-          });
-        }
-      }
-    }
-    /* v8 ignore stop */
-    const warnings = cfg.warnings.map((w) => `Warning: ${w}\n`).join('');
-    return { exitCode: 0, stdout: output, stderr: warnings };
+    const first = build();
+    const close = shouldWatch ? watchBuild(first, build) : undefined;
+    return { exitCode: 0, stdout: fullOut ? '' : first.css, stderr: first.warnings, close };
   }
 
   return { exitCode: 1, stdout: '', stderr: `Error: unknown command "${cmd}".\n` };

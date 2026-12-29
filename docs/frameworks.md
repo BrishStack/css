@@ -59,7 +59,7 @@ Run it beside your server while you work. Before you publish, run it once withou
 
 ## Pages from a server: Laravel, WordPress, Django, Rails
 
-The command does not care which language your pages are in. It reads the text and finds the classes. PHP and HTML files it takes by itself, and so also Blade:
+The command does not care which language your pages are in. It reads the text and finds the classes. PHP, HTML, ERB and Twig files it takes by itself, and so also Blade:
 
 ```sh
 npx bscss build resources/css/app.css -o public/app.css --content resources/views --watch
@@ -77,10 +77,10 @@ A Laravel project has Vite already, so the plugin works there too. Name the fold
 @source "../js";
 ```
 
-In a folder it reads only [some kinds of files](not-working.md#3-the-file-is-not-read). `.erb`, `.twig` or `.astro` are not among them yet. Name each such file by itself, which most shells do for you:
+In a folder it reads only [some kinds of files](not-working.md#3-the-file-is-not-read). Name each file of another kind by itself. Most shells do it for you:
 
 ```sh
-npx bscss build app.css -o public/app.css $(find app/views -name '*.erb' | sed 's/^/--content /')
+npx bscss build app.css -o public/app.css $(find templates -name '*.liquid' | sed 's/^/--content /')
 ```
 
 ## No build at all

@@ -45,12 +45,12 @@ For a value that can be anything, such as a width in percent, use `style`: `styl
 
 ## 3. The file is not read
 
-In a folder, these files are read: `.html`, `.htm`, `.js`, `.jsx`, `.ts`, `.tsx`, `.mjs`, `.cjs`, `.php`, `.vue`, `.svelte` and `.md`. Folders called `node_modules` and `dist` are left out. Another kind of file, or a package, needs to be named:
+In a folder, these files are read: `.html`, `.htm`, `.js`, `.jsx`, `.ts`, `.tsx`, `.mjs`, `.cjs`, `.php`, `.vue`, `.svelte`, `.astro`, `.erb`, `.twig`, `.md` and `.mdx`. Folders called `node_modules` and `dist` are left out. Another kind of file, or a package, needs to be named:
 
 ```css src/app.css
 @import "@brishstack/css";
 @source ".";
-@source "../views/tea.erb";
+@source "../views/tea.liquid";
 @source "../node_modules/tea-kit/dist";
 ```
 
@@ -61,7 +61,6 @@ The first `@source` takes the place of the whole project. So name your own files
 - Is `app.css` imported in your app, or linked in the page?
 - Does it begin with `@import "@brishstack/css";`?
 - With Vite: does `brishstackCss()` stand in `plugins`?
-- With `bscss … --watch`: you changed the stylesheet itself? Start the command again. It watches only the files with classes.
 
 ## 5. Another class wins
 

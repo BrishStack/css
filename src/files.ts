@@ -4,7 +4,9 @@ import { createRequire } from 'node:module';
 import { dirname, extname, relative, resolve } from 'node:path';
 import { ENTRY, parseImport, scan, TAILWIND_COLORS } from './config.js';
 
-const SCAN_EXTS = new Set('.html .htm .js .jsx .ts .tsx .mjs .cjs .php .vue .svelte .md'.split(' '));
+const SCAN_EXTS = new Set(
+  '.html .htm .js .jsx .ts .tsx .mjs .cjs .php .vue .svelte .md .mdx .astro .erb .twig'.split(' '),
+);
 
 /** Every file under `target` that may hold class names. A folder named by the caller is always read. */
 export function collectFiles(target: string, out: string[] = []): string[] {

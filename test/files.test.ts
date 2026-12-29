@@ -118,6 +118,13 @@ describe.each(compilers)('addresses in imported stylesheets with %s', (_, compil
   });
 });
 
+describe('kinds of files', () => {
+  it.each(['astro', 'mdx', 'erb', 'twig', 'blade.php', 'html'])('reads .%s in a folder', (kind) => {
+    const dir = project({ 'app.css': '@import "@brishstack/css";', [`views/page.${kind}`]: '<p class="p-7">' });
+    expect(runCli(['build', 'app.css'], dir).stdout).toContain('.p-7');
+  });
+});
+
 describe('the Vite plugin', () => {
   it('finds classes in files it has not loaded yet, whatever order modules arrive in', () => {
     const dir = project({ 'index.html': '<p class="p-2">', 'src/a.js': '"grid"', 'src/lazy/b.jsx': '"rounded-xl"' });
