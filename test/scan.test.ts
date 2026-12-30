@@ -59,4 +59,13 @@ describe('scanText / scanTexts', () => {
     for (const part of ['[', '[a', 'a[>', '[[]', "['"]) scanText(part.repeat(100_000));
     expect(performance.now() - start).toBeLessThan(2000);
   });
+
+  it('finds a class that Svelte or Angular turns on by its name', () => {
+    const found = scanText(`
+      <p class:underline={on} class:hover:mt-9={on} class:italic></p>
+      <p [class.font-bold]="on" [class.md:w-1/2]="on" [class.w-[3px]]="on"></p>
+    `);
+    for (const name of ['underline', 'hover:mt-9', 'italic', 'font-bold', 'md:w-1/2', 'w-[3px]'])
+      expect(found).toContain(name);
+  });
 });

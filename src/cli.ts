@@ -51,8 +51,13 @@ function watchBuild(first: Watched, build: () => Watched): () => void {
       }
     }, 30);
   };
+  let late: ReturnType<typeof setTimeout> | undefined;
   const add = (key: string, watcher: () => FSWatcher) => {
-    if (!watchers.has(key)) watchers.set(key, watcher().on('error', soon));
+    if (watchers.has(key)) return;
+    watchers.set(key, watcher().on('error', soon));
+    // macOS starts to watch a little later, and says nothing about a change before that: look once more.
+    clearTimeout(late);
+    late = setTimeout(soon, 1000);
   };
   const follow = ({ scanRoots, stylesheets }: Watched) => {
     const files = [...stylesheets];
@@ -70,6 +75,7 @@ function watchBuild(first: Watched, build: () => Watched): () => void {
   follow(first);
   return () => {
     clearTimeout(timer);
+    clearTimeout(late);
     for (const watcher of watchers.values()) watcher.close();
   };
 }

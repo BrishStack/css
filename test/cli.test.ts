@@ -122,7 +122,7 @@ describe('bscss CLI', () => {
       await vi.waitFor(() => expect(out()).toContain('.p-9'), soon);
       writeFileSync(join(dir, 'more/late.html'), '<p class="p-11">');
       await vi.waitFor(() => expect(out()).toContain('.p-11'), soon);
-    });
+    }, 20_000);
 
     it('goes on when the stylesheet is gone for a moment', async () => {
       const said = vi.spyOn(process.stderr, 'write').mockReturnValue(true);

@@ -2,7 +2,7 @@
 
 These are plain classes, so they work wherever HTML is made. Only two things differ: who builds the stylesheet, and how you write a list of classes.
 
-## React, Vue and Svelte with Vite
+## React, Preact, Vue, Solid and Svelte with Vite
 
 Add the plugin beside the one of your framework:
 
@@ -25,8 +25,13 @@ export default defineConfig({ plugins: [brishstackCss(), vue()] });
 Import `app.css` in your first file. Then use classes as your framework writes them:
 
 ```jsx check=no
-// React
+// React and Preact
 <button className={bx('btn', isMain && 'btn-primary', className)}>Order</button>
+```
+
+```jsx check=no
+// Solid
+<button class={bx('btn', isMain() && 'btn-primary', props.class)}>Order</button>
 ```
 
 ```vue
@@ -54,6 +59,12 @@ There is no plugin for them. Let the command write a stylesheet, and load that o
 ```
 
 Run it beside your server while you work. Before you publish, run it once without `--watch` and with `--minify`. Do not write `out.css` by hand, and leave it out of git.
+
+In an Angular template:
+
+```html
+<button class="btn" [class.btn-primary]="isMain()">Order</button>
+```
 
 `--content` names the folders with your classes. Name them all: without it, the command reads the whole project.
 

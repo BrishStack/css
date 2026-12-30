@@ -3,6 +3,8 @@
 const CANDIDATE_RE = /[a-zA-Z0-9_@[\]():./!#%&*+=,-]+/g;
 // Whole `[...]` parts may hold anything but a space: `[&>svg]:p-1`, `content-['→']`.
 const BRACKETED_RE = /(?:[a-zA-Z0-9_@():./!#%&*+=,-]|\[(?:[^\s[\]`]|\[[^\s[\]`]*\])*\])+/g;
+// `class:underline={on}` in Svelte, `[class.underline]="on"` in Angular: the name stands behind `class`.
+const NAMED_RE = /\bclass[.:]((?:[^\s=[\]"'`{}<>]|\[[^\s[\]]*\])+)/g;
 const HAS_LETTER = /[a-zA-Z]/;
 
 /** Extracts potential class name tokens from any source text (HTML, JSX, PHP, Markdown, etc.). */
@@ -28,6 +30,7 @@ export function scanText(source: string, out: Set<string> = new Set()): Set<stri
   for (const [match] of source.matchAll(CANDIDATE_RE)) add(match);
   // Only what looks like a class: not every list in a program.
   for (const [match] of source.matchAll(BRACKETED_RE)) if (/-\[|\]:/.test(match)) add(match);
+  for (const [, name] of source.matchAll(NAMED_RE)) add(name as string);
   return out;
 }
 
