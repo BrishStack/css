@@ -6,7 +6,7 @@ This is a plan, not a promise. It has no dates, because dates for a small projec
 
 ## Where we are
 
-**Nothing is published yet.** `@brishstack/css` is at `0.0.0`. The code is public so that it can be read, tried from a clone, and criticised before a first release.
+**Nothing is published yet.** `@brishstack/css` is at `0.0.0`. This repository becomes public with the first release.
 
 What exists and is tested:
 
@@ -18,7 +18,7 @@ What exists and is tested:
 | Configuration in CSS: `@theme`, `@base`, `@components`, `@utilities`, `@variants`, `@prefix`, `@source` | Done |
 | About fifty component classes, `bx()` and typed `variants()`, typed theme tokens | Done |
 | `bscss` command, Vite plugin, safe browser runtime | Done |
-| Editor helpers (sorting, completions, hover, diagnostics) and a Prettier plugin | Done as a library; no editor extension yet |
+| Editor helpers (sorting, completions, hover, diagnostics) and a Prettier plugin | Done as a library |
 | Build-time and size benchmarks against Tailwind | Done; see [BENCHMARKS.md](BENCHMARKS.md) |
 
 Checks run on every pull request: unit, fuzz and order tests, the parity and runtime suites in three browsers (one runner each), coverage thresholds, an output-size gate against Tailwind, Node.js 22, 24 and 26 with TypeScript 5 and 7. See [COMPATIBILITY.md](COMPATIBILITY.md).
@@ -32,13 +32,13 @@ Known gaps in what exists: iOS Safari has not been checked on a device, the Vite
 | Policies: governance, versioning, compatibility, security, benchmarks | Written (this repository) |
 | Architecture and rationale documented | Written: [ARCHITECTURE.md](ARCHITECTURE.md) |
 | A security-focused review of the runtime, the command and the Vite plugin | Done once by the maintainer's side; it found and fixed bugs in URL handling, the Vite plugin, class-name lookups and the `@prefix` syntax. A review by someone outside the project is still wanted |
-| Documentation site, built with `@brishstack/press` | Not started |
-| Online playground | Not started |
-| A VS Code extension | Not started (the library it would use, `@brishstack/css/tooling`, exists) |
+| Documentation site, built with `@brishstack/press` | Built. It goes online with the release |
+| Online playground | Built, as a part of the documentation. It goes online with it |
+| A VS Code extension | Built, for all our packages. It is published after the first release |
 | A published parity and safety report | Partial: the README and [docs/safety.md](docs/safety.md) hold the evidence; a standalone report does not exist |
 | Larger example sites using the CLI and the runtime | Partial: eleven example sites exist |
 | Safari on iOS 16.4 checked on a real device or simulator | Not done |
-| A feedback process for early users | Not started |
+| A way for early users to give feedback | Done: [Help and feedback](https://github.com/BrishStack/.github/blob/main/SUPPORT.md) |
 | First publish to npm | Waiting for the items above |
 
 ## Toward 1.0
@@ -54,7 +54,7 @@ The stated measure of success is: BrishCore in production, a public parity and s
 
 ## After 1.0
 
-`@brishstack/css` is the styling layer under the wider stack: headless primitives, icons and styled components that depend on it, built in other repositories. See the package table in [DECISIONS.md](https://github.com/BrishStack/.github/blob/main/DECISIONS.md). Finishing this package comes first.
+`@brishstack/css` is the styling layer of `@brishstack/ui`, which is built in a repository of its own and waits for its first release. See the [roadmap of all packages](https://github.com/BrishStack/.github/blob/main/ROADMAP.md).
 
 Possible later work, none of it committed: more of Tailwind's less common behaviour, a PostCSS plugin, comparisons with other engines.
 
