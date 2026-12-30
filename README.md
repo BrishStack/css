@@ -17,7 +17,7 @@ All ten milestones are implemented. While the version is `0.x`, a minor release 
 | Typed tokens | `src/theme/tokens.d.ts`, `generateTokensDts()`, `tokenNames()`, `tokenVar()` (`@brishstack/css/tokens`, `npm run tokens`) |
 | Build tools | `bscss` CLI (`build`/`list`/`--watch`/`--minify`, config warnings on `stderr`), `scanText()`/`scanTexts()`, per-candidate cached `createEngine()`, `@brishstack/css/vite` plugin with HMR (default port `2747`) |
 | Safe runtime | `@brishstack/css/runtime`: `adoptedStyleSheets`, sync initial pass, `MutationObserver`, server warm-up, `darkMode: 'class' \| 'media'`, `url()` blocked by default with `allowedUrls`, bounded `maxClasses`/`maxClassLength` |
-| Editor tooling | `@brishstack/css/tooling` (`sortClasses`, `getCompletions`, `getHover`, `getDiagnostics`), `@brishstack/css/prettier` (`sortMarkupClasses`, `prettierPlugin`) |
+| Editor tooling | `@brishstack/css/tooling` (`sortClasses`, `getCompletions`, `getHover`, `getDiagnostics`, `createTooling` for a project's own stylesheet), `@brishstack/css/prettier` (`sortMarkupClasses`, `prettierPlugin`) |
 
 ## Install
 

@@ -52,13 +52,14 @@ function editDistance(a: string, b: string): number {
   return dp[b.length] as number;
 }
 
-function suggest(raw: string): string | null {
+/** The name nearest to a wrong one, out of `names` or of all of ours. */
+export function suggest(raw: string, names?: Iterable<string>): string | null {
   if (raw.length < 4 || !/^[a-z][a-z0-9-]+$/.test(raw)) return null;
-  if (!knownList) knownList = [...registry.list(), ...componentNames()];
+  if (!names) knownList ??= [...registry.list(), ...componentNames()];
   const limit = raw.length >= 7 ? 2 : 1;
   let best: string | null = null;
   let bestDist = limit + 1;
-  for (const cand of knownList) {
+  for (const cand of names ?? (knownList as string[])) {
     if (cand[0] !== raw[0] || Math.abs(cand.length - raw.length) > limit) continue;
     const d = editDistance(raw, cand);
     if (d > 0 && d < bestDist) {
@@ -185,7 +186,7 @@ export function compile(css: string, options: CompileOptions = {}): CompileResul
         const start = body.includes('[') ? 0 : body.lastIndexOf(':') + 1;
         // Not when it is right, and cannot stand after those.
         const near = c && registry.compile(c, theme) ? null : suggest(body.slice(start));
-        if (near) hint = ` (did you mean "${body.slice(0, start)}${near}"?)`;
+        if (near) hint = ` (did you mean "${prefix ?? ''}${body.slice(0, start)}${near}"?)`;
       }
       const warning = `Unknown class "${raw}"${hint}`;
       warnings.push(warning);

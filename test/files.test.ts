@@ -1,8 +1,9 @@
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { chmodSync, mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterAll, afterEach, describe, expect, it } from 'vitest';
 import { runCli } from '../src/cli.js';
+import { collectFiles, inlineImports } from '../src/files.js';
 import { brishstackCss } from '../src/vite.js';
 
 const dirs: string[] = [];
@@ -148,5 +149,33 @@ describe('the Vite plugin', () => {
     const css = build(dir, '@import "@brishstack/css";\n@source "../other";');
     expect(css).toContain('.flex');
     expect(css).not.toContain('.grid');
+  });
+});
+
+describe('a folder that nobody should trust', () => {
+  const at = mkdtempSync(join(tmpdir(), 'bs-hostile-'));
+  const write = (name: string, text: string) => {
+    writeFileSync(join(at, name), text);
+    return join(at, name);
+  };
+  afterAll(() => {
+    chmodSync(join(at, 'data'), 0o700);
+    rmSync(at, { recursive: true, force: true });
+  });
+
+  it('reads only real files, and goes on past a folder that is closed', () => {
+    const a = write('a.css', '.a { color: red; }');
+    mkdirSync(join(at, 'data'), { mode: 0o000 });
+    symlinkSync('/dev/null', join(at, 'device.css'));
+    expect(collectFiles(at, new Set(['.css']))).toEqual([a]);
+    const main = '@import "./device.css"; @import "/\\\\x.example/share/a.css"; .b { color: red; }';
+    expect(inlineImports(main, join(at, 'main.css'))).toEqual({ css: main, sources: [], files: [] });
+  });
+
+  it('stops when a few files ask for millions of reads', () => {
+    for (let i = 0; i < 20; i++)
+      for (const side of ['l', 'r'])
+        write(`${side}${i}.css`, `@import "./l${i + 1}.css"; @import "./r${i + 1}.css"; @theme { --x: 1; }`);
+    expect(() => inlineImports('@import "./l0.css";', join(at, 'main.css'))).toThrow('imports more than 1000 files');
   });
 });

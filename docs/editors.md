@@ -23,7 +23,7 @@ const wrong = getDiagnostics(readFileSync('src/page.tsx', 'utf8'));
 if (wrong.length) throw new Error(wrong.map(({ message }) => message).join('\n'));
 ```
 
-It does not know [your own classes](own-classes.md), so leave those out.
+It does not know [your own classes](own-classes.md). For those, see [with your own stylesheet](#with-your-own-stylesheet).
 
 ## Sort
 
@@ -58,6 +58,39 @@ getHover('p-4')?.css; // the CSS of this class
 ```
 
 The [class finder](https://css.brishstack.com/docs/classes) is made with these two.
+
+## With your own stylesheet
+
+`createTooling` does all this for one project. It knows the colours, classes, variants and prefix in your CSS:
+
+```ts
+import { createTooling } from '@brishstack/css/tooling';
+
+const project = createTooling(`
+@import "@brishstack/css";
+@theme { --color-brand: #1c6ea8; }
+@components { .ticket { padding: 1rem; } }
+`);
+
+project.complete('md:bg-bra'); // [{ label: 'md:bg-brand', kind: 'utility', color: { value: '#1c6ea8', alpha: 1 } }]
+project.hover('ticket')?.css; // the CSS of your class
+project.color('text-brand/50'); // { value: '#1c6ea8', alpha: 0.5 }
+project.diagnose('<p class="ticket flexx">'); // only flexx, with suggestion: 'flex'
+project.sort('p-4 ticket mine'); // 'mine ticket p-4'
+```
+
+It reads only the text you give it. `inlineImports` puts the CSS of your own `@import`s in, as the build does:
+
+```ts
+import { readFileSync } from 'node:fs';
+import { inlineImports } from '@brishstack/css/files';
+import { createTooling } from '@brishstack/css/tooling';
+
+const file = '/work/shop/src/app.css';
+const project = createTooling(inlineImports(readFileSync(file, 'utf8'), file).css);
+```
+
+Make a new one when the CSS changes.
 
 ## Names of your values
 

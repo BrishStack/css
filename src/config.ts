@@ -136,7 +136,7 @@ const PREFIX_NAME = /^[a-z][a-z0-9]*$/;
 export function parseImport(params: string): { path: string; prefix: string | null } {
   let p = params.trim();
   let prefix: string | null = null;
-  const pm = /\bprefix\(([^)]+)\)\s*$/.exec(p);
+  const pm = /\bprefix\(([^()]+)\)\s*$/.exec(p);
   if (pm) {
     const candidate = (pm[1] as string).trim();
     if (PREFIX_NAME.test(candidate)) prefix = candidate;

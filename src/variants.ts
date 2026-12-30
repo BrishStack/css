@@ -235,6 +235,19 @@ export class Variants {
     return this.apply(name, PROBE, PROBE_THEME) !== null;
   }
 
+  /** The names to suggest, the project's own first. Those with a free part, such as `data-*`, are left out. */
+  list(): string[] {
+    const states = ['group', 'peer', 'has', 'not'].flatMap((of) =>
+      Object.keys(PSEUDO).map((state) => `${of}-${state}`),
+    );
+    return [
+      ...this.#custom.keys(),
+      ...ORDER.filter((name) => this.has(name)),
+      ...SCREENS.map((s) => `@${s}`),
+      ...states,
+    ];
+  }
+
   order(name: string): number {
     return ORDER_INDEX.get(rootOf(name)) ?? ORDER.length;
   }

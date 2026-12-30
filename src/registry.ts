@@ -237,6 +237,11 @@ export class Registry {
     return names.map((n) => AT_PROPERTIES[n] as string);
   }
 
+  /** The roots that take a value, such as `bg` and `rounded-t`. */
+  roots(): string[] {
+    return [...this.#functional.keys()];
+  }
+
   list(): string[] {
     const out = [...this.#static.keys()];
     for (const [root, u] of this.#functional) for (const v of u.values ?? []) out.push(v ? `${root}-${v}` : root);

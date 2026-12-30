@@ -39,4 +39,8 @@ export {
   getHover,
   type HoverInfo,
   sortClasses,
+  type ClassColor,
+  createTooling,
+  type ProjectCompletion,
+  type Tooling,
 } from './tooling.js';

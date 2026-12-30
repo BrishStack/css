@@ -56,6 +56,10 @@
       "types": "./dist/tooling.d.ts",
       "default": "./dist/tooling.js"
     },
+    "./files": {
+      "types": "./dist/files.d.ts",
+      "default": "./dist/files.js"
+    },
     "./prettier": {
       "types": "./dist/prettier.d.ts",
       "default": "./dist/prettier.js"
