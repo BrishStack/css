@@ -1,5 +1,6 @@
 import { compile } from './compile.js';
 import { builtinComponent, componentNames } from './components.js';
+import { classesIn } from './scan.js';
 import { createRegistry } from './utilities/index.js';
 
 const BASE_CSS = '@import "@brishstack/css";';
@@ -84,28 +85,10 @@ export function getHover(className: string): HoverInfo | null {
   return { className: name, kind, css: css.slice(css.indexOf(layer)).trim() };
 }
 
-const CLASS_ATTR_RE = /\b(?:class|className)\s*=\s*(?:"([^"]*)"|'([^']*)')/g;
-
 /** Scans HTML/JSX `class`/`className` attributes and reports unknown classes with suggestions. */
 export function getDiagnostics(text: string): Diagnostic[] {
-  const out: Diagnostic[] = [];
-  for (const attr of text.matchAll(CLASS_ATTR_RE)) {
-    const isDouble = attr[1] !== undefined;
-    const value = (isDouble ? attr[1] : attr[2]) as string;
-    const valueStart = attr.index + attr[0].indexOf(isDouble ? '"' : "'") + 1;
-    for (const m of value.matchAll(/\S+/g)) {
-      const token = m[0];
-      const { warnings } = compile(BASE_CSS, { candidates: [token] });
-      if (warnings.length > 0) {
-        const start = valueStart + m.index;
-        out.push({
-          className: token,
-          start,
-          end: start + token.length,
-          message: warnings[0] as string,
-        });
-      }
-    }
-  }
-  return out;
+  return classesIn(text).flatMap(({ name, start }) => {
+    const [message] = compile(BASE_CSS, { candidates: [name] }).warnings;
+    return message ? [{ className: name, start, end: start + name.length, message }] : [];
+  });
 }

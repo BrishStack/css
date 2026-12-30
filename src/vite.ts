@@ -4,6 +4,7 @@ import { readConfig } from './config.js';
 import { createEngine } from './engine.js';
 import { collectFiles, inlineImports } from './files.js';
 import { scanText } from './scan.js';
+import { createTypos } from './typos.js';
 
 export interface VitePluginOptions {
   /** Minify emitted CSS (defaults to `true` when Vite runs in production build mode). */
@@ -48,14 +49,18 @@ export function brishstackCss(options: VitePluginOptions = {}): MinimalVitePlugi
   const fileCandidates = new Map<string, Set<string>>();
   const engines = new Map<string, { code: string; engine: ReturnType<typeof createEngine> }>();
   const scanned = new Set<string>();
+  const typos = createTypos();
   let minify = options.minify ?? false;
   let root: string | undefined;
 
+  const readFile = (file: string, text: string): void => {
+    fileCandidates.set(file, scanText(text));
+    typos.read(file, text);
+  };
   const scanFolder = (folder: string): void => {
     if (scanned.has(folder)) return;
     scanned.add(folder);
-    for (const file of collectFiles(folder))
-      if (!fileCandidates.has(file)) fileCandidates.set(file, scanText(readFileSync(file, 'utf8')));
+    for (const file of collectFiles(folder)) if (!fileCandidates.has(file)) readFile(file, readFileSync(file, 'utf8'));
   };
 
   const allCandidates = (): Set<string> => {
@@ -90,24 +95,26 @@ export function brishstackCss(options: VitePluginOptions = {}): MinimalVitePlugi
         const own = cfg.sources.map((s) => resolve(dirname(file), s));
         for (const folder of [...(own.length > 0 || !root ? own : [root]), ...sources]) scanFolder(folder);
         // Editing an imported theme compiles this stylesheet again.
-        for (const f of files) (this as { addWatchFile?: (path: string) => void }).addWatchFile?.(f);
+        const bundler = this as { addWatchFile?(path: string): void; warn?(message: string): void };
+        for (const f of files) bundler.addWatchFile?.(f);
         // Compiled again when the stylesheet itself was edited: its @theme and @utility blocks are part of the engine.
         let entry = engines.get(id);
         if (!entry || entry.code !== source) {
           entry = { code: source, engine: createEngine(source) };
           engines.set(id, entry);
         }
-        const { css } = entry.engine.build(allCandidates(), { minify });
+        const { css, warnings } = entry.engine.build(allCandidates(), { minify });
+        for (const message of typos.tell(warnings, source, scanned)) bundler.warn?.(message);
         return { code: css, map: null };
       }
 
-      fileCandidates.set(id, scanText(code));
+      readFile(id, code);
       return null;
     },
     async handleHotUpdate(ctx) {
       if (SKIP_EXT.test(ctx.file) || CSS_EXT.test(ctx.file) || ctx.file.includes('node_modules')) return undefined;
       const content = await ctx.read();
-      fileCandidates.set(ctx.file, scanText(content));
+      readFile(ctx.file, content);
       const extra: unknown[] = [];
       for (const cssId of engines.keys()) {
         const mod = ctx.server.moduleGraph.getModuleById(cssId);

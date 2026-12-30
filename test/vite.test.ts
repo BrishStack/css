@@ -1,3 +1,6 @@
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { brishstackCss } from '../src/vite.js';
 
@@ -90,5 +93,40 @@ describe('brishstackCss() Vite plugin', () => {
       server: { moduleGraph: { getModuleById: () => undefined, invalidateModule: () => {} } },
     });
     expect(missing).toBeUndefined();
+  });
+});
+
+describe('a class with a wrong name', () => {
+  const build = (files: Record<string, string>, css = '') => {
+    const root = mkdtempSync(join(tmpdir(), 'bs-typos-'));
+    for (const [name, text] of Object.entries(files)) writeFileSync(join(root, name), text);
+    const plugin = brishstackCss();
+    plugin.configResolved?.({ command: 'build', mode: 'production', root });
+    const warned: string[] = [];
+    const run = () =>
+      plugin.transform.call(
+        { warn: (message: string) => warned.push(message.replace(`${root}/`, '')) } as never,
+        `@import "@brishstack/css";${css}`,
+        join(root, 'app.css'),
+      );
+    run();
+    run();
+    rmSync(root, { recursive: true });
+    return warned;
+  };
+
+  it('is told once, with its file and the name that was meant', () => {
+    expect(build({ 'a.tsx': '<p class="flexx p-4">' })).toEqual([
+      'a.tsx: Unknown class "flexx" (did you mean "flex"?)',
+    ]);
+    expect(build({ 'a.tsx': '<p className="md:flexx">' })).toHaveLength(1);
+  });
+
+  it('is not told of words that are no classes, of classes of the app, and of guides', () => {
+    expect(build({ 'a.tsx': 'const flexx = 1; // flexx', 'b.html': '<p class="hero-title js-menu">' })).toEqual([]);
+    expect(build({ 'a.tsx': '<p class="flexx">' }, '.flexx { color: red }')).toEqual([]);
+    expect(build({ 'a.tsx': '<p class="flexx">', 'own.css': '.flexx { color: red }' })).toEqual([]);
+    expect(build({ 'a.vue': '<p class="flexx"></p><style>.flexx { color: red }</style>' })).toEqual([]);
+    expect(build({ 'a.md': '<p class="flexx">' })).toEqual([]);
   });
 });

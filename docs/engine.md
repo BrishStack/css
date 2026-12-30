@@ -14,7 +14,8 @@
 | `sort.ts` | Orders the rules |
 | `compile.ts` | Drives the steps above for each candidate, and collects `@property` rules and warnings |
 | `emit.ts` | Prints the blocks, minified or not (flat CSS output compatible with iOS 16.4) |
-| `cli.ts` | `bscss` CLI (`build`, `list`, `--watch`, `--minify`) with config warnings printed to `stderr` |
+| `cli.ts` | `bscss` CLI (`build`, `list`, `--watch`, `--minify`) with warnings of the config and of misspelt classes printed to `stderr` |
+| `typos.ts` | Finds classes with a wrong name in `class="..."`, for the CLI and the Vite plugin |
 | `vite.ts` | Vite plugin with HMR (default dev server port `2747`) |
 | `runtime.ts` | Safe browser runtime (`adoptedStyleSheets`, `MutationObserver`, `darkMode: 'class' \| 'media'`, URL allow-list) |
 

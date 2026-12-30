@@ -30,9 +30,15 @@ const hoverFill = (role: string) => `color-mix(in oklab, var(--color-${role}) 85
 const drop = (round: string) =>
   `min(${round}, calc(var(--radius-corner) + max(0px, var(--radius-corner) - var(--radius-control) + 0.01px) * 9999))`;
 
-/** What changes in a built-in component for people who asked for less motion. */
-export const LESS_MOTION: Record<string, ComponentRule> = {
-  spinner: { suffix: '::before', declarations: [['animation-duration', '3s']] },
+/** What changes in a built-in component for people who chose something in their system. */
+export const IN_MEDIA: Record<string, ComponentRule & { media: string }> = {
+  spinner: {
+    media: '(prefers-reduced-motion: reduce)',
+    suffix: '::before',
+    declarations: [['animation-duration', '3s']],
+  },
+  // A system with its own colours takes a drawn arrow away. The browser's own arrow stays.
+  select: { media: '(forced-colors: active)', declarations: [['appearance', 'auto']] },
 };
 
 export const COMPONENTS: Record<string, ComponentDef> = {

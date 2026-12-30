@@ -9,13 +9,14 @@ import {
   watch,
   writeFileSync,
 } from 'node:fs';
-import { basename, dirname, resolve } from 'node:path';
+import { basename, dirname, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { componentNames } from './components.js';
 import { readConfig } from './config.js';
 import { createEngine, type Engine } from './engine.js';
 import { collectFiles, inlineImports } from './files.js';
 import { scanText } from './scan.js';
+import { createTypos } from './typos.js';
 import { createRegistry } from './utilities/index.js';
 
 export interface CliResult {
@@ -123,6 +124,7 @@ export function runCli(argv: string[], cwd = process.cwd()): CliResult {
     let engine: Engine | undefined;
     let engineCss = '';
     let last: string | undefined;
+    const typos = createTypos();
 
     /** Reads the stylesheet and the files with classes, and writes the output when it is another one than before. */
     const build = () => {
@@ -141,7 +143,9 @@ export function runCli(argv: string[], cwd = process.cwd()): CliResult {
       for (const r of scanRoots) {
         for (const f of collectFiles(r)) {
           if (f === fullInput) continue;
-          scanText(readFileSync(f, 'utf8'), candidates);
+          const text = readFileSync(f, 'utf8');
+          scanText(text, candidates);
+          typos.read(relative(cwd, f), text);
         }
       }
       const result = engine.build(candidates, { minify });
@@ -150,7 +154,8 @@ export function runCli(argv: string[], cwd = process.cwd()): CliResult {
         writeFileSync(fullOut, result.css);
       }
       last = result.css;
-      const warnings = isNew ? cfg.warnings.map((w) => `Warning: ${w}\n`).join('') : '';
+      const told = [...(isNew ? cfg.warnings : []), ...typos.tell(result.warnings, css, scanRoots)];
+      const warnings = told.map((w) => `Warning: ${w}\n`).join('');
       return { css: result.css, warnings, scanRoots, stylesheets: [fullInput, ...files] };
     };
 

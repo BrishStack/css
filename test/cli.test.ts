@@ -136,3 +136,13 @@ describe('bscss CLI', () => {
     });
   });
 });
+
+it('tells of a class with a wrong name, with its file', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'bs-cli-typo-'));
+  writeFileSync(join(dir, 'app.css'), '@import "@brishstack/css";');
+  writeFileSync(join(dir, 'page.html'), '<p class="flexx p-4">flexy</p>');
+  const { stderr, exitCode } = runCli(['build', 'app.css'], dir);
+  rmSync(dir, { recursive: true });
+  expect(exitCode).toBe(0);
+  expect(stderr).toBe('Warning: page.html: Unknown class "flexx" (did you mean "flex"?)\n');
+});

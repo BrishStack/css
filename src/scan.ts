@@ -37,3 +37,16 @@ export function scanTexts(sources: Iterable<string>): Set<string> {
   for (const source of sources) scanText(source, out);
   return out;
 }
+
+const CLASS_ATTR_RE = /\b(?:class|className)\s*=\s*(?:"([^"]*)"|'([^']*)')/g;
+
+/** The names written in `class="..."` and `className="..."`, with their places: only there is a word surely a class. */
+export function classesIn(text: string): { name: string; start: number }[] {
+  const out: { name: string; start: number }[] = [];
+  for (const attr of text.matchAll(CLASS_ATTR_RE)) {
+    const value = (attr[1] ?? attr[2]) as string;
+    const valueStart = attr.index + attr[0].length - 1 - value.length;
+    for (const m of value.matchAll(/\S+/g)) out.push({ name: m[0], start: valueStart + m.index });
+  }
+  return out;
+}

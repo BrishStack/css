@@ -9,7 +9,7 @@ const SCAN_EXTS = new Set(
 );
 
 /** Every file under `target` that may hold class names. A folder named by the caller is always read. */
-export function collectFiles(target: string, out: string[] = []): string[] {
+export function collectFiles(target: string, extensions = SCAN_EXTS, out: string[] = []): string[] {
   if (!existsSync(target)) return out;
   const st = statSync(target);
   if (st.isFile()) {
@@ -20,8 +20,8 @@ export function collectFiles(target: string, out: string[] = []): string[] {
   for (const entry of readdirSync(target, { withFileTypes: true })) {
     if (entry.name === 'node_modules' || entry.name === '.git' || entry.name === 'dist') continue;
     const full = resolve(target, entry.name);
-    if (entry.isDirectory()) collectFiles(full, out);
-    else if (SCAN_EXTS.has(extname(entry.name))) out.push(full);
+    if (entry.isDirectory()) collectFiles(full, extensions, out);
+    else if (extensions.has(extname(entry.name))) out.push(full);
   }
   return out;
 }

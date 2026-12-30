@@ -6,7 +6,13 @@ First look at the element in the tools of your browser: press `F12`, and choose 
 
 ## 1. The name is wrong
 
-A name that does not exist is left out, and the build says nothing: every word in your files could be a class, and most are none. Let a test tell you:
+A name that does not exist is left out. The build tells you when it is nearly the name of one of ours:
+
+```text
+src/page.tsx: Unknown class "flexx" (did you mean "flex"?)
+```
+
+It looks only at what is written in `class="..."` or `className="..."`, and not at classes that your own stylesheets have. Any other word could be a class too, and most are none, so it says nothing of those. A test can tell you of every name we do not know:
 
 ```ts
 import { readFileSync } from 'node:fs';

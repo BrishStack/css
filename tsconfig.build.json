@@ -8,5 +8,5 @@
     "tsBuildInfoFile": "dist/.tsbuildinfo"
   },
   "include": ["src"],
-  "exclude": ["src/cli.ts", "src/files.ts", "src/vite.ts"]
+  "exclude": ["src/cli.ts", "src/files.ts", "src/typos.ts", "src/vite.ts"]
 }

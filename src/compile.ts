@@ -1,5 +1,5 @@
 import { BASE } from './base.js';
-import { builtinComponent, componentNames, LESS_MOTION } from './components.js';
+import { builtinComponent, componentNames, IN_MEDIA } from './components.js';
 import { declarations, readConfig, scan } from './config.js';
 import { type Block, emit } from './emit.js';
 import { escapeClass } from './escape.js';
@@ -141,11 +141,11 @@ export function compile(css: string, options: CompileOptions = {}): CompileResul
         });
         for (const [, v] of cr.declarations) cReads.push(v);
       }
-      const calm = builtinCmp && LESS_MOTION[body];
-      if (calm)
+      const other = builtinCmp && IN_MEDIA[body];
+      if (other)
         blocks.push({
-          head: '@media (prefers-reduced-motion: reduce)',
-          children: [{ head: `.${escapeClass(raw)}${calm.suffix}`, declarations: calm.declarations }],
+          head: `@media ${other.media}`,
+          children: [{ head: `.${escapeClass(raw)}${other.suffix ?? ''}`, declarations: other.declarations }],
         });
       componentBlocks.push(...blocks);
       componentReads.push(...cReads);
@@ -181,8 +181,11 @@ export function compile(css: string, options: CompileOptions = {}): CompileResul
       if (c && rule && registry.compile(c, theme.extend(tailwindColors)))
         hint = ' (a Tailwind colour: add @import "@brishstack/css/presets/tailwind-colors.css";)';
       else {
-        const near = suggest(body);
-        if (near) hint = ` (did you mean "${near}"?)`;
+        // What stands before the class itself, such as `md:` and `hover:`, is a part of the answer.
+        const start = body.includes('[') ? 0 : body.lastIndexOf(':') + 1;
+        // Not when it is right, and cannot stand after those.
+        const near = c && registry.compile(c, theme) ? null : suggest(body.slice(start));
+        if (near) hint = ` (did you mean "${body.slice(0, start)}${near}"?)`;
       }
       const warning = `Unknown class "${raw}"${hint}`;
       warnings.push(warning);

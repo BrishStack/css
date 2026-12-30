@@ -8,5 +8,5 @@
     "declaration": true,
     "declarationMap": false
   },
-  "include": ["src/cli.ts", "src/files.ts", "src/vite.ts"]
+  "include": ["src/cli.ts", "src/files.ts", "src/typos.ts", "src/vite.ts"]
 }

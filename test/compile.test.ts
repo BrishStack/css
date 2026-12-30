@@ -437,6 +437,16 @@ describe('hardening', () => {
     expect(warnings).toEqual(['Unknown class "before:space-x-4"']);
   });
 
+  it('gives select the arrow of the browser back where the system chooses the colours', () => {
+    const { css } = compile('@import "@brishstack/css";', { candidates: ['select'] });
+    expect(css).toMatch(/@media \(forced-colors: active\) \{\s*\.select \{\s*appearance: auto;/);
+  });
+
+  it('keeps what stands before a class when it says what was meant', () => {
+    const { warnings } = compile('@import "@brishstack/css";', { candidates: ['md:hover:flexx'] });
+    expect(warnings).toEqual(['Unknown class "md:hover:flexx" (did you mean "md:hover:flex"?)']);
+  });
+
   it("writes outline-hidden's forced-colors fallback in a copy of its rule, right after it", () => {
     const { css } = run(['outline-hidden!', 'md:outline-hidden', 'md:outline-offset-4']);
     const at = '@media (forced-colors: active) {';
