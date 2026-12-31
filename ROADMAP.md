@@ -6,9 +6,7 @@ This is a plan, not a promise. It has no dates, because dates for a small projec
 
 ## Where we are
 
-**Nothing is published yet.** `@brishstack/css` is at `0.0.0`. This repository becomes public with the first release.
-
-What exists and is tested:
+The first release is `0.1.0`. What exists and is tested:
 
 | Area | State |
 | --- | --- |
@@ -25,7 +23,7 @@ Checks run on every pull request: unit, fuzz and order tests, the parity and run
 
 Known gaps in what exists: iOS Safari has not been checked on a device, the Vite plugin is covered by unit tests but not by a build of a real project in CI, and some figures in the README and `bench/README.md` come from earlier benchmark runs.
 
-## Before the first release (0.1.0)
+## Around the first release (0.1.0)
 
 | Item | State |
 | --- | --- |
@@ -39,7 +37,6 @@ Known gaps in what exists: iOS Safari has not been checked on a device, the Vite
 | Larger example sites using the CLI and the runtime | Partial: eleven example sites exist |
 | Safari on iOS 16.4 checked on a real device or simulator | Not done |
 | A way for early users to give feedback | Done: [Help and feedback](https://github.com/BrishStack/.github/blob/main/SUPPORT.md) |
-| First publish to npm | Waiting for the items above |
 
 ## Toward 1.0
 

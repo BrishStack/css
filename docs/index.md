@@ -14,7 +14,7 @@ export default () => (
 );
 ```
 
-It is not on npm yet. The [README](../README.md) says what is ready.
+The [README](../README.md) says what is ready.
 
 ## With Vite
 

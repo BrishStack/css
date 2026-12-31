@@ -1,6 +1,6 @@
 {
   "name": "@brishstack/css",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "A utility-first CSS engine",
   "keywords": [
     "brishstack",
