@@ -1,5 +1,11 @@
 # @brishstack/css
 
+## 0.1.2
+
+### Patch Changes
+
+- a020d62: A shorter README, with the guides at https://css.brishstack.com.
+
 ## 0.1.1
 
 ### Patch Changes

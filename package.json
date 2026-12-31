@@ -1,6 +1,6 @@
 {
   "name": "@brishstack/css",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Utility classes with the vocabulary of Tailwind CSS, from one small engine without dependencies.",
   "keywords": [
     "brishstack",
