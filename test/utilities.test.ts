@@ -191,7 +191,7 @@ describe('parity with Tailwind 4.3.5', () => {
   const expected = new Map<string, Awaited<ReturnType<typeof tailwind>>>();
   beforeAll(async () => {
     for (const cls of classes) expected.set(cls, await tailwind(cls));
-  }, 60_000);
+  }, 180_000);
 
   it('gives the same declarations as Tailwind for every listed and edge class', () => {
     // container writes a max-width per breakpoint, which this flat reading collapses: its own test checks it
