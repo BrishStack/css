@@ -1,8 +1,4 @@
 name: CI
-# Where jobs run: GitHub's machines, unless the repository variable RUNS_ON names other runners as
-# JSON (while the repository is private, '["self-hosted", "brishstack"]': a maintainer's machine, so
-# CI costs no Actions minutes). Delete RUNS_ON before making the repository public: a public
-# repository must never run pull requests from strangers on a maintainer's machine.
 
 on:
   pull_request:
@@ -17,7 +13,7 @@ jobs:
     name: Node ${{ matrix.node }} / TypeScript ${{ matrix.typescript }}
     # Every Node and TypeScript version on main; a pull request runs the latest toolchain below.
     if: github.event_name == 'push'
-    runs-on: ${{ fromJSON(vars.RUNS_ON || '"ubuntu-latest"') }}
+    runs-on: ubuntu-latest
     timeout-minutes: 15
     strategy:
       fail-fast: false
@@ -46,7 +42,7 @@ jobs:
 
   latest-toolchain:
     name: Latest npm (release toolchain)
-    runs-on: ${{ fromJSON(vars.RUNS_ON || '"ubuntu-latest"') }}
+    runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
@@ -64,7 +60,7 @@ jobs:
   browser:
     # One runner per browser: the three on one machine (23,286 classes each) kept being cut off.
     name: Browser (${{ matrix.browser }})
-    runs-on: ${{ fromJSON(vars.RUNS_ON || '"ubuntu-latest"') }}
+    runs-on: ubuntu-latest
     timeout-minutes: 30
     strategy:
       fail-fast: false
@@ -85,7 +81,7 @@ jobs:
 
   check:
     name: Lint and format (Biome)
-    runs-on: ${{ fromJSON(vars.RUNS_ON || '"ubuntu-latest"') }}
+    runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
@@ -98,7 +94,7 @@ jobs:
 
   coverage:
     name: Coverage thresholds
-    runs-on: ${{ fromJSON(vars.RUNS_ON || '"ubuntu-latest"') }}
+    runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
@@ -113,7 +109,7 @@ jobs:
     name: Benchmarks and output-size gate
     # On main: the benchmarks take long, and a pull request runs on one machine at a time.
     if: github.event_name == 'push'
-    runs-on: ${{ fromJSON(vars.RUNS_ON || '"ubuntu-latest"') }}
+    runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
@@ -127,7 +123,7 @@ jobs:
 
   size:
     name: Engine size (report)
-    runs-on: ${{ fromJSON(vars.RUNS_ON || '"ubuntu-latest"') }}
+    runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
@@ -142,7 +138,7 @@ jobs:
   dco:
     name: DCO sign-off
     if: github.event_name == 'pull_request'
-    runs-on: ${{ fromJSON(vars.RUNS_ON || '"ubuntu-latest"') }}
+    runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
