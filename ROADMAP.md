@@ -32,7 +32,7 @@ Known gaps in what exists: iOS Safari has not been checked on a device, the Vite
 | A security-focused review of the runtime, the command and the Vite plugin | Done once by the maintainer's side; it found and fixed bugs in URL handling, the Vite plugin, class-name lookups and the `@prefix` syntax. A review by someone outside the project is still wanted |
 | Documentation site, built with `@brishstack/press` | Built. It goes online with the release |
 | Online playground | Built, as a part of the documentation. It goes online with it |
-| A VS Code extension | Built, for all our packages. It is published after the first release |
+| A VS Code extension | Built, for all our packages, and out as a preview |
 | A published parity and safety report | Partial: the README and [docs/safety.md](docs/safety.md) hold the evidence; a standalone report does not exist |
 | Larger example sites using the CLI and the runtime | Partial: eleven example sites exist |
 | Safari on iOS 16.4 checked on a real device or simulator | Not done |

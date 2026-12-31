@@ -43,7 +43,7 @@ Output size after esbuild minification and gzip (level 9), and our own `minify` 
 
 The engine itself is 148,427 bytes minified and 36,732 bytes gzipped (`npm run size`).
 
-The full machine details, the per-layer sizes and every pass are in [`bench/results.json`](bench/results.json), and the method is in [`bench/README.md`](bench/README.md). Some figures in the README and in `bench/README.md` come from earlier runs on a smaller class list, so they differ by a few percent from the table above; `bench/results.json` is the record of the last committed run.
+The full machine details, the per-layer sizes and every pass are in [`bench/results.json`](bench/results.json), and the method is in [`bench/README.md`](bench/README.md). Some figures in `bench/README.md` come from earlier runs on a smaller class list, so they differ by a few percent from the table above; `bench/results.json` is the record of the last committed run.
 
 ## How to reproduce
 
