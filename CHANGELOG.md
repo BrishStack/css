@@ -1,5 +1,11 @@
 # @brishstack/css
 
+## 0.1.1
+
+### Patch Changes
+
+- The path of the `bscss` command is written as npm writes it, which stops a warning while publishing.
+
 ## 0.1.0
 
 ### Minor Changes
